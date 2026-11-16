@@ -18,12 +18,18 @@ module SeoHelper
     content_for?(:description) ? content_for(:description) : t(christmas? ? "seo.christmas_description" : "seo.default_description")
   end
 
+  # "https://grouparty.com" in production whatever host served the page (www too), else this request's.
+  def site_base_url
+    host = Rails.configuration.x.canonical_host.presence
+    host ? "https://#{host}" : request.base_url
+  end
+
   def canonical_url
-    "#{request.base_url}#{request.path}"
+    "#{site_base_url}#{request.path}"
   end
 
   # Views can swap the 1200×630 share image with `content_for :og_image, "/games/<code>/og.png"`.
   def og_image_url
-    "#{request.base_url}#{content_for?(:og_image) ? content_for(:og_image) : "/og-image.png"}"
+    "#{site_base_url}#{content_for?(:og_image) ? content_for(:og_image) : "/og-image.png"}"
   end
 end

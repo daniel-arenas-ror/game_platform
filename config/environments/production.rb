@@ -29,6 +29,12 @@ Rails.application.configure do
   # Needed for session[:player_id] cookies and for ActionCable to upgrade to wss:// correctly.
   config.force_ssl = true
 
+  # The site's one public address. www.grouparty.com serves the same pages (no redirect: AdSense's
+  # crawler asks for www and doesn't follow a redirect to another host), so every full URL Rails
+  # builds (canonical, og:url, hreflang, sitemap, QR join links) names this host instead of the one
+  # the request came in on.
+  config.x.canonical_host = "grouparty.com"
+
   # Skip http-to-https redirect for the default health check endpoint.
   config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
 

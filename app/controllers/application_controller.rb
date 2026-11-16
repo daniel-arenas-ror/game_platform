@@ -18,8 +18,11 @@ class ApplicationController < ActionController::Base
   end
 
   # English URLs have no prefix ("/games"), Spanish ones do ("/es/games").
+  # Full URLs always name the canonical host (production), even on a page served at www.
   def default_url_options
-    { locale: (I18n.locale == I18n.default_locale ? nil : I18n.locale) }
+    options = { locale: (I18n.locale == I18n.default_locale ? nil : I18n.locale) }
+    host = Rails.configuration.x.canonical_host.presence
+    host ? options.merge(host: host, protocol: "https") : options
   end
 
   private

@@ -23,9 +23,14 @@
 	reverse_proxy web:80
 }
 
-# Both www addresses go straight to the real site in one redirect. Google's AdSense crawler asks for
-# http://www and stopped after one hop when it was http -> https -> no www.
-www.{$APP_DOMAIN}, http://www.{$APP_DOMAIN} {
+# www serves the same site, no redirect: AdSense's crawler asks for www.grouparty.com and doesn't
+# follow a 301 to another host (Nov 2026 logs: 8/8 www requests never reached grouparty.com, and the
+# review said "site down"). Rails names https://grouparty.com in every canonical/og/sitemap URL
+# (config.x.canonical_host), so search engines still see one site. http://www -> https://www is
+# Caddy's automatic same-host redirect, which the crawler does follow.
+www.{$APP_DOMAIN} {
 	import access_log
-	redir https://{$APP_DOMAIN}{uri} permanent
+	log_skip /assets/*
+	encode zstd gzip
+	reverse_proxy web:80
 }
