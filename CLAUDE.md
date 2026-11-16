@@ -98,8 +98,9 @@ Each game service implements at minimum:
 6. **`app/javascript/controllers/{code}_host_controller.js`** + **`{code}_player_controller.js`**
 7. *(Optional)* **`app/views/rooms/games/{code}/_edit.html.erb`** — Pre-game config pickers.
 8. **`db/seeds/games/{code}.yml`** + add `{code}` to `GAME_CODES` in `db/seeds.rb` — name, `slug` (public URL `/games/{slug}`, never change it once live), description and the game page content (tagline, long_description, min/max_players, players_note, duration_minutes, age, category, how_to_play, tips, perfect_for, faq). Write it from the real rules in the service/channel, then the Spanish version of the text fields under `translations: es:` (see *Languages*). `games_controller_test.rb` checks every file is complete in both languages.
-9. **Winner celebration (required)** — the player controller's game-over handler must call the shared celebration for the winner(s). See *Winner Celebration* below.
-10. **Game page assets** — add the game's accent to `GamePagesHelper::ACCENTS`, then run `bin/rails games:webp ONLY={code}` (the WebP copies pages actually show: 400/640 px, full and top-cropped "card"; needs libvips) and `bin/rails games:og_images ONLY={code}` (`og.png`, the 1200×630 share image; needs ImageMagick + pngquant). Both are made from `instructions.png`. Show game images with `game_image_tag` (srcset + `?v=` digest, since public files are cached for a year), never `image_tag` on the PNG. New images have no text on them (rules are never drawn in, so one image works in every language): add the game to `GamePagesHelper::TEXT_FREE_IMAGES`, and the lobby shows the steps under it.
+9. **Get ready countdown (required)** — the 5-second countdown before the first round. See *Get Ready Countdown* below.
+10. **Winner celebration (required)** — the player controller's game-over handler must call the shared celebration for the winner(s). See *Winner Celebration* below.
+11. **Game page assets** — add the game's accent to `GamePagesHelper::ACCENTS`, then run `bin/rails games:webp ONLY={code}` (the WebP copies pages actually show: 400/640 px, full and top-cropped "card"; needs libvips) and `bin/rails games:og_images ONLY={code}` (`og.png`, the 1200×630 share image; needs ImageMagick + pngquant). Both are made from `instructions.png`. Show game images with `game_image_tag` (srcset + `?v=` digest, since public files are cached for a year), never `image_tag` on the PNG. New images have no text on them (rules are never drawn in, so one image works in every language): add the game to `GamePagesHelper::TEXT_FREE_IMAGES`, and the lobby shows the steps under it.
 
 ### ActionCable — Two-Layer Model
 
@@ -139,6 +140,15 @@ showPhase(name) {
 - **Player** = `player_id` from `session[:player_id]`.
 - Always `unsubscribe()` and `clearInterval()` in `disconnect()`.
 - Inject CSS animations once via `<style id="...">` — check for existing tag before inserting.
+
+### Get Ready Countdown (every game)
+
+Every game opens with a 5-second "Get ready!" countdown on the TV and every phone before its first round, so all the players are looking at their screen when it starts. It lives in `app/javascript/controllers/shared/get_ready.js` (full-screen overlay, a tick each second); don't write a game-specific version.
+
+- **Server:** the game loop starts with it, before round 1: set `status: "get_ready"` and `ready_ends_at` (`Time.now.to_f + GameServices::Base::GET_READY_SECONDS`) in `game_state`, broadcast `{ action: "get_ready", seconds: }`, sleep it. Also on Play Again (the loop starts again).
+- **Host and player controllers:** `case "get_ready": showGetReady(data.seconds)`; call `hideGetReady()` in `disconnect()` and when the first round arrives. A phone that joins or reloads during it shows what's left from the state snapshot: `showGetReady(secondsUntil(state.ready_ends_at))`.
+- Tests shrink `GameServices::Base::GET_READY_SECONDS`.
+- Done in: Sequence Memory. Letter Wheel has its own older intro (phase `intro`). The other games don't have it yet.
 
 ### Game Over Screen (every game)
 

@@ -16,6 +16,8 @@ en:
         tap_for_sound: "Tap for sound"
   js:
     shared:
+      get_ready: "Get ready!"
+      starts_in: "The game starts in"
       go: "GO!"
       round_of: "Round %{round} of %{total}"
       round: "Round %{round}"

@@ -3,6 +3,7 @@ import consumer from "channels/consumer"
 import { t, placeTitle } from "controllers/shared/i18n"
 import { celebrateWin, isTopScore } from "controllers/shared/celebration"
 import { soundFile } from "controllers/shared/sound"
+import { showGetReady, hideGetReady, secondsUntil } from "controllers/shared/get_ready"
 
 const CELL_NEUTRAL  = "#1e3a5f"
 const CELL_TAPPED   = "#facc15"
@@ -36,6 +37,7 @@ export default class extends Controller {
   disconnect() {
     this.channel?.unsubscribe()
     clearInterval(this.timerHandle)
+    hideGetReady()
   }
 
   subscribe() {
@@ -54,6 +56,7 @@ export default class extends Controller {
     console.log("[SequenceMemory Player] received", data.action, data)
     switch (data.action) {
       case "state_snapshot":   this.onStateSnapshot(data);  break
+      case "get_ready":        showGetReady(data.seconds);   break
       case "show_sequence":    this.onShowSequence(data);   break
       case "player_turn":      this.onPlayerTurn(data);     break
       case "player_submitted":                              break
@@ -70,6 +73,7 @@ export default class extends Controller {
   onStateSnapshot(data) {
     const st = data.state || {}
     if (st.status === "game_over") this.showPhase("phaseGameOver")
+    if (st.status === "get_ready") showGetReady(secondsUntil(st.ready_ends_at))
     // All other statuses — stay on waiting phase (default visible)
   }
 

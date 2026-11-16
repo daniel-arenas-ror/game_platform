@@ -39,6 +39,7 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
     svc          = GameServices::SequenceMemory.new(@room)
 
     Thread.new do
+      get_ready
       total_rounds.times do |i|
         break if @stop_loop
         round = i + 1
@@ -179,6 +180,15 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
   end
 
   private
+
+  # The 5-second "Get ready!" countdown on every screen before the first round. The end time is in
+  # game_state, so a phone that joins or reloads during it shows what's left.
+  def get_ready
+    seconds = GameServices::Base::GET_READY_SECONDS
+    @room.atomic_set("game_state.status" => "get_ready", "game_state.ready_ends_at" => Time.now.to_f + seconds)
+    broadcast({ action: "get_ready", seconds: seconds })
+    sleep seconds
+  end
 
   # Sleeps through the input window. Once every player has submitted, the
   # clock drops to ALL_IN_DURATION seconds and clients are told to match.

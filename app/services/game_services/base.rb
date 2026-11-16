@@ -1,5 +1,8 @@
 module GameServices
   class Base
+    # The "Get ready!" countdown before every game's first round (controllers/shared/get_ready.js).
+    GET_READY_SECONDS = 5
+
     # Every game's setup_game! (the first start from the lobby and each "play again") is counted
     # for the admin stats, wrapped here so no game can forget it.
     module TrackStart
