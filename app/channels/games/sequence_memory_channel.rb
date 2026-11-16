@@ -1,4 +1,6 @@
 class Games::SequenceMemoryChannel < ApplicationCable::Channel
+  include ApplicationCable::ClaimedLoop
+
   STREAM_PREFIX    = "sequence_memory_room_"
   GRACE_PERIOD     = 1.5  # extra wait after input timer expires (handles client drift)
   REVEAL_DURATION  = 4    # seconds the reveal is shown before the next round
@@ -30,105 +32,15 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
 
   # ── Host actions ──────────────────────────────────────────────────────────
 
+  # One loop per room (ClaimedLoop): a TV that reloads mid-game doesn't start a second game.
   def start_game_loop(data)
     return unless host?
 
-    @stop_loop   = false
-    @room        = Room.find_by(code: params[:room_code])
-    total_rounds = @room.game_state["total_rounds"].to_i
-    svc          = GameServices::SequenceMemory.new(@room)
+    loop_id = claim_loop
+    return unless loop_id
 
     Thread.new do
-      get_ready
-      total_rounds.times do |i|
-        break if @stop_loop
-        round = i + 1
-
-        # ── 1. Extend the sequence by one cell ────────────────────────────
-        sequence = svc.next_sequence!
-
-        @room.atomic_set(
-          "game_state.round"       => round,
-          "game_state.submissions" => {},
-          "game_state.status"      => "watching"
-        )
-
-        playback_duration = GameServices::SequenceMemory.playback_duration_for(sequence.length)
-        input_duration    = GameServices::SequenceMemory.input_duration_for(round)
-
-        # ── 2. Tell everyone to show the sequence ─────────────────────────
-        broadcast({
-          action:            "show_sequence",
-          round:             round,
-          total_rounds:      total_rounds,
-          sequence:          sequence,
-          flash_duration:    GameServices::SequenceMemory::FLASH_DURATION,
-          flash_gap:         GameServices::SequenceMemory::FLASH_GAP,
-          playback_duration: playback_duration
-        })
-
-        # ── 3. Wait for the host to finish animating ───────────────────────
-        sleep playback_duration
-
-        # ── 4. Open input window for players ──────────────────────────────
-        @room.atomic_set("game_state.status" => "input")
-
-        broadcast({
-          action:         "player_turn",
-          round:          round,
-          total_rounds:   total_rounds,
-          sequence_length: sequence.length,
-          input_duration: input_duration
-        })
-
-        wait_for_submissions(input_duration)
-
-        # ── 5. Score all submissions ───────────────────────────────────────
-        @room.reload
-        submissions  = @room.game_state["submissions"] || {}
-        scores       = @room.game_state["scores"]      || {}
-        round_scores = {}
-
-        scores.each_key do |player_id|
-          sub = submissions[player_id]   # Array of cell indices, or nil
-          pts = GameServices::SequenceMemory.calculate_score(sequence, sub)
-          round_scores[player_id] = pts
-          scores[player_id]       = scores[player_id].to_i + pts
-        end
-
-        @room.atomic_set(
-          "game_state.scores"       => scores,
-          "game_state.round_scores" => round_scores,
-          "game_state.status"       => "revealing"
-        )
-
-        broadcast({
-          action:       "reveal",
-          round:        round,
-          total_rounds: total_rounds,
-          sequence:     sequence,
-          submissions:  submissions,
-          round_scores: round_scores,
-          scores:       scores,
-          nicknames:    nicknames_map
-        })
-
-        sleep REVEAL_DURATION
-      end
-
-      # ── 6. Game over ──────────────────────────────────────────────────────
-      unless @stop_loop
-        @room.reload
-        @room.update!(
-          status:     "finished",
-          game_state: @room.game_state.merge("status" => "game_over")
-        )
-        broadcast({
-          action:    "game_over",
-          scores:    @room.game_state["scores"],
-          nicknames: nicknames_map
-        })
-      end
+      run_game(loop_id)
     rescue => e
       Rails.logger.error("[SequenceMemoryChannel] game loop crashed in room #{@room&.code}: #{e.message}\n#{e.backtrace.first(3).join("\n")}")
       broadcast({ action: "game_error" }) rescue nil
@@ -136,10 +48,10 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
     end
   end
 
+  # setup_game! clears the loop id, so the old loop stops at its next check.
   def restart_game(data)
     return unless host?
 
-    @stop_loop = true
     @room = Room.find_by(code: params[:room_code])
     GameServices::SequenceMemory.new(@room).setup_game!
     broadcast({ action: "game_restarted" })
@@ -181,23 +93,138 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
 
   private
 
+  # The get-ready countdown, then each round: extend the sequence → the TV plays it → players tap it
+  # back → reveal. A loop that takes over from a dead one replays the current round with the same
+  # sequence (the countdown only plays before the first round). Stops as soon as it's replaced.
+  def run_game(loop_id)
+    @room        = Room.find_by(code: params[:room_code])
+    total_rounds = @room.game_state["total_rounds"].to_i
+    reached      = @room.game_state["round"].to_i
+    svc          = GameServices::SequenceMemory.new(@room)
+
+    if reached.zero?
+      get_ready
+      wait(loop_id, GameServices::Base::GET_READY_SECONDS) or return
+    end
+
+    ([ reached, 1 ].max..total_rounds).each do |round|
+      return unless current_loop?(loop_id)
+
+      # ── 1. Extend the sequence by one cell (a replayed round keeps its own) ─
+      sequence = round > reached ? svc.next_sequence! : @room.reload.game_state["sequence"]
+
+      @room.atomic_set(
+        "game_state.round"       => round,
+        "game_state.submissions" => {},
+        "game_state.status"      => "watching"
+      )
+
+      playback_duration = GameServices::SequenceMemory.playback_duration_for(sequence.length)
+      input_duration    = GameServices::SequenceMemory.input_duration_for(round)
+
+      # ── 2. Tell everyone to show the sequence ─────────────────────────
+      broadcast({
+        action:            "show_sequence",
+        round:             round,
+        total_rounds:      total_rounds,
+        sequence:          sequence,
+        flash_duration:    GameServices::SequenceMemory::FLASH_DURATION,
+        flash_gap:         GameServices::SequenceMemory::FLASH_GAP,
+        playback_duration: playback_duration
+      })
+
+      # ── 3. Wait for the host to finish animating ───────────────────────
+      wait(loop_id, playback_duration) or return
+
+      # ── 4. Open input window for players ──────────────────────────────
+      @room.atomic_set("game_state.status" => "input")
+
+      broadcast({
+        action:         "player_turn",
+        round:          round,
+        total_rounds:   total_rounds,
+        sequence_length: sequence.length,
+        input_duration: input_duration
+      })
+
+      wait_for_submissions(loop_id, input_duration) or return
+
+      # ── 5. Score all submissions ───────────────────────────────────────
+      @room.reload
+      submissions  = @room.game_state["submissions"] || {}
+      scores       = @room.game_state["scores"]      || {}
+      round_scores = {}
+
+      scores.each_key do |player_id|
+        sub = submissions[player_id]   # Array of cell indices, or nil
+        pts = GameServices::SequenceMemory.calculate_score(sequence, sub)
+        round_scores[player_id] = pts
+        scores[player_id]       = scores[player_id].to_i + pts
+      end
+
+      @room.atomic_set(
+        "game_state.scores"       => scores,
+        "game_state.round_scores" => round_scores,
+        "game_state.status"       => "revealing"
+      )
+
+      broadcast({
+        action:       "reveal",
+        round:        round,
+        total_rounds: total_rounds,
+        sequence:     sequence,
+        submissions:  submissions,
+        round_scores: round_scores,
+        scores:       scores,
+        nicknames:    nicknames_map
+      })
+
+      wait(loop_id, REVEAL_DURATION) or return
+    end
+
+    # ── 6. Game over ──────────────────────────────────────────────────────
+    return unless current_loop?(loop_id)
+
+    @room.reload
+    @room.update!(
+      status:     "finished",
+      game_state: @room.game_state.merge("status" => "game_over")
+    )
+    broadcast({
+      action:    "game_over",
+      scores:    @room.game_state["scores"],
+      nicknames: nicknames_map
+    })
+  end
+
+  # Sleeps `seconds`, checking (and keeping alive) the loop. False once it's been replaced.
+  def wait(loop_id, seconds)
+    deadline = monotonic_now + seconds
+    while (remaining = deadline - monotonic_now) > 0
+      return false unless current_loop?(loop_id)
+
+      sleep [ POLL_INTERVAL, remaining ].min
+    end
+    current_loop?(loop_id)
+  end
+
   # The 5-second "Get ready!" countdown on every screen before the first round. The end time is in
   # game_state, so a phone that joins or reloads during it shows what's left.
   def get_ready
     seconds = GameServices::Base::GET_READY_SECONDS
     @room.atomic_set("game_state.status" => "get_ready", "game_state.ready_ends_at" => Time.now.to_f + seconds)
     broadcast({ action: "get_ready", seconds: seconds })
-    sleep seconds
   end
 
   # Sleeps through the input window. Once every player has submitted, the
   # clock drops to ALL_IN_DURATION seconds and clients are told to match.
-  def wait_for_submissions(input_duration)
+  # False once the loop has been replaced.
+  def wait_for_submissions(loop_id, input_duration)
     deadline  = monotonic_now + input_duration
     shortened = false
 
     while (remaining = deadline - monotonic_now) > 0
-      break if @stop_loop
+      return false unless current_loop?(loop_id)
 
       unless shortened || remaining <= ALL_IN_DURATION
         state       = Room.where(code: @room.code).only(:game_state).first&.game_state || {}
@@ -215,7 +242,9 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
       sleep [ POLL_INTERVAL, remaining ].min
     end
 
-    sleep GRACE_PERIOD unless shortened  # let in-flight submissions land
+    return true if shortened
+
+    wait(loop_id, GRACE_PERIOD) # let in-flight submissions land
   end
 
   def monotonic_now

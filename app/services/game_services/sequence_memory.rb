@@ -29,7 +29,9 @@ module GameServices
           "sequence"     => [],
           "scores"       => scores,
           "submissions"  => {},
-          "round_scores" => {}
+          "round_scores" => {},
+          "loop_id"      => nil, # ApplicationCable::ClaimedLoop
+          "loop_beat"    => nil
         )
       )
 

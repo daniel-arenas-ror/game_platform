@@ -96,7 +96,7 @@ module GamePagesHelper
     url    = game_url(game)
     images = [ "/games/#{game.code}/og.png", "/games/#{game.code}/instructions.png" ]
              .select { |path| File.exist?(Rails.public_path.join(path.delete_prefix("/"))) }
-             .map { |path| "#{request.base_url}#{path}" }
+             .map { |path| "#{site_base_url}#{path}" }
 
     video_game = {
       "@type" => "VideoGame", "@id" => "#{url}#game", "name" => game.name, "url" => url,

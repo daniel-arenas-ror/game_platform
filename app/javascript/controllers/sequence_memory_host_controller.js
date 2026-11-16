@@ -3,7 +3,7 @@ import consumer from "channels/consumer"
 import { t } from "controllers/shared/i18n"
 import { avatarHtml } from "controllers/shared/avatar"
 import { soundFile } from "controllers/shared/sound"
-import { showGetReady, hideGetReady } from "controllers/shared/get_ready"
+import { showGetReady, hideGetReady, secondsUntil } from "controllers/shared/get_ready"
 
 const CELL_NEUTRAL   = "#1e3a5f"
 const CELL_HIGHLIGHT = "#facc15"
@@ -60,6 +60,7 @@ export default class extends Controller {
   handleMessage(data) {
     console.log("[SequenceMemory Host] received", data.action, data)
     switch (data.action) {
+      case "state_snapshot":   if (data.state?.status === "get_ready") showGetReady(secondsUntil(data.state.ready_ends_at)); break
       case "get_ready":        showGetReady(data.seconds);   break
       case "show_sequence":    this.onShowSequence(data);    break
       case "player_turn":      this.onPlayerTurn(data);      break
