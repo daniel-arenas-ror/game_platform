@@ -1,4 +1,7 @@
 class HomeController < ApplicationController
+  include HtmlForAnyAccept
+  prepend_before_action :serve_html_for_any_accept, only: :index
+
   # Games suggested for each setting on the home page, best fit first.
   USE_CASE_GAMES = {
     classroom: %w[how_want_be_billionare sequence_memory count_birds],

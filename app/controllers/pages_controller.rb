@@ -1,5 +1,8 @@
 # Static informational pages (privacy, about, contact, Christmas games), linked from the site footer.
 class PagesController < ApplicationController
+  include HtmlForAnyAccept
+  prepend_before_action :serve_html_for_any_accept
+
   CONTACT_EMAIL = "contact@grouparty.com".freeze
   GITHUB_URL    = "https://github.com/daniel-arenas-ror".freeze
 

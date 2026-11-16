@@ -1,5 +1,8 @@
 # The game catalog. Hosts pick a game here to create a room.
 class GamesController < ApplicationController
+  include HtmlForAnyAccept
+  prepend_before_action :serve_html_for_any_accept
+
   def index
     @games = Game.catalog
     # Set when the host clicks "Change Game": picking a game switches this room instead of creating a new one.
