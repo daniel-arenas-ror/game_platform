@@ -35,6 +35,8 @@ class GameFactory
       GameServices::ColorChain.new(room)
     when "letter_wheel"
       GameServices::LetterWheel.new(room)
+    when "crowd_says"
+      GameServices::CrowdSays.new(room)
     when 'impostor'
       ## TODO
     else

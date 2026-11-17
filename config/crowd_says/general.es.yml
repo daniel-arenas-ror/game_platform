@@ -1,0 +1,65 @@
+# Preguntas de La gente dice: las 10 respuestas, de la más popular a la menos. Es nuestra propia
+# clasificación de lo que diría la mayoría (no una encuesta real: el juego nunca dice que lo sea).
+# Cada respuesta es una lista: la primera es la que muestra la TV, las demás son otras formas de
+# escribirla (tildes, mayúsculas, plurales y "el/la/un" no cuentan, y se perdona un error en
+# palabras largas). Juego de inicio para el motor; la fase 3 escribe las listas completas.
+- question: Di una comida rápida que le encanta a la gente
+  answers:
+    - [Hamburguesa, burger, hamburgesa]
+    - [Pizza]
+    - [Papas fritas, papas, patatas fritas, patatas, papitas]
+    - [Pollo frito, pollo, nuggets]
+    - [Perro caliente, hot dog, perrito caliente, perro]
+    - [Tacos, taco]
+    - [Sándwich, sanduche, emparedado, bocadillo, sandwich]
+    - [Burrito]
+    - [Helado]
+    - [Empanadas, empanada]
+- question: Di algo que llevas a la playa
+  answers:
+    - [Protector solar, bloqueador, crema solar, bloqueador solar]
+    - [Toalla]
+    - [Traje de baño, vestido de baño, bañador, bikini]
+    - [Gafas de sol, lentes de sol, gafas, lentes]
+    - [Sombrilla, parasol]
+    - [Sombrero, gorra]
+    - [Agua, botella de agua]
+    - [Pelota, balón]
+    - [Comida, pasabocas, snacks, bocadillos]
+    - [Libro]
+- question: Di un animal que puedes ver en una granja
+  answers:
+    - [Vaca]
+    - [Cerdo, chancho, marrano, puerco, cochino]
+    - [Gallina, pollo, gallo]
+    - [Caballo]
+    - [Oveja]
+    - [Cabra, chivo]
+    - [Pato]
+    - [Perro]
+    - [Gato]
+    - [Burro, asno]
+- question: Di algo que hace la gente cuando no puede dormir
+  answers:
+    - [Ver televisión, ver tele, televisión, tele, tv]
+    - [Leer, leer un libro]
+    - [Usar el celular, celular, móvil, ver el celular, redes sociales]
+    - [Contar ovejas]
+    - [Tomar leche, leche, leche caliente]
+    - [Comer, comer algo]
+    - [Escuchar música, música]
+    - [Caminar, levantarse, dar vueltas]
+    - [Tomar té, té, aromática]
+    - [Tomar una pastilla, pastilla, melatonina]
+- question: Di una fruta que la gente come todos los días
+  answers:
+    - [Banano, banana, plátano, guineo]
+    - [Manzana]
+    - [Naranja]
+    - [Fresa, frutilla]
+    - [Uvas, uva]
+    - [Mango]
+    - [Pera]
+    - [Sandía, patilla]
+    - [Piña, ananá]
+    - [Papaya]

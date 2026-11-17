@@ -68,6 +68,7 @@ A real-time multiplayer game platform. A host creates a **Room**, shares a QR co
 | `tug_of_war` | Tug of War | Team math race: right answers pull the rope, wrong ones freeze the phone |
 | `color_chain` | Color Chain | Repeat the TV's colour sequence, one colour longer each round; the colours go to the TV alone (`_host` stream) until the reveal |
 | `letter_wheel` | Letter Wheel | Alphabet clue game: a 5-second "Are you ready?" countdown (phase `intro`, `INTRO_DURATION`), then one clue per letter ("starts with" / "contains"), every phone answers at once, one try each; base + speed points, most words wins (points break ties). Clues in `config/letter_wheel/words.{en,es}.yml` (everyday) and `hard.{en,es}.yml` (general knowledge); the `level` setting picks easy / hard / mix (Spanish adds Ñ). Hard clues never name another answer, so two letters in one game can't give each other away. TV ring of letters coloured by how many got each one; phone types the answer and hears right/wrong at once (`answer_result`). `listed: false` until tried with real players |
+| `crowd_says` | Crowd Says | Top-10 answers game (La gente dice): each question has 10 answers, most popular first (`config/crowd_says/<pack>.{en,es}.yml`, our own ranking, never called a survey); every phone types one guess, #1 = 10 pts … #10 = 1. Forms after the first are other ways to type it (`WordMatch.bare` + one typo from 5 letters; an exact match wins). Teams mode: members guess alone, each answer counts once per team, every member gets the team's points. Get-ready countdown, `ClaimedLoop`. In progress: phase 1 (engine) done; screens, full question lists and the game page to come |
 | `impostor` | Impostor | TODO stub in GameFactory |
 
 FIFA World Cup has data models only (no game logic).
@@ -234,7 +235,7 @@ English and Spanish (`config/initializers/locale.rb`). Strings live in `config/l
 - **Game content per language:** every room gets content in its own language.
   - Billionaire: `db/questions/how_want_be_billionare/*.yml` (English) and `es/*.yml` (Spanish, same order and points). Fisherman: `db/questions/fisherman/{en,es}.yml`. Both models include `LocalizedQuestion` (`locale` field; no locale = English; a language with no questions falls back to English). Re-run the import tasks after editing.
   - Doodle Dash: `config/doodle_dash/words.yml` / `words.es.yml`; `blocked_words.yml` covers both languages (keep drawable words out of it — a test checks).
-  - Mind Match: `MindMatch::CATEGORIES` per locale; `normalize_word` (shared `WordMatch`, also used by Letter Wheel) ignores accents and folds English or Spanish plurals by room language.
+  - Mind Match: `MindMatch::CATEGORIES` per locale; `normalize_word` (shared `WordMatch`, also used by Letter Wheel and Crowd Says; `WordMatch.bare` also drops a leading article) ignores accents and folds English or Spanish plurals by room language.
   - Matching Pairs: `Catalog::LABELS["es"]` names every card (image alt text).
 - **SEO:** each public page has hreflang alternates + `og:locale`; the sitemap lists every page in both languages.
 - **Game content:** `Game::TRANSLATED_FIELDS` (name, description, tagline, how_to_play, faq…) read `translations[locale]` and fall back to English; the Spanish lives in each `db/seeds/games/<code>.yml` under `translations: es:`. Re-run `bin/rails db:seed` after editing.

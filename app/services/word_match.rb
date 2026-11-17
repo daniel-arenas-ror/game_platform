@@ -1,7 +1,18 @@
 # Compares words that players type: no accents, any case, outer punctuation and extra spaces ignored,
-# singular and plural fold to the same word in the room's language. Used by Mind Match and Letter Wheel.
+# singular and plural fold to the same word in the room's language. Used by Mind Match, Letter Wheel
+# and Crowd Says.
 module WordMatch
+  ARTICLES = {
+    "en" => /\A(the|an|a) /,
+    "es" => /\A(el|la|los|las|un|una|unos|unas) /
+  }.freeze
+
   module_function
+
+  # Like #normalize, and a leading article doesn't count either: "the pizza" = "pizza".
+  def bare(raw, locale)
+    fold(clean(raw).sub(ARTICLES.fetch(locale.to_s, ARTICLES["en"]), ""), locale)
+  end
 
   def normalize(raw, locale)
     fold(clean(raw), locale)

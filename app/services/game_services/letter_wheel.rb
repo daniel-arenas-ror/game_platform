@@ -31,10 +31,6 @@ module GameServices
     SPEED_POINTS = 100
 
     TYPO_MIN_LENGTH = 6 # one wrong, missing or extra letter is forgiven from this length on
-    ARTICLES = {
-      "en" => /\A(the|an|a) /,
-      "es" => /\A(el|la|los|las|un|una|unos|unas) /
-    }.freeze
 
     INTERNAL_KEYS = %w[words answers loop_id loop_beat].freeze
     REVEALED      = %w[reveal game_over].freeze
@@ -104,7 +100,7 @@ module GameServices
     end
 
     def self.comparable(text, locale)
-      WordMatch.fold(WordMatch.clean(text).sub(ARTICLES[locale], ""), locale)
+      WordMatch.bare(text, locale)
     end
 
     # BASE_POINTS, plus SPEED_POINTS shrinking to 0 as the word's time runs out.

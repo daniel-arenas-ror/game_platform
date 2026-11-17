@@ -1,0 +1,65 @@
+# Crowd Says questions: the 10 answers, most popular first. Our own ranking of what most people
+# would say (not a real survey: the game never claims one). Each answer is a list: the first is what
+# the TV shows, the rest are other ways people type it (accents, case, plurals and "the/a" are
+# ignored anyway, and one typo is forgiven on longer words).
+# Starter set for the engine; phase 3 writes the full lists.
+- question: Name a fast food people love
+  answers:
+    - [Burger, hamburger, cheeseburger, hamburguer]
+    - [Pizza]
+    - [Fries, french fries, chips]
+    - [Fried chicken, chicken, chicken nuggets, nuggets]
+    - [Hot dog, hotdog]
+    - [Tacos, taco]
+    - [Sandwich, sub, sandwiches]
+    - [Burrito]
+    - [Ice cream]
+    - [Donuts, doughnut, donut]
+- question: Name something you take to the beach
+  answers:
+    - [Sunscreen, sun cream, sunblock]
+    - [Towel, beach towel]
+    - [Swimsuit, bathing suit, swimming costume, bikini, trunks]
+    - [Sunglasses, shades]
+    - [Umbrella, parasol, beach umbrella]
+    - [Hat, sun hat, cap]
+    - [Water, water bottle]
+    - [Ball, beach ball, football]
+    - [Snacks, food, sandwiches]
+    - [Book, a book]
+- question: Name an animal you might see at a farm
+  answers:
+    - [Cow, cows]
+    - [Pig]
+    - [Chicken, hen, rooster]
+    - [Horse]
+    - [Sheep, lamb]
+    - [Goat]
+    - [Duck]
+    - [Dog]
+    - [Cat]
+    - [Donkey]
+- question: Name something people do when they can't sleep
+  answers:
+    - [Watch TV, tv, television, watch television]
+    - [Read, read a book, reading]
+    - [Use their phone, phone, scroll, check phone, social media]
+    - [Count sheep]
+    - [Drink milk, warm milk, milk]
+    - [Eat, snack, eat something]
+    - [Listen to music, music]
+    - [Walk around, walk, get up]
+    - [Drink tea, tea]
+    - [Take a pill, sleeping pill, melatonin]
+- question: Name a fruit people eat every day
+  answers:
+    - [Banana]
+    - [Apple]
+    - [Orange]
+    - [Strawberry]
+    - [Grapes, grape]
+    - [Mango]
+    - [Pear]
+    - [Watermelon]
+    - [Pineapple]
+    - [Blueberries, blueberry]
