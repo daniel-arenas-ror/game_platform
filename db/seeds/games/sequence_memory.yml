@@ -16,23 +16,25 @@ long_description: >-
   Watch the grid on the big screen light up one cell at a time, then tap the same cells in the same
   order on your phone. Every round adds one more step to the sequence, and it's always the same
   sequence plus one, so the challenge is keeping it all in your head. You score 10 points for every
-  step you get right from the start, which means even a slip near the end still pays off.
+  step you get right from the start, which means even a slip near the end still pays off. The first
+  player to get the whole sequence right earns a bonus, and so does every perfect round in a row.
 how_to_play:
   - The host picks the grid size (3×3, 4×4 or 6×6) and how many rounds to play.
   - Cells on the big screen light up one at a time. Watch the order carefully.
   - Tap the same cells in the same order on your phone.
   - You get 10 points for each correct step from the start, until your first mistake.
+  - "Bonuses: the first player to send the whole sequence right gets half of it again (5 points a step), and from your second perfect round in a row you get 10, 20, 30… extra (up to 50). One mistake resets the streak."
   - Each round adds one more step. The highest total after the last round wins.
 tips:
   - Say the positions out loud in your head, like "top left, middle, bottom right".
   - Group the sequence into chunks of three. It's much easier to remember.
   - Only the last step is new each round. Focus on it while you replay the rest.
-  - The time to answer grows every round, so there's no need to rush.
+  - Getting it right matters more than being first. Only a perfect sequence earns the speed bonus, so don't rush into a mistake.
   - 3×3 is perfect for kids. 6×6 is brutal, so try it once everyone has warmed up.
 perfect_for: [classroom, family, work]
 faq:
   - q: How does scoring work in Sequence Memory?
-    a: You get 10 points for every step you repeat correctly from the beginning. Counting stops at your first wrong tap.
+    a: You get 10 points for every step you repeat correctly from the beginning. Counting stops at your first wrong tap. The first player to get the whole sequence right also gets 5 points per step, and perfect rounds in a row add 10, 20, 30… extra, up to 50 a round.
   - q: Does the sequence change every round?
     a: No. It's the same sequence with one new step added at the end, so it gets longer each round.
   - q: Which grid size should we pick?
@@ -53,22 +55,24 @@ translations:
       mismas casillas en el mismo orden en tu celular. Cada ronda añade un paso más a la secuencia, y
       siempre es la misma secuencia más uno, así que el reto es mantenerla toda en la cabeza. Ganas
       10 puntos por cada paso correcto desde el inicio, así que incluso un error cerca del final
-      todavía suma.
+      todavía suma. El primero en acertar la secuencia completa gana un bono, y también cada ronda
+      perfecta seguida.
     how_to_play:
       - El anfitrión elige el tamaño de la cuadrícula (3×3, 4×4 o 6×6) y cuántas rondas jugar.
       - Las casillas de la pantalla grande se iluminan una por una. Fíjate bien en el orden.
       - Toca las mismas casillas en el mismo orden en tu celular.
       - Ganas 10 puntos por cada paso correcto desde el inicio, hasta tu primer error.
+      - "Bonos: el primero en enviar la secuencia completa bien gana la mitad otra vez (5 puntos por paso), y desde tu segunda ronda perfecta seguida ganas 10, 20, 30… extra (hasta 50). Un error reinicia la racha."
       - Cada ronda añade un paso más. Gana el total más alto tras la última ronda.
     tips:
       - Di las posiciones en tu cabeza, como "arriba a la izquierda, centro, abajo a la derecha".
       - Agrupa la secuencia en bloques de tres. Es mucho más fácil de recordar.
       - Solo el último paso es nuevo en cada ronda. Concéntrate en él mientras repites el resto.
-      - El tiempo para responder crece en cada ronda, así que no hay que apurarse.
+      - Acertar importa más que ser el primero. Solo una secuencia perfecta gana el bono de rapidez, así que no te apures y te equivoques.
       - 3×3 es perfecto para niños. 6×6 es brutal, así que pruébenlo cuando todos hayan calentado.
     faq:
       - q: ¿Cómo se puntúa Memoria de Secuencias?
-        a: Ganas 10 puntos por cada paso que repites bien desde el principio. La cuenta se detiene en tu primer toque equivocado.
+        a: Ganas 10 puntos por cada paso que repites bien desde el principio. La cuenta se detiene en tu primer toque equivocado. El primero en acertar la secuencia completa gana además 5 puntos por paso, y las rondas perfectas seguidas suman 10, 20, 30… extra, hasta 50 por ronda.
       - q: ¿La secuencia cambia en cada ronda?
         a: No. Es la misma secuencia con un paso nuevo al final, así que se alarga en cada ronda.
       - q: ¿Qué tamaño de cuadrícula elegimos?

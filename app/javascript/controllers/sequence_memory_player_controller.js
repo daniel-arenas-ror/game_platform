@@ -3,6 +3,7 @@ import consumer from "channels/consumer"
 import { t, placeTitle } from "controllers/shared/i18n"
 import { celebrateWin, isTopScore } from "controllers/shared/celebration"
 import { soundFile } from "controllers/shared/sound"
+import { bonusLines } from "controllers/sequence_memory/bonus"
 import { showGetReady, hideGetReady, secondsUntil } from "controllers/shared/get_ready"
 
 const CELL_NEUTRAL  = "#1e3a5f"
@@ -131,7 +132,8 @@ export default class extends Controller {
 
     this.roundPointsDescTarget.innerHTML =
       `<span class="block mb-2">${t("sequence_memory.correct_steps", { correct, total: seq.length })}</span>
-       <span class="flex justify-center flex-wrap gap-1">${dots}</span>`
+       <span class="flex justify-center flex-wrap gap-1">${dots}</span>
+       ${bonusLines(data.bonuses?.[myId], data.streaks?.[myId], "text-amber-300 font-bold text-base mt-3")}`
 
     this.showPhase("phaseReveal")
   }

@@ -100,6 +100,30 @@ class Games::SequenceMemoryChannelTest < ActionCable::Channel::TestCase
     assert_equal [ 1, [ 3 ] ], [ first["round"], first["sequence"] ]
   end
 
+  test "the reveal adds the first and streak bonuses to the round's points" do
+    @bea = @room.players.create!(nickname: "Bea")
+    @room.atomic_set("game_state.scores" => { @ana.id.to_s => 0, @bea.id.to_s => 0 },
+                     "game_state.streaks" => { @ana.id.to_s => 1 })
+    fast do
+      subscribe(room_code: @room.code, player_id: "")
+      perform :start_game_loop
+      wait_until { state["status"] == "input" }
+      sequence = state["sequence"]
+
+      [ @bea, @ana ].each do |player|
+        stub_connection
+        subscribe(room_code: @room.code, player_id: player.id.to_s)
+        perform :submit_sequence, sequence: sequence
+      end
+      wait_until(8) { actions.include?("reveal") }
+    end
+
+    reveal = messages.find { _1["action"] == "reveal" }
+    assert_equal({ @bea.id.to_s => { "first" => 5 }, @ana.id.to_s => { "streak" => 10 } }, reveal["bonuses"])
+    assert_equal({ @ana.id.to_s => 20, @bea.id.to_s => 15 }, reveal["round_scores"])
+    assert_equal 2, reveal["streaks"][@ana.id.to_s]
+  end
+
   test "only the host can start or restart" do
     subscribe(room_code: @room.code, player_id: @ana.id.to_s)
     perform :start_game_loop

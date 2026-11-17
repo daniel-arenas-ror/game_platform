@@ -58,7 +58,7 @@ A real-time multiplayer game platform. A host creates a **Room**, shares a QR co
 | `battle_city` | Battle City | Full |
 | `guess_the_color` | Guess The Color | Colour, light and vivid sliders; scored by eye (OKLab, `% match`). Modes: memory / blink / match / real_world (`config/guess_the_color/real_world.yml`). Staged reveal with colour names, streak bonus, end-of-game awards |
 | `count_birds` | Count Birds | Full |
-| `sequence_memory` | Sequence Memory | Repeat the TV's growing sequence of cells; one game loop per room (`ClaimedLoop`), so a TV reload doesn't start a second game |
+| `sequence_memory` | Sequence Memory | Repeat the TV's growing sequence of cells: 10 pts per right step from the start, plus a bonus for the first perfect sequence (5 per step) and for perfect rounds in a row (10, 20… up to 50; `round_bonuses`); one game loop per room (`ClaimedLoop`), so a TV reload doesn't start a second game |
 | `submarine_combat` | Submarine Combat | Ship placement + battle loop |
 | `mind_match` | Mind Match | Word-matching telepathy game |
 | `soup_of_numbers` | Soup of Numbers | Digit word-search race; first to tap the host's number scores |

@@ -23,3 +23,5 @@ en:
       done: "Done!"
       correct_steps: "%{correct} / %{total} correct steps"
       taps: "%{count} / %{total} taps"
+      first_bonus: "⚡ First +%{points}"
+      streak_bonus: "🔥 %{count} in a row +%{points}"

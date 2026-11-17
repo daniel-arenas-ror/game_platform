@@ -83,6 +83,7 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
     submission  = raw.map { |c| c.to_i.clamp(0, max_cells - 1) }.first(seq_length)
 
     @room.atomic_set("game_state.submissions.#{@player.id}" => submission)
+    Room.collection.update_one({ "_id" => @room.id }, { "$push" => { "game_state.submit_order" => @player.id.to_s } })
 
     broadcast({
       action:    "player_submitted",
@@ -116,6 +117,7 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
       @room.atomic_set(
         "game_state.round"       => round,
         "game_state.submissions" => {},
+        "game_state.submit_order" => [],
         "game_state.status"      => "watching"
       )
 
@@ -155,9 +157,13 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
       scores       = @room.game_state["scores"]      || {}
       round_scores = {}
 
+      bonuses, streaks = GameServices::SequenceMemory.round_bonuses(
+        sequence, submissions, @room.game_state["submit_order"] || [], @room.game_state["streaks"] || {}, scores.keys
+      )
+
       scores.each_key do |player_id|
         sub = submissions[player_id]   # Array of cell indices, or nil
-        pts = GameServices::SequenceMemory.calculate_score(sequence, sub)
+        pts = GameServices::SequenceMemory.calculate_score(sequence, sub) + bonuses.fetch(player_id, {}).values.sum
         round_scores[player_id] = pts
         scores[player_id]       = scores[player_id].to_i + pts
       end
@@ -165,6 +171,8 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
       @room.atomic_set(
         "game_state.scores"       => scores,
         "game_state.round_scores" => round_scores,
+        "game_state.bonuses"      => bonuses,
+        "game_state.streaks"      => streaks,
         "game_state.status"       => "revealing"
       )
 
@@ -175,6 +183,8 @@ class Games::SequenceMemoryChannel < ApplicationCable::Channel
         sequence:     sequence,
         submissions:  submissions,
         round_scores: round_scores,
+        bonuses:      bonuses,
+        streaks:      streaks,
         scores:       scores,
         nicknames:    nicknames_map
       })

@@ -3,6 +3,7 @@ import consumer from "channels/consumer"
 import { t } from "controllers/shared/i18n"
 import { avatarHtml } from "controllers/shared/avatar"
 import { soundFile } from "controllers/shared/sound"
+import { bonusLines } from "controllers/sequence_memory/bonus"
 import { showGetReady, hideGetReady, secondsUntil } from "controllers/shared/get_ready"
 
 const CELL_NEUTRAL   = "#1e3a5f"
@@ -251,7 +252,7 @@ export default class extends Controller {
   // ── HTML builders ─────────────────────────────────────────────────────────
 
   buildPlayerResults(data) {
-    const { sequence, submissions, round_scores, nicknames } = data
+    const { sequence, submissions, round_scores, bonuses, streaks, nicknames } = data
     const seqLen = sequence.length
 
     return Object.entries(round_scores || {})
@@ -268,6 +269,7 @@ export default class extends Controller {
             <div class="flex gap-1 justify-center mt-2 mb-1">${dotBar}</div>
             <p class="text-white font-black text-lg">${correct}<span class="text-slate-500 text-xs font-normal"> / ${seqLen}</span></p>
             <p class="${ptColor} text-xs font-bold">+${pts} pts</p>
+            ${bonusLines(bonuses?.[id], streaks?.[id], "text-[11px] font-bold text-amber-300 mt-1")}
           </div>`
       }).join("")
   }

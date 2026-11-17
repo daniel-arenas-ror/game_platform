@@ -22,3 +22,5 @@ es:
       done: "¡Listo!"
       correct_steps: "%{correct} / %{total} pasos correctos"
       taps: "%{count} / %{total} toques"
+      first_bonus: "⚡ Primero +%{points}"
+      streak_bonus: "🔥 %{count} seguidas +%{points}"
