@@ -166,6 +166,8 @@ en:
     blank: "Enter a room code."
 
   games:
+    video_hero:
+      video_title: "%{game} gameplay video"
     index:
       title: "Free Party Games for Groups – Play on One Screen"
       description: "Pick a free party game — trivia, social deduction, memory, color matching, tank battles and more. Open a room on the big screen and everyone plays from their phone."

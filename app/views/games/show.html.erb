@@ -17,7 +17,9 @@
 <div class="bg-slate-900 overflow-x-clip" data-controller="reveal" style="--accent: var(<%= accent[:var] %>)">
 
   <%# ── Hero ─────────────────────────────────────────────────────────────── %>
-  <section class="px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pb-24">
+  <%# A game with a video gets the video header on tablets and computers; phones keep this hero %>
+  <%= render "games/video_hero", accent: accent, link_css: link_css if @game.youtube_id %>
+  <section class="px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pb-24 <%= "md:hidden" if @game.youtube_id %>">
     <div class="max-w-6xl mx-auto">
       <nav aria-label="<%= t(".breadcrumb") %>" class="mb-10 text-sm text-slate-400">
         <ol class="flex flex-wrap items-center gap-2">

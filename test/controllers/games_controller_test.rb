@@ -66,6 +66,17 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert_equal [ "Home", "Games", "Soup of Numbers" ], breadcrumb["itemListElement"].map { |i| i["name"] }
   end
 
+  test "a game with a video gets the video header on big screens; phones keep the classic one" do
+    get game_path(@game)
+    assert_select "[data-controller='game-video']", 0
+
+    @game.update!(video_url: "https://youtu.be/dQw4w9WgXcQ")
+    get game_path(@game)
+    assert_select "section.hidden.md\\:block[data-controller='game-video'][data-game-video-id-value='dQw4w9WgXcQ']"
+    assert_select "section.md\\:hidden h1", text: @game.name
+    assert_select "h1", 1
+  end
+
   test "sitemap lists the game pages" do
     get sitemap_path
     assert_includes response.body, "<loc>#{game_url(@game)}</loc>"

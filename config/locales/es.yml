@@ -158,6 +158,8 @@ es:
     blank: "Escribe un código de sala."
 
   games:
+    video_hero:
+      video_title: "Video de %{game} en juego"
     index:
       title: "Juegos de fiesta gratis para grupos – En una sola pantalla"
       description: "Elige un juego de fiesta gratis — trivia, deducción social, memoria, colores, batallas de tanques y más. Abre una sala en la pantalla grande y todos juegan desde su celular."

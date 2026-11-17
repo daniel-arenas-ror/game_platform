@@ -1,0 +1,42 @@
+<%# The game page header for a game with a video (Game#video_url), on tablets and computers only:
+    phones keep the classic hero (show.html.erb). The YouTube video plays muted on a loop behind
+    the title, loaded by game_video_controller after the page (the thumbnail shows until then).
+    The top-to-bottom gradient keeps the text readable: the one place the site uses a gradient. %>
+<section class="hidden md:block relative isolate overflow-hidden bg-slate-950"
+         data-controller="game-video" data-game-video-id-value="<%= @game.youtube_id %>"
+         data-game-video-title-value="<%= t(".video_title", game: @game.name) %>">
+  <div aria-hidden="true" class="absolute inset-0 -z-10 [container-type:size]">
+    <div class="absolute inset-0 bg-cover bg-center"
+         style="background-image: url('https://i.ytimg.com/vi/<%= @game.youtube_id %>/hqdefault.jpg')"></div>
+    <div data-game-video-target="frame" class="absolute inset-0"></div>
+    <div class="absolute inset-0 bg-linear-to-b from-slate-950/30 via-slate-950/55 to-slate-900"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 lg:px-8 pt-8 pb-14 min-h-[34rem] h-[78vh] max-h-[52rem] flex flex-col">
+    <nav aria-label="<%= t("games.show.breadcrumb") %>" class="text-sm text-slate-300">
+      <ol class="flex flex-wrap items-center gap-2">
+        <li><%= link_to t("game_pages.home"), root_path, class: "hover:text-white transition-colors #{link_css}" %></li>
+        <li aria-hidden="true" class="text-slate-300">/</li>
+        <li><%= link_to t("game_pages.games"), games_path, class: "hover:text-white transition-colors #{link_css}" %></li>
+        <li aria-hidden="true" class="text-slate-300">/</li>
+        <li aria-current="page" class="text-white"><%= @game.name %></li>
+      </ol>
+    </nav>
+
+    <div class="mt-auto max-w-2xl">
+      <p class="eyebrow <%= accent[:text] %> mb-3"><%= game_category_label(@game) %></p>
+      <%# A heading level 1 for screen readers; the page's <h1> is in the phone hero, hidden here %>
+      <p role="heading" aria-level="1" class="text-display text-6xl lg:text-7xl text-white text-balance mb-5 drop-shadow-lg"><%= @game.name %></p>
+      <% if @game.tagline.present? %>
+        <p class="font-display text-2xl lg:text-3xl font-bold <%= accent[:soft] %> text-pretty mb-4 drop-shadow"><%= @game.tagline %></p>
+      <% end %>
+      <p class="text-lg text-slate-200 text-pretty mb-8 drop-shadow"><%= @game.description %></p>
+
+      <div class="flex items-center gap-4">
+        <%= button_to t("games.show.start_game"), rooms_path(game_id: @game.id), method: :post, class: "btn btn-lg", form: select_game_analytics(@game) %>
+        <a href="#how-to-play" class="text-purple-200 hover:text-white font-semibold px-4 py-3 transition-colors <%= link_css %>"><%= t("games.show.how_to_play_link") %></a>
+      </div>
+      <p class="mt-4 text-sm text-slate-300"><%= t("games.show.free_note") %></p>
+    </div>
+  </div>
+</section>
