@@ -15,6 +15,7 @@ GAME_CODES.each do |code|
   attrs = YAML.load_file(Rails.root.join("db/seeds/games/#{code}.yml"))
   game  = Game.find_or_initialize_by(code: code)
   attrs = game.new_record? ? attrs.reverse_merge("listed" => true) : attrs.except("listed", "position")
+  attrs = attrs.reverse_merge("video_url" => nil) # taking it out of the YAML removes the video
   game.update!(attrs)
 end
 

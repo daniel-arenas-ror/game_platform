@@ -28,6 +28,35 @@ class GameTest < ActiveSupport::TestCase
 
   private
 
+  test "youtube_id reads every kind of YouTube link" do
+    {
+      "https://www.youtube.com/watch?v=dQw4w9WgXcQ"           => "dQw4w9WgXcQ",
+      "https://youtube.com/watch?v=dQw4w9WgXcQ&t=42s"         => "dQw4w9WgXcQ",
+      "https://m.youtube.com/watch?feature=share&v=dQw4w9WgXcQ" => "dQw4w9WgXcQ",
+      "https://youtu.be/dQw4w9WgXcQ?si=abc"                   => "dQw4w9WgXcQ",
+      "https://www.youtube.com/shorts/dQw4w9WgXcQ"            => "dQw4w9WgXcQ",
+      "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"    => "dQw4w9WgXcQ",
+      " https://youtu.be/dQw4w9WgXcQ "                        => "dQw4w9WgXcQ",
+      "https://vimeo.com/123456"                              => nil,
+      "https://www.youtube.com/watch?v=short"                 => nil,
+      "not a link"                                            => nil,
+      nil                                                     => nil
+    }.each do |url, id|
+      if id
+        assert_equal id, Game.new(video_url: url).youtube_id, url.inspect
+      else
+        assert_nil Game.new(video_url: url).youtube_id, url.inspect
+      end
+    end
+  end
+
+  test "video_url must be a YouTube video when set" do
+    assert make_game("Video Ok", video_url: "https://youtu.be/dQw4w9WgXcQ").valid?
+    game = Game.new(name: "Video Bad", code: "count_birds", description: "x", video_url: "https://vimeo.com/1")
+    assert_not game.valid?
+    assert game.errors.key?(:video_url)
+  end
+
   def make_game(name, **attrs)
     Game.create!(name: name, code: "count_birds", description: "x", **attrs).tap { |g| @games << g }
   end

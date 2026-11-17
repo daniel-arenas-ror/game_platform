@@ -28,6 +28,9 @@ class Game
   field :tips, type: Array, default: []
   field :perfect_for, type: Array, default: [] # keys of PERFECT_FOR
   field :faq, type: Array, default: [] # [{ "q" => "...", "a" => "..." }]
+  # A YouTube video of the game (any link: watch, youtu.be, shorts, embed). With one, the game page
+  # shows the video header on big screens. Videos stay on YouTube, never on our server.
+  field :video_url, type: String
 
   # Other languages of the text fields, from the YAML's `translations:` block:
   # { "es" => { "name" => "...", "how_to_play" => [...], ... } }. English lives in the fields themselves.
@@ -54,6 +57,24 @@ class Game
   # Slugs are in public, indexed URLs: once a game is live, never change its slug.
   before_validation { self.slug = name.to_s.parameterize.tr("_", "-") if slug.blank? }
   validates :slug, presence: true, format: { with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/ }
+  validate { errors.add(:video_url, "isn't a YouTube video link") if video_url.present? && youtube_id.nil? }
+
+  YOUTUBE_ID = /\A[\w-]{11}\z/
+  YOUTUBE_HOSTS = %w[youtube.com www.youtube.com m.youtube.com youtube-nocookie.com www.youtube-nocookie.com].freeze
+
+  # The 11-character YouTube video id from video_url, or nil.
+  def youtube_id
+    uri = URI.parse(video_url.to_s.strip)
+    id =
+      if uri.host == "youtu.be"
+        uri.path.delete_prefix("/")
+      elsif YOUTUBE_HOSTS.include?(uri.host)
+        Rack::Utils.parse_query(uri.query.to_s)["v"] || uri.path[%r{\A/(?:shorts|embed|live)/([^/]+)}, 1]
+      end
+    id if id.to_s.match?(YOUTUBE_ID)
+  rescue URI::InvalidURIError
+    nil
+  end
 
   def self.catalog
     in_catalog_order(visible.to_a)
