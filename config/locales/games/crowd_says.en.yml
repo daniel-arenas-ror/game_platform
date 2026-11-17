@@ -1,0 +1,57 @@
+# Crowd Says: in-game screen and its JS.
+en:
+  rooms:
+    games:
+      crowd_says:
+        edit:
+          mode: "PLAY"
+          mode_individual: "Everyone for themselves"
+          mode_individual_hint: "Your own points"
+          mode_teams: "Teams"
+          mode_teams_hint: "Answers count once per team"
+          rounds: "QUESTIONS"
+          questions:
+            one: "%{count} question"
+            other: "%{count} questions"
+          answer_time: "TIME TO ANSWER"
+          seconds:
+            one: "%{count} sec"
+            other: "%{count} sec"
+        index:
+          title: "Crowd Says"
+          sound: "Sound"
+          points: "Points"
+          get_ready: "Get ready!"
+          look_tv: "Look at the TV"
+          top_ten: "Name one of the top 10 answers"
+          your_guess: "Your answer"
+          send: "Send"
+          one_guess: "One answer per question"
+  js:
+    crowd_says:
+      round_of: "Question %{round} of %{total}"
+      get_ready: "Get ready!"
+      look_tv: "Look at the TV"
+      guessed: "%{done} of %{total} answered"
+      not_on_board: "Not on the board"
+      more:
+        one: "+%{count} more"
+        other: "+%{count} more"
+      points: "Points"
+      teams_points: "Teams · Points"
+      team_wins: "%{team} wins!"
+      your_team_wins: "🥇 Your team wins!"
+      team_round: "Your team: +%{points}"
+      sent: "Sent: %{text}"
+      wait_reveal: "Wait for the answers on the TV"
+      watch_tv: "Watch the TV…"
+      you_said: "You said: %{text}"
+      on_board: "On the board! #%{rank}"
+      not_on_board_mine: "Not on the board"
+      time_up: "Time's up!"
+      error: "Something went wrong. Start a new game."
+      teams:
+        red: "Red team"
+        blue: "Blue team"
+        green: "Green team"
+        yellow: "Yellow team"

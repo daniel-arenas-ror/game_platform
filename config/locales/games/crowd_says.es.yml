@@ -1,0 +1,57 @@
+# La gente dice: pantalla del juego y su JS.
+es:
+  rooms:
+    games:
+      crowd_says:
+        edit:
+          mode: "MODO"
+          mode_individual: "Cada uno por su cuenta"
+          mode_individual_hint: "Tus propios puntos"
+          mode_teams: "Equipos"
+          mode_teams_hint: "Cada respuesta cuenta una vez por equipo"
+          rounds: "PREGUNTAS"
+          questions:
+            one: "%{count} pregunta"
+            other: "%{count} preguntas"
+          answer_time: "TIEMPO PARA RESPONDER"
+          seconds:
+            one: "%{count} seg"
+            other: "%{count} seg"
+        index:
+          title: "La gente dice"
+          sound: "Sonido"
+          points: "Puntos"
+          get_ready: "¡Prepárense!"
+          look_tv: "Mira la TV"
+          top_ten: "Di una de las 10 respuestas más dichas"
+          your_guess: "Tu respuesta"
+          send: "Enviar"
+          one_guess: "Una respuesta por pregunta"
+  js:
+    crowd_says:
+      round_of: "Pregunta %{round} de %{total}"
+      get_ready: "¡Prepárense!"
+      look_tv: "Mira la TV"
+      guessed: "%{done} de %{total} respondieron"
+      not_on_board: "No está en el tablero"
+      more:
+        one: "+%{count} más"
+        other: "+%{count} más"
+      points: "Puntos"
+      teams_points: "Equipos · Puntos"
+      team_wins: "¡%{team} gana!"
+      your_team_wins: "🥇 ¡Ganó tu equipo!"
+      team_round: "Tu equipo: +%{points}"
+      sent: "Enviado: %{text}"
+      wait_reveal: "Espera las respuestas en la TV"
+      watch_tv: "Mira la TV…"
+      you_said: "Dijiste: %{text}"
+      on_board: "¡Está en el tablero! #%{rank}"
+      not_on_board_mine: "No está en el tablero"
+      time_up: "¡Se acabó el tiempo!"
+      error: "Algo salió mal. Empieza un juego nuevo."
+      teams:
+        red: "Equipo rojo"
+        blue: "Equipo azul"
+        green: "Equipo verde"
+        yellow: "Equipo amarillo"

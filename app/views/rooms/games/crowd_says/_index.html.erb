@@ -1,0 +1,117 @@
+<% is_host = session[:player_id].blank? %>
+
+<% if is_host %>
+  <%# ================================================================= %>
+  <%# HOST VIEW — TV: the question and the board of 10 hidden answers    %>
+  <%# ================================================================= %>
+  <div data-controller="crowd-says-host"
+       data-crowd-says-host-room-code-value="<%= @room.code %>"
+       class="flex flex-col h-dvh bg-slate-950 text-white overflow-hidden">
+
+    <%# Header %>
+    <div class="flex items-center justify-between gap-6 px-6 pt-5 pb-2">
+      <h1 class="text-2xl font-black tracking-widest uppercase text-amber-400"><%= t(".title") %></h1>
+      <p data-crowd-says-host-target="roundLabel" class="text-slate-300 font-bold text-lg"></p>
+      <div class="flex items-center gap-4">
+        <button type="button" data-action="crowd-says-host#toggleSound" data-crowd-says-host-target="soundButton"
+                class="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-bold text-slate-300 hover:text-white cursor-pointer">
+          🔊 <%= t(".sound") %>
+        </button>
+        <p class="text-slate-500 text-xs font-mono tracking-widest">
+          <%= t("rooms.games.shared.room") %> <span class="text-white font-bold"><%= @room.code %></span>
+        </p>
+      </div>
+    </div>
+
+    <%# The question, the time and who has guessed %>
+    <div class="px-6 pb-4 text-center">
+      <p data-crowd-says-host-target="question" class="font-black text-balance leading-tight text-3xl lg:text-5xl"><%= t(".get_ready") %></p>
+      <div class="mt-3 flex items-center justify-center gap-5 min-h-12">
+        <p data-crowd-says-host-target="countdown" class="font-mono font-black tabular-nums text-4xl"></p>
+        <p data-crowd-says-host-target="status" class="font-bold text-slate-300 text-lg"></p>
+        <div data-crowd-says-host-target="guessed" class="flex -space-x-2"></div>
+      </div>
+    </div>
+
+    <%# Bottom margin keeps the board clear of the Players button. %>
+    <div class="flex-1 min-h-0 flex gap-6 px-6 pb-16">
+      <div class="flex-1 min-w-0 flex flex-col gap-3">
+        <%# Ten slots, #1–5 on the left and #6–10 on the right, filled in by the controller %>
+        <div data-crowd-says-host-target="board" class="flex-1 min-h-0 grid grid-cols-2 grid-rows-5 grid-flow-col gap-3"></div>
+        <%# The reveal: guesses that weren't on the board, with who typed them %>
+        <div data-crowd-says-host-target="misses" class="hidden flex flex-wrap justify-center gap-2"></div>
+      </div>
+
+      <aside class="hidden md:flex w-72 shrink-0 flex-col gap-2 overflow-hidden">
+        <p data-crowd-says-host-target="scoresTitle" class="text-xs font-bold text-slate-400 tracking-widest uppercase"><%= t(".points") %></p>
+        <div data-crowd-says-host-target="scores" class="flex flex-col gap-2 min-h-0 overflow-hidden"></div>
+      </aside>
+    </div>
+
+    <%# Game over %>
+    <div data-crowd-says-host-target="phaseGameOver"
+         class="hidden absolute inset-0 z-30 overflow-y-auto bg-slate-950 px-8 py-10">
+      <div class="flex flex-col items-center text-center">
+        <p class="text-7xl mb-3">🏆</p>
+        <h2 class="text-5xl font-black tracking-wide"><%= t("rooms.games.shared.game_over") %></h2>
+        <p data-crowd-says-host-target="winner" class="mt-3 text-2xl font-black text-amber-400"></p>
+        <div data-crowd-says-host-target="finalScores" class="flex flex-col gap-2 w-full max-w-xl mt-6 text-left"></div>
+        <div class="flex flex-col items-center mt-6">
+          <button data-action="crowd-says-host#restart"
+                  class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black px-10 py-3 rounded-xl uppercase tracking-widest text-lg transition-colors cursor-pointer">
+            <%= t("rooms.games.shared.play_again") %>
+          </button>
+          <%= render partial: "rooms/games/change_game", locals: { room: @room, games: @games } %>
+        </div>
+        <%= game_over_ad %>
+      </div>
+    </div>
+  </div>
+
+<% else %>
+  <%# ================================================================= %>
+  <%# PLAYER VIEW — phone: the question and one guess                    %>
+  <%# ================================================================= %>
+  <% current_player %>
+  <div data-controller="crowd-says-player"
+       data-crowd-says-player-room-code-value="<%= @room.code %>"
+       data-crowd-says-player-player-id-value="<%= session[:player_id] %>"
+       class="fixed inset-0 bg-slate-950 text-white overflow-y-auto">
+
+    <%# The player's team, in teams mode %>
+    <p data-crowd-says-player-target="team" class="hidden absolute top-4 inset-x-0 mx-auto w-fit rounded-full px-4 py-1 text-sm font-black"></p>
+
+    <%# Waiting, guess sent, the reveal %>
+    <div data-crowd-says-player-target="phaseMessage"
+         class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+      <p data-crowd-says-player-target="messageTitle" class="font-black text-4xl text-balance"><%= t(".get_ready") %></p>
+      <p data-crowd-says-player-target="messageHint" class="text-slate-300 text-lg text-balance"><%= t(".look_tv") %></p>
+      <p data-crowd-says-player-target="messagePoints" class="mt-4 font-black text-2xl tabular-nums"></p>
+    </div>
+
+    <%# The question and the guess box %>
+    <form data-crowd-says-player-target="phaseGuess" data-action="submit->crowd-says-player#send"
+          class="hidden min-h-full flex flex-col items-center justify-start gap-4 px-5 pt-14 pb-24 text-center">
+      <p data-crowd-says-player-target="countdown" class="font-mono font-black text-3xl tabular-nums"></p>
+      <p class="font-bold uppercase tracking-widest text-amber-400 text-sm"><%= t(".top_ten") %></p>
+      <p data-crowd-says-player-target="question" class="font-bold text-2xl text-balance"></p>
+      <input data-crowd-says-player-target="input" type="text" maxlength="40" required
+             autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="send"
+             aria-label="<%= t(".your_guess") %>" placeholder="<%= t(".your_guess") %>"
+             class="w-full max-w-sm rounded-xl border-2 border-slate-700 bg-slate-900 px-4 py-3 text-center text-2xl font-bold text-white focus:border-amber-400 focus:outline-none">
+      <button type="submit"
+              class="w-full max-w-sm rounded-xl bg-amber-400 py-3 text-lg font-black uppercase tracking-widest text-slate-950 active:bg-amber-300 cursor-pointer">
+        <%= t(".send") %>
+      </button>
+      <p class="text-slate-500 text-sm"><%= t(".one_guess") %></p>
+    </form>
+
+    <%# Game over %>
+    <div data-crowd-says-player-target="phaseGameOver"
+         class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950 text-center px-6">
+      <p data-crowd-says-player-target="gameOverTitle" class="font-black text-4xl tracking-wide text-balance"></p>
+      <p data-crowd-says-player-target="gameOverPoints" class="text-slate-300 font-bold text-xl tabular-nums"></p>
+      <p class="text-slate-600 text-xs mt-6 font-mono"><%= t("rooms.games.shared.waiting_restart") %></p>
+    </div>
+  </div>
+<% end %>
