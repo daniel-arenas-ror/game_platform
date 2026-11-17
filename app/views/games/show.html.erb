@@ -141,6 +141,9 @@
     </section>
   <% end %>
 
+  <%# Below the amount of players %>
+  <%= ad_slot :games, css: "px-4 sm:px-6 lg:px-8 pb-12 max-w-3xl mx-auto" %>
+
   <%# ── Tips ─────────────────────────────────────────────────────────────── %>
   <% if @game.tips.any? %>
     <section class="px-4 sm:px-6 lg:px-8 py-20 sm:py-24 border-t border-slate-800" aria-labelledby="tips-title">
