@@ -1,6 +1,7 @@
 # Slug is a public URL (/games/doodle-dash) — never change it once live.
 name: Doodle Dash
 slug: doodle-dash
+video_url: https://youtu.be/50jryXLvkE8 # muted loop in the game page header (768px+)
 description: One player draws a secret word on their phone, the drawing appears live on the
   big screen, and everyone races to guess it. The faster you guess, the more you score!
 tagline: You draw a cat. Everyone guesses "potato". Classic.
