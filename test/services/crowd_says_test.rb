@@ -74,6 +74,8 @@ class CrowdSaysTest < ActiveSupport::TestCase
     assert_nil CS.match("", list, "en")
     assert_equal 0, CS.match("las hamburguesas", [ %w[Hamburguesa] ], "es")
     assert_equal 0, CS.match("sandia", [ %w[Sandía] ], "es")
+    assert_equal 1, CS.match("basebal", [ %w[Basketball], %w[Baseball] ], "en"), "the closest answer, not the first"
+    assert_equal 0, CS.match("basetball", [ %w[Basketball], %w[Baseball] ], "en"), "a tie goes to the more popular one"
   end
 
   test "points: 10 for #1 down to 1 for #10, 0 off the board" do
@@ -108,6 +110,8 @@ class CrowdSaysTest < ActiveSupport::TestCase
     board = svc.public_state["board"]
     assert_equal 10, board.size
     assert_equal [ answer(0), 10 ], board[0].values_at("answer", "points")
+    assert_equal [ nil, 9 ], board[1].values_at("answer", "points"), "answers nobody found stay secret"
+    assert_equal 8, board.count { _1["answer"].nil? }
     assert_equal ids(@ana, @dani).sort, board[0]["found_by"].sort
     assert_equal ids(@beto), board[3]["found_by"]
     assert_nil svc.public_state["guesses"][@cata.id.to_s]["rank"]

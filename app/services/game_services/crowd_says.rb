@@ -1,7 +1,8 @@
 module GameServices
   # The TV asks a question ("Name a fast food people love") that has 10 answers, most popular first.
   # Every phone types one guess. An answer on the list scores 10 points for #1 down to 1 for #10;
-  # anything else scores 0. The TV then reveals the list from #10 up to #1.
+  # anything else scores 0. The TV then goes down the board from #10 up to #1, naming only the
+  # answers someone found.
   #
   # Teams mode: the players are split into teams; everyone still guesses on their own phone, and the
   # team scores each answer its members found once (two teammates on "pizza" count once). Every
@@ -13,7 +14,7 @@ module GameServices
     LOCALES = %w[en es].freeze
 
     # Questions per room language and pack: config/crowd_says/<pack>.<locale>.yml.
-    PACKS = %w[general].freeze
+    PACKS = %w[general food christmas].freeze
     DEFAULT_PACK = "general"
     QUESTIONS = LOCALES.to_h do |locale|
       [ locale, PACKS.to_h do |pack|
@@ -99,16 +100,18 @@ module GameServices
     end
 
     # The index (0 = most popular) of the answer a guess names, or nil. An exact match (after
-    # WordMatch.bare) anywhere on the list wins over a one-typo match.
+    # WordMatch.bare) anywhere on the list wins over a one-typo match; between typo matches, the
+    # closest form, then the more popular answer.
     def self.match(guess, answers, locale)
       guess = WordMatch.bare(guess, locale)
       return nil if guess.empty?
 
       variants = answers.map { |forms| forms.map { WordMatch.bare(_1, locale) } }
       variants.index { |forms| forms.include?(guess) } ||
-        variants.index do |forms|
-          forms.any? { |form| form.length >= TYPO_MIN_LENGTH && DidYouMean::Levenshtein.distance(guess, form) <= 1 }
-        end
+        variants.each_with_index.filter_map do |forms, rank|
+          distance = forms.select { _1.length >= TYPO_MIN_LENGTH }.map { DidYouMean::Levenshtein.distance(guess, _1) }.min
+          [ distance, rank ] if distance && distance <= 1
+        end.min&.last
     end
 
     def self.points_for(rank)
@@ -204,8 +207,9 @@ module GameServices
       @room.game_state["questions"].to_a.size
     end
 
-    # What every screen may see: the question, who has guessed, and only at the reveal the list
-    # (with who found each answer) and everyone's guess.
+    # What every screen may see: the question, who has guessed, and at the reveal everyone's guess
+    # and the board, where only the answers someone found are named: the others stay secret, so a
+    # question that comes up again is still worth guessing.
     def public_state
       state = @room.game_state
       shown = state.except(*INTERNAL_KEYS)
@@ -218,8 +222,8 @@ module GameServices
       if REVEALED.include?(shown["phase"]) && question.any?
         guesses = state["guesses"].to_h
         shown["board"] = question["answers"].each_with_index.map do |forms, rank|
-          { "answer" => forms.first, "points" => self.class.points_for(rank),
-            "found_by" => guesses.select { |_, g| g["rank"] == rank }.keys }
+          found_by = guesses.select { |_, g| g["rank"] == rank }.keys
+          { "answer" => (forms.first if found_by.any?), "points" => self.class.points_for(rank), "found_by" => found_by }
         end
         shown["guesses"] = guesses
       end

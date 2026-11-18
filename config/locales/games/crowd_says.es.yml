@@ -17,6 +17,13 @@ es:
           seconds:
             one: "%{count} seg"
             other: "%{count} seg"
+          pack: "PREGUNTAS SOBRE"
+          pack_general: "La vida diaria"
+          pack_general_hint: "Casa, trabajo, vacaciones, animales"
+          pack_food: "🍕 Comida"
+          pack_food_hint: "Antojos, comidas, postres"
+          pack_christmas: "🎄 Navidad"
+          pack_christmas_hint: "Árbol, regalos, villancicos"
         index:
           title: "La gente dice"
           sound: "Sonido"

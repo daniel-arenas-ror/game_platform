@@ -13,8 +13,9 @@ const TICK_FROM   = 5  // seconds left when the countdown starts ticking
 const MISSES      = 8  // wrong guesses shown under the board at the reveal; the rest are counted
 const FACES       = 12 // avatars of who has guessed, next to the countdown
 
-// The TV. Shows the question and the board of 10 hidden answers; at the reveal it turns them over
-// from #10 up to #1, each with the avatars of who found it. The server sends the state on every phase
+// The TV. Shows the question and the board of 10 hidden answers; at the reveal it goes down the
+// board from #10 up to #1 and opens the answers someone found, with their avatars. The server never
+// sends the answers nobody found, so they stay secret for the next time the question comes up. The server sends the state on every phase
 // change ("state") and each guess as it comes in ("guessed"). Teams mode lists the teams' points.
 export default class extends Controller {
   static values  = { roomCode: String }
@@ -159,14 +160,15 @@ export default class extends Controller {
     const board = this.state.board || []
     const slots = Array.from({ length: ANSWERS }, (_, rank) => {
       const entry = board[rank]
-      const open  = entry && this.isOpen(rank)
-      const found = open && entry.found_by.length > 0
-      const look  = !open ? "border-slate-700 bg-slate-800"
-        : found ? "border-amber-400 bg-amber-400/15"
-        : "border-slate-700 bg-slate-900"
+      const open  = entry && this.isOpen(rank) && entry.answer
+      const found = !!open
+      const passed = entry && this.isOpen(rank) && !entry.answer // nobody found it: stays closed, dimmed
+      const look  = found ? "border-amber-400 bg-amber-400/15"
+        : passed ? "border-slate-800 bg-slate-900 opacity-60"
+        : "border-slate-700 bg-slate-800"
       const faces = open ? entry.found_by.slice(0, 6).map((id) => this.nicknames[id] ? avatarHtml(this.nicknames[id], "size-8 ring-2 ring-slate-900") : "").join("") : ""
       const more  = open && entry.found_by.length > 6 ? `<span class="text-xs font-bold text-slate-300 pl-3">+${entry.found_by.length - 6}</span>` : ""
-      const answer = open ? `<span class="flex-1 min-w-0 truncate font-black text-2xl lg:text-3xl uppercase ${found ? "text-white" : "text-slate-400"}">${escapeHtml(entry.answer)}</span>`
+      const answer = open ? `<span class="flex-1 min-w-0 truncate font-black text-2xl lg:text-3xl uppercase text-white">${escapeHtml(entry.answer)}</span>`
         : `<span class="flex-1"></span>`
 
       return `<div class="flex items-center gap-3 rounded-2xl border-2 ${look} px-4 min-h-0 transition-colors duration-300">

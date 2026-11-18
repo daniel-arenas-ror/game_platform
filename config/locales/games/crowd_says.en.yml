@@ -17,6 +17,13 @@ en:
           seconds:
             one: "%{count} sec"
             other: "%{count} sec"
+          pack: "QUESTIONS ABOUT"
+          pack_general: "Everyday life"
+          pack_general_hint: "Home, work, holidays, animals"
+          pack_food: "🍕 Food"
+          pack_food_hint: "Snacks, dinners, desserts"
+          pack_christmas: "🎄 Christmas"
+          pack_christmas_hint: "Trees, presents, carols"
         index:
           title: "Crowd Says"
           sound: "Sound"
