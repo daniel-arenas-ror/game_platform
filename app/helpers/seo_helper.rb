@@ -5,6 +5,7 @@ module SeoHelper
   SOCIAL_LINKS = {
     instagram:   "https://www.instagram.com/groupartyapp/",
     facebook:    "https://www.facebook.com/people/Grouparty/61595250658170/",
+    youtube:     "https://www.youtube.com/channel/UCOKwg_EbzgF3W3adrrLYSLw",
     producthunt: "https://www.producthunt.com/products/grouparty"
   }.freeze
 
