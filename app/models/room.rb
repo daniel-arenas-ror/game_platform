@@ -13,8 +13,8 @@ class Room
   # Every channel and game loop finds its room by code, several times a second while a game runs:
   # without this index each lookup reads every room ever created. Create it with
   # `bin/rails db:mongoid:create_indexes` (also after deploying a new index).
-  # Rooms without a code (none in production) are left out, so they can't break the unique index.
-  index({ code: 1 }, { unique: true, partial_filter_expression: { code: { "$type" => "string" } } })
+  # Sparse: a room without a code (none in production) is left out instead of breaking the unique index.
+  index({ code: 1 }, { unique: true, sparse: true })
 
   # Since you want "in-memory" feel, you can still use Mongo 
   # or store the temporary state in a Hash field
