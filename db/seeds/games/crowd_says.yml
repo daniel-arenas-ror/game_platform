@@ -18,8 +18,9 @@ long_description: >-
   Crowd Says is a guess-what-most-people-say game for the big screen. Each round the TV asks a
   question, like "Name something people forget at home", with a board of 10 hidden answers ranked from
   the most popular to the least. Everyone types one answer on their phone. When the time is up, the
-  big screen turns the answers over from number 10 up to number 1, with the faces of everyone who
-  found each one, and the guesses that weren't on the board. Number 1 is worth 10 points, number 2 is
+  big screen goes down the board from number 10 up to number 1 and opens every answer someone found,
+  with the faces of who found it, then the guesses that weren't on the board. Answers nobody found
+  stay hidden, so a question is still a challenge the next time it comes up. Number 1 is worth 10 points, number 2 is
   worth 9, all the way down to 1 point for number 10. Spelling doesn't have to be perfect: accents,
   capitals and plurals don't matter, one typo is forgiven, and common ways of saying the same thing
   count too. Play everyone for themselves, or split into teams: teammates guess on their own phones,
@@ -30,7 +31,7 @@ how_to_play:
   - The host picks everyone for themselves or teams, 5, 8 or 10 questions, 20, 30 or 45 seconds to answer, and the questions (everyday life, food or Christmas).
   - The big screen shows a question and a board of 10 hidden answers, most popular first.
   - Type one answer on your phone. Your phone only says it was sent, so the board stays a surprise.
-  - The big screen turns the answers over from 10 up to 1. Number 1 scores 10 points, number 2 scores 9, down to 1 point for number 10. Anything else scores 0.
+  - The big screen goes down the board from 10 up to 1 and opens the answers someone found. Number 1 scores 10 points, number 2 scores 9, down to 1 point for number 10. Anything else scores 0.
   - After the last question, the player or team with the most points wins.
 tips:
   - Don't be clever. The obvious answer is usually number 1, and it's worth the most.
@@ -48,6 +49,8 @@ faq:
     a: The lists are our own ranking of what most people would say. They aren't from a survey, which is half the fun when the room disagrees with the board.
   - q: Does my answer have to be spelled exactly right?
     a: No. Accents, capitals and plurals don't matter, one wrong, missing or extra letter is forgiven on longer words, and common other ways of saying an answer count too, like "fries" for "french fries".
+  - q: Do you see the whole list at the end?
+    a: No. Only the answers someone in the room found are shown. The rest stay hidden, so the next time a question comes up there's still something left to find.
   - q: Is there a Christmas version?
     a: Yes. Pick the Christmas questions before you start, about trees, presents, carols, Christmas films and winter.
   - q: Does it work in Spanish?
@@ -69,8 +72,10 @@ translations:
       La gente dice es un juego de adivinar lo que diría la mayoría, hecho para la pantalla grande. En
       cada ronda la TV hace una pregunta, como "Di algo que la gente olvida en casa", con un tablero de 10
       respuestas ocultas, de la más popular a la menos. Todos escriben una respuesta en el celular.
-      Cuando se acaba el tiempo, la pantalla grande voltea las respuestas desde la 10 hasta la 1, con las
-      caras de quienes encontraron cada una, y las respuestas que no estaban en el tablero. La número 1
+      Cuando se acaba el tiempo, la pantalla grande recorre el tablero desde la 10 hasta la 1 y abre cada
+      respuesta que alguien encontró, con las caras de quienes la dijeron, y luego las respuestas que no
+      estaban en el tablero. Las que nadie encontró siguen ocultas, así que la pregunta sigue siendo un
+      reto la próxima vez que salga. La número 1
       vale 10 puntos, la 2 vale 9, y así hasta 1 punto por la número 10. No hace falta escribir perfecto:
       las tildes, las mayúsculas y el plural no importan, se perdona una errata, y también cuentan las
       formas comunes de decir lo mismo en distintos países. Jueguen cada uno por su cuenta o por equipos:
@@ -82,7 +87,7 @@ translations:
       - El anfitrión elige cada uno por su cuenta o equipos, 5, 8 o 10 preguntas, 20, 30 o 45 segundos para responder, y las preguntas (vida diaria, comida o Navidad).
       - La pantalla grande muestra una pregunta y un tablero de 10 respuestas ocultas, la más popular primero.
       - Escribe una respuesta en tu celular. El celular solo te dice que se envió, así el tablero sigue siendo una sorpresa.
-      - La pantalla grande voltea las respuestas de la 10 a la 1. La número 1 vale 10 puntos, la 2 vale 9, hasta 1 punto por la 10. Lo demás vale 0.
+      - La pantalla grande recorre el tablero de la 10 a la 1 y abre las respuestas que alguien encontró. La número 1 vale 10 puntos, la 2 vale 9, hasta 1 punto por la 10. Lo demás vale 0.
       - Después de la última pregunta, gana el jugador o el equipo con más puntos.
     tips:
       - No te pases de listo. La respuesta obvia suele ser la número 1, y es la que más vale.
@@ -99,6 +104,8 @@ translations:
         a: Las listas son nuestra propia clasificación de lo que diría la mayoría. No salen de una encuesta, y eso es la mitad de la gracia cuando la sala no está de acuerdo con el tablero.
       - q: ¿Tengo que escribir la respuesta perfecta?
         a: No. Las tildes, las mayúsculas y el plural no importan, en las palabras largas se perdona una letra de más, de menos o cambiada, y también cuentan otras formas comunes de decirlo, como "palomitas" por "crispetas".
+      - q: ¿Se ve la lista completa al final?
+        a: No. Solo se muestran las respuestas que alguien de la sala encontró. Las demás siguen ocultas, así que la próxima vez que salga una pregunta todavía queda algo por descubrir.
       - q: ¿Hay una versión de Navidad?
         a: Sí. Elige las preguntas de Navidad antes de empezar, sobre el árbol, los regalos, la novena, el pesebre y los villancicos.
       - q: ¿Funciona en español?
