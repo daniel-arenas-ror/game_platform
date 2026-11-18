@@ -1,0 +1,19 @@
+<%# The game's video under "How to play", for games with a video_url: the thumbnail and a play
+    button; the YouTube player loads only when it's pressed (youtube_embed_controller). %>
+<div class="relative mt-8 aspect-video overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl shadow-black/40"
+     data-controller="youtube-embed" data-youtube-embed-id-value="<%= game.youtube_id %>"
+     data-youtube-embed-title-value="<%= t("games.video_hero.video_title", game: game.name) %>">
+  <button type="button" data-action="youtube-embed#play"
+          aria-label="<%= t(".play", game: game.name) %>"
+          class="group absolute inset-0 size-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-purple-400">
+    <img src="https://i.ytimg.com/vi/<%= game.youtube_id %>/hqdefault.jpg" alt="" loading="lazy" decoding="async"
+         class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105">
+    <span class="absolute inset-0 bg-slate-950/30 transition-colors group-hover:bg-slate-950/10"></span>
+    <span class="absolute inset-0 grid place-items-center">
+      <span class="grid place-items-center size-20 rounded-full bg-red-600 text-white shadow-xl shadow-black/50 transition-transform group-hover:scale-110">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="size-9 translate-x-0.5" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+      </span>
+    </span>
+    <span class="absolute left-4 bottom-4 rounded-full bg-slate-950/80 px-3 py-1 text-sm font-bold text-white"><%= t(".watch") %></span>
+  </button>
+</div>

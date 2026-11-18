@@ -22,6 +22,7 @@
         <section class="text-center lg:text-left">
           <p class="eyebrow <%= accent[:text] %>"><%= game_category_label(@game) %></p>
           <h1 class="mt-2 text-display text-5xl lg:text-6xl text-white text-balance"><%= @game.name %></h1>
+          <%= render "rooms/watch_video", game: @game, css: "mt-4" %>
 
           <p class="mt-8 eyebrow text-slate-400"><%= t(".code_label") %></p>
           <%# Read across the room: one big tile per character %>
@@ -93,7 +94,10 @@
         </section>
 
         <section class="mt-8" aria-labelledby="lobby-how-to-play">
-          <h2 id="lobby-how-to-play" class="font-display text-2xl font-extrabold"><%= t(".how_to_play") %></h2>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="lobby-how-to-play" class="font-display text-2xl font-extrabold"><%= t(".how_to_play") %></h2>
+            <%= render "rooms/watch_video", game: @game %>
+          </div>
           <% if game_instruction_image?(@game) && game_image_text_free?(@game) %>
             <%= game_image_tag @game, alt: t(".image_alt", game: @game.name), priority: true, sizes: "(min-width: 400px) 384px, 90vw",
                   class: "mt-4 w-full h-auto rounded-3xl border border-slate-700" %>

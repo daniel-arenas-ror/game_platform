@@ -102,6 +102,7 @@
         <div class="lg:sticky lg:top-28 self-start" data-reveal>
           <p class="<%= section_label %>"><%= t(".step_by_step") %></p>
           <h2 id="how-to-play-title" class="<%= section_title %>"><%= t(".how_to_play", game: @game.name) %></h2>
+          <%= render "games/how_to_play_video", game: @game if @game.youtube_id %>
         </div>
         <ol class="relative space-y-4 before:absolute before:left-7 before:top-6 before:bottom-6 before:w-0.5 before:bg-slate-800" data-reveal-stagger="90">
           <% @game.how_to_play.each_with_index do |step, i| %>

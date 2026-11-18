@@ -1,0 +1,9 @@
+<%# A small link to the game's video on YouTube, in a new tab: only for games with a video_url. %>
+<% if game.youtube_id %>
+  <%= link_to game.youtube_watch_url, target: "_blank", rel: "noopener",
+        aria: { label: t("rooms.show.watch_video_label", game: game.name) },
+        class: "inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800 px-3 py-1 text-sm font-semibold text-slate-300 hover:text-white hover:border-slate-500 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 #{local_assigns[:css]}" do %>
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 text-red-500" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+    <%= t("rooms.show.watch_video") %>
+  <% end %>
+<% end %>

@@ -167,6 +167,9 @@ en:
     blank: "Enter a room code."
 
   games:
+    how_to_play_video:
+      play: "Play the %{game} video"
+      watch: "Watch how to play"
     video_hero:
       video_title: "%{game} gameplay video"
     index:
@@ -312,6 +315,8 @@ en:
       configuration: "%{game} Configuration"
       save: "SAVE & READY"
     show:
+      watch_video: "Watch how to play"
+      watch_video_label: "Watch how to play %{game} on YouTube (opens in a new tab)"
       room: "ROOM: %{code}"
       image_alt: "%{game} — how to play"
       scan: "Scan to join the game"

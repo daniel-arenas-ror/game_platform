@@ -159,6 +159,9 @@ es:
     blank: "Escribe un código de sala."
 
   games:
+    how_to_play_video:
+      play: "Reproducir el video de %{game}"
+      watch: "Mira cómo se juega"
     video_hero:
       video_title: "Video de %{game} en juego"
     index:
@@ -302,6 +305,8 @@ es:
       configuration: "Configuración de %{game}"
       save: "GUARDAR Y LISTO"
     show:
+      watch_video: "Mira cómo se juega"
+      watch_video_label: "Mira cómo se juega %{game} en YouTube (se abre en otra pestaña)"
       room: "SALA: %{code}"
       image_alt: "%{game} — cómo se juega"
       scan: "Escanea para unirte al juego"

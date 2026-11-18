@@ -70,10 +70,12 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     get game_path(@game)
     assert_select "[data-controller='game-video']", 0
 
-    @game.update!(video_url: "https://youtu.be/dQw4w9WgXcQ")
+    @game.update!(video_url: "https://youtu.be/dQw4w9WgXcQ", how_to_play: [ "Find the number" ])
     get game_path(@game)
     assert_select "section.hidden.md\\:block[data-controller='game-video'][data-game-video-id-value='dQw4w9WgXcQ']"
     assert_select "section.md\\:hidden h1", text: @game.name
+    assert_select "#how-to-play [data-controller='youtube-embed'][data-youtube-embed-id-value='dQw4w9WgXcQ'] button"
+    assert_select "#how-to-play iframe", 0 # the player loads only when someone presses play
     assert_select "h1", 1
   end
 
