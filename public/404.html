@@ -1,135 +1,202 @@
 <!doctype html>
-
+<!-- Served as a plain file by Rails for any address that doesn't exist (and hidden games), so it can't
+     use the app's CSS, fonts or helpers: everything is inline. English in the HTML; a script switches
+     to Spanish for /es addresses or a Spanish "locale" cookie. Same palette as the site, no gradients. -->
 <html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f172a">
+  <title>Room 404 not found | Grouparty</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --line: #334155; --text: #f8fafc; --muted: #94a3b8; --purple: #a855f7; --pink: #ec4899; --yellow: #facc15; --green: #22c55e; }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { min-height: 100%; }
+    body {
+      background: var(--bg); color: var(--text); overflow-x: hidden;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      display: grid; place-items: center; min-height: 100dvh; padding: 32px 16px;
+    }
+    main { width: 100%; max-width: 640px; text-align: center; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; font-size: 20px; margin-bottom: 36px; }
+    .logo img { width: 36px; height: 36px; }
 
-  <head>
+    /* "4 0 4" as a room code, like the lobby's code tiles */
+    .code { display: flex; justify-content: center; gap: 14px; margin-bottom: 28px; }
+    .tile {
+      width: clamp(76px, 22vw, 116px); aspect-ratio: 4 / 5; border-radius: 22px; border: 0; cursor: pointer;
+      display: grid; place-items: center; font-size: clamp(52px, 15vw, 84px); font-weight: 900; line-height: 1; color: #0f172a;
+      box-shadow: 0 8px 0 rgba(0, 0, 0, .35); transition: transform .15s ease;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+    .tile:nth-child(1) { background: var(--purple); color: #fff; --tilt: -6deg; }
+    .tile:nth-child(2) { background: var(--yellow); --tilt: 4deg; animation-delay: -.8s; }
+    .tile:nth-child(3) { background: var(--pink); color: #fff; --tilt: -3deg; animation-delay: -1.6s; }
+    .tile:active { transform: translateY(6px) scale(.96); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+    .tile:focus-visible, .btn:focus-visible, .blame:focus-visible { outline: 3px solid var(--purple); outline-offset: 4px; }
+    @keyframes bob { 0%, 100% { transform: rotate(var(--tilt)) translateY(0) } 50% { transform: rotate(var(--tilt)) translateY(-10px) } }
+    .tile.spin { animation: spin .6s ease; }
+    @keyframes spin { to { transform: rotate(calc(var(--tilt) + 360deg)) } }
 
-    <title>The page you were looking for doesn't exist (404 Not found)</title>
+    .eyebrow { color: #c084fc; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 13px; margin-bottom: 10px; }
+    h1, .tile, .logo { font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif; }
+    h1 { font-size: clamp(30px, 7vw, 48px); line-height: 1.05; font-weight: 900; margin-bottom: 14px; text-wrap: balance; }
+    .lead { color: var(--muted); font-size: 18px; line-height: 1.5; text-wrap: pretty; margin: 0 auto 28px; max-width: 520px; }
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="initial-scale=1, width=device-width">
-    <meta name="robots" content="noindex, nofollow">
+    /* "Who's to blame?": a new excuse on every press */
+    .excuse { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 28px; }
+    .excuse p { font-size: 19px; font-weight: 700; line-height: 1.4; min-height: 2.8em; display: grid; place-items: center; text-wrap: balance; }
+    .excuse p.pop { animation: pop .35s ease-out; }
+    @keyframes pop { 0% { transform: scale(.85); opacity: 0 } 60% { transform: scale(1.05); opacity: 1 } 100% { transform: scale(1) } }
+    .blame { margin-top: 12px; background: none; border: 2px dashed var(--line); color: var(--muted); border-radius: 999px; padding: 8px 18px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .blame:hover { color: var(--text); border-color: var(--muted); }
 
-    <style>
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 14px 26px; border-radius: 16px; font-weight: 900; font-size: 16px; text-decoration: none;
+      background: var(--purple); color: #fff; box-shadow: 0 5px 0 #6b21a8; transition: transform .1s ease, box-shadow .1s ease;
+    }
+    .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #6b21a8; }
+    .btn.alt { background: var(--card); color: var(--text); box-shadow: 0 5px 0 #0b1220; border: 1px solid var(--line); }
+    .btn.go { background: var(--green); color: #052e16; box-shadow: 0 5px 0 #15803d; }
+    .hint { margin-top: 26px; color: var(--muted); font-size: 13px; }
 
-      *, *::before, *::after {
-        box-sizing: border-box;
-      }
+    .confetti { position: fixed; top: -12px; width: 8px; height: 13px; border-radius: 2px; pointer-events: none; z-index: 10; animation: fall linear forwards; }
+    @keyframes fall { to { transform: translate(var(--drift), 110vh) rotate(var(--spin)) } }
 
-      * {
-        margin: 0;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      .tile, .tile.spin, .excuse p.pop { animation: none; transform: rotate(var(--tilt)); }
+      .confetti { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="logo" href="/" data-home><img src="/icon.svg" alt="" width="36" height="36">Grouparty</a>
 
-      html {
-        font-size: 16px;
-      }
+    <div class="code" aria-hidden="true">
+      <button class="tile" type="button" tabindex="-1">4</button>
+      <button class="tile" type="button" tabindex="-1">0</button>
+      <button class="tile" type="button" tabindex="-1">4</button>
+    </div>
 
-      body {
-        background: #FFF;
-        color: #261B23;
-        display: grid;
-        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Aptos, Roboto, "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-        font-size: clamp(1rem, 2.5vw, 2rem);
-        -webkit-font-smoothing: antialiased;
-        font-style: normal;
-        font-weight: 400;
-        letter-spacing: -0.0025em;
-        line-height: 1.4;
-        min-height: 100dvh;
-        place-items: center;
-        text-rendering: optimizeLegibility;
-        -webkit-text-size-adjust: 100%;
-      }
+    <p class="eyebrow" data-t="eyebrow">Error 404 · Page not found</p>
+    <h1 data-t="title">This party doesn't exist</h1>
+    <p class="lead" data-t="lead">We checked under the sofa, behind the TV and inside the popcorn bowl. Nothing. Either the room closed, the link is wrong, or this page never existed.</p>
 
-      #error-description {
-        fill: #d30001;
-      }
+    <section class="excuse" aria-live="polite">
+      <p id="excuse" data-t="excuse0">Someone typed the address with their elbow.</p>
+      <button class="blame" type="button" id="blame" data-t="blame">🎲 Blame someone else</button>
+    </section>
 
-      #error-id {
-        fill: #f0eff0;
-      }
+    <div class="actions">
+      <a class="btn" href="/games" data-path="/games" data-t="games">Pick a game</a>
+      <a class="btn go" href="/join" data-path="/join" data-t="join">Join a room</a>
+      <a class="btn alt" href="/" data-home data-t="home">Home</a>
+    </div>
+    <p class="hint" data-t="hint">Psst: tap the 4 0 4.</p>
+  </main>
 
-      @media (prefers-color-scheme: dark) {
-        body {
-          background: #101010;
-          color: #e0e0e0;
+  <script>
+    (function () {
+      var TEXT = {
+        en: {
+          docTitle: "Room 404 not found | Grouparty",
+          eyebrow: "Error 404 · Page not found",
+          title: "This party doesn't exist",
+          lead: "We checked under the sofa, behind the TV and inside the popcorn bowl. Nothing. Either the room closed, the link is wrong, or this page never existed.",
+          blame: "🎲 Blame someone else",
+          games: "Pick a game", join: "Join a room", home: "Home",
+          hint: "Psst: tap the 4 0 4.",
+          excuses: [
+            "Someone typed the address with their elbow.",
+            "The host closed the room and went to make popcorn.",
+            "A ghost from Haunted House took it. It does that.",
+            "It's hiding in a crowd of 150 people. Try Character Hunt.",
+            "The Doodle Dash artist drew this page. Nobody could tell what it was.",
+            "The crowd said \"this page\" and it wasn't on the board.",
+            "It lost at Tug of War and got dragged off the internet.",
+            "It was in the sequence, but you tapped the wrong square.",
+            "The cat walked across the keyboard. Classic cat.",
+            "It went to get snacks five minutes ago. Still not back."
+          ]
+        },
+        es: {
+          docTitle: "Sala 404 no encontrada | Grouparty",
+          eyebrow: "Error 404 · Página no encontrada",
+          title: "Esta fiesta no existe",
+          lead: "Buscamos debajo del sofá, detrás de la tele y dentro del tazón de crispetas. Nada. O la sala se cerró, o el enlace está mal, o esta página nunca existió.",
+          blame: "🎲 Echarle la culpa a otro",
+          games: "Elegir un juego", join: "Unirse a una sala", home: "Inicio",
+          hint: "Psst: toca el 4 0 4.",
+          excuses: [
+            "Alguien escribió la dirección con el codo.",
+            "El anfitrión cerró la sala y se fue a hacer crispetas.",
+            "Se la llevó un fantasma de Casa Embrujada. Pasa mucho.",
+            "Está escondida entre 150 personas. Prueba Busca al Personaje.",
+            "Esta página la dibujó el artista de Dibuja y Adivina. Nadie adivinó qué era.",
+            "La gente dijo \"esta página\" y no estaba en el tablero.",
+            "Perdió en Tira y Afloja y la arrastraron fuera de internet.",
+            "Estaba en la secuencia, pero tocaste la casilla equivocada.",
+            "El gato caminó sobre el teclado. Típico del gato.",
+            "Salió a comprar mecato hace cinco minutos. Todavía no vuelve."
+          ]
         }
+      };
 
-        #error-description {
-          fill: #FF6161;
-        }
+      var cookieEs = /(?:^|;\s*)locale=es(?:;|$)/.test(document.cookie);
+      var lang = /^\/es(\/|$)/.test(location.pathname) || (cookieEs && !/^\/en(\/|$)/.test(location.pathname)) ? "es" : "en";
+      var t = TEXT[lang];
+      var prefix = lang === "es" ? "/es" : "";
 
-        #error-id {
-          fill: #2c2c2c;
-        }
+      if (lang === "es") {
+        document.documentElement.lang = "es";
+        document.title = t.docTitle;
+        document.querySelectorAll("[data-t]").forEach(function (el) {
+          var key = el.getAttribute("data-t");
+          if (t[key]) el.textContent = t[key];
+        });
+        document.getElementById("excuse").textContent = t.excuses[0];
+        document.querySelectorAll("[data-path]").forEach(function (a) { a.href = prefix + a.getAttribute("data-path"); });
+        document.querySelectorAll("[data-home]").forEach(function (a) { a.href = "/es"; });
       }
 
-      a {
-        color: inherit;
-        font-weight: 700;
-        text-decoration: underline;
-        text-underline-offset: 0.0925em;
-      }
+      // A new excuse every press, never the same one twice in a row.
+      var current = 0, excuse = document.getElementById("excuse");
+      document.getElementById("blame").addEventListener("click", function () {
+        var next = current;
+        while (next === current) next = Math.floor(Math.random() * t.excuses.length);
+        current = next;
+        excuse.textContent = t.excuses[current];
+        excuse.classList.remove("pop"); void excuse.offsetWidth; excuse.classList.add("pop");
+      });
 
-      b, strong {
-        font-weight: 700;
-      }
-
-      i, em {
-        font-style: italic;
-      }
-
-      main {
-        display: grid;
-        gap: 1em;
-        padding: 2em;
-        place-items: center;
-        text-align: center;
-      }
-
-      main header {
-        width: min(100%, 12em);
-      }
-
-      main header svg {
-        height: auto;
-        max-width: 100%;
-        width: 100%;
-      }
-
-      main article {
-        width: min(100%, 30em);
-      }
-
-      main article p {
-        font-size: 75%;
-      }
-
-      main article br {
-        display: none;
-
-        @media(min-width: 48em) {
-          display: inline;
+      // The 4 0 4 tiles: a spin and a burst of confetti on every tap.
+      var COLORS = ["#a855f7", "#ec4899", "#facc15", "#22c55e", "#38bdf8", "#f97316"];
+      function confetti(count) {
+        for (var i = 0; i < count; i++) {
+          var bit = document.createElement("span");
+          bit.className = "confetti";
+          bit.style.left = Math.random() * 100 + "vw";
+          bit.style.background = COLORS[i % COLORS.length];
+          bit.style.animationDuration = 1.4 + Math.random() * 1.4 + "s";
+          bit.style.animationDelay = Math.random() * 0.3 + "s";
+          bit.style.setProperty("--drift", (Math.random() - 0.5) * 30 + "vw");
+          bit.style.setProperty("--spin", (Math.random() - 0.5) * 1080 + "deg");
+          document.body.appendChild(bit);
+          setTimeout(function (el) { el.remove(); }, 3200, bit);
         }
       }
-
-    </style>
-
-  </head>
-
-  <body>
-
-    <!-- This file lives in public/404.html -->
-
-    <main>
-      <header>
-        <svg height="172" viewBox="0 0 480 172" width="480" xmlns="http://www.w3.org/2000/svg"><path d="m124.48 3.00509-45.6889 100.02991h26.2239v-28.1168h38.119v28.1168h21.628v35.145h-21.628v30.82h-37.308v-30.82h-72.1833v-31.901l50.2851-103.27391zm115.583 168.69891c-40.822 0-64.884-35.146-64.884-85.7015 0-50.5554 24.062-85.700907 64.884-85.700907 40.823 0 64.884 35.145507 64.884 85.700907 0 50.5555-24.061 85.7015-64.884 85.7015zm0-133.2831c-17.572 0-22.709 21.8984-22.709 47.5816 0 25.6835 5.137 47.5815 22.709 47.5815 17.303 0 22.71-21.898 22.71-47.5815 0-25.6832-5.407-47.5816-22.71-47.5816zm165.328-35.41581-45.689 100.02991h26.224v-28.1168h38.119v28.1168h21.628v35.145h-21.628v30.82h-37.308v-30.82h-72.184v-31.901l50.285-103.27391z" id="error-id"/><path d="m157.758 68.9967v34.0033h-7.199l-14.233-19.8814v19.8814h-8.584v-34.0033h8.307l13.125 18.7184v-18.7184zm28.454 21.5428c0 7.6978-5.15 13.0145-12.737 13.0145-7.532 0-12.738-5.3167-12.738-13.0145s5.206-13.0143 12.738-13.0143c7.587 0 12.737 5.3165 12.737 13.0143zm-8.528 0c0-3.4336-1.496-5.8703-4.209-5.8703-2.659 0-4.154 2.4367-4.154 5.8703s1.495 5.8149 4.154 5.8149c2.713 0 4.209-2.3813 4.209-5.8149zm13.184 3.8766v-9.5807h-3.655v-6.7564h3.655v-6.8671h8.584v6.8671h5.205v6.7564h-5.205v8.307c0 1.9383.941 2.769 2.658 2.769.941 0 1.994-.2216 2.769-.5538v7.3654c-.997.443-2.88.775-4.818.775-5.87 0-9.193-2.769-9.193-9.0819zm37.027 8.5839h-8.806v-34.0033h23.924v7.6978h-15.118v6.7564h13.9v7.5316h-13.9zm41.876-12.4605c0 7.6978-5.15 13.0145-12.737 13.0145-7.532 0-12.738-5.3167-12.738-13.0145s5.206-13.0143 12.738-13.0143c7.587 0 12.737 5.3165 12.737 13.0143zm-8.529 0c0-3.4336-1.495-5.8703-4.208-5.8703-2.659 0-4.154 2.4367-4.154 5.8703s1.495 5.8149 4.154 5.8149c2.713 0 4.208-2.3813 4.208-5.8149zm35.337-12.4605v24.921h-8.695v-2.16c-1.329 1.551-3.821 2.714-6.646 2.714-5.482 0-8.75-3.5999-8.75-9.1379v-16.3371h8.64v14.288c0 2.1045.997 3.5997 3.212 3.5997 1.606 0 3.101-1.0522 3.544-2.769v-15.1187zm4.076 24.921v-24.921h8.694v2.1598c1.385-1.5506 3.822-2.7136 6.701-2.7136 5.538 0 8.806 3.5997 8.806 9.1377v16.3371h-8.639v-14.2327c0-2.049-1.053-3.5443-3.268-3.5443-1.717 0-3.156.9969-3.6 2.7136v15.0634zm44.113 0v-1.994c-1.163 1.329-3.6 2.548-6.147 2.548-7.2 0-11.132-5.8151-11.132-13.0145s3.932-13.0143 11.132-13.0143c2.547 0 4.984 1.2184 6.147 2.5475v-13.0697h8.695v35.997zm0-9.1931v-6.5902c-.665-1.3291-2.16-2.326-3.821-2.326-2.991 0-4.763 2.4368-4.763 5.6488s1.772 5.5934 4.763 5.5934c1.717 0 3.156-.9415 3.821-2.326z" id="error-description"/></svg>
-      </header>
-      <article>
-        <p><strong>The page you were looking for doesn't exist.</strong> You may have mistyped the address or the page may have moved. If you're the application owner check the logs for more information.</p>
-      </article>
-    </main>
-
-  </body>
-
+      document.querySelectorAll(".tile").forEach(function (tile) {
+        tile.addEventListener("click", function () {
+          tile.classList.remove("spin"); void tile.offsetWidth; tile.classList.add("spin");
+          confetti(40);
+        });
+        tile.addEventListener("animationend", function (e) { if (e.animationName === "spin") tile.classList.remove("spin"); });
+      });
+    })();
+  </script>
+</body>
 </html>
