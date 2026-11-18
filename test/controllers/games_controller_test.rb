@@ -16,7 +16,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     assert_select "title", /Soup of Numbers/
     assert_select "nav[aria-label=Breadcrumb] a[href=?]", games_path
     assert_select "form[action=?] button", rooms_path(game_id: @game.id), text: "Start game"
-    assert_select "aside[aria-label=Advertisement]", 2
+    assert_select "aside[aria-label=Advertisement]", 3
   end
 
   test "game page shows the game's content and related games" do
