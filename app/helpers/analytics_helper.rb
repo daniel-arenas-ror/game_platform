@@ -25,8 +25,8 @@ module AnalyticsHelper
 
   # Microsoft Clarity (session recordings and heatmaps). Production only, like Google Analytics.
   # The project ID comes from the CLARITY_PROJECT_ID env var, else clarity_project_id in the credentials.
-  # Room screens are masked (layouts/application: data-clarity-mask), so nicknames, guesses and
-  # words never reach the recordings.
+  # Nothing is masked by the site: the recordings show the game screens too, nicknames and answers
+  # included (the privacy pages say so). Clarity's own masking setting still applies.
   def clarity_tag
     return unless clarity_enabled?
 
