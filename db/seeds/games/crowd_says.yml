@@ -3,6 +3,7 @@
 name: Crowd Says
 slug: crowd-says
 listed: false # only when the game is first created; after that the admin Games page decides
+video_url: https://youtu.be/KstsKbz88E0 # muted loop in the game page header (768px+)
 description: Every question has 10 top answers, from most to least popular. Everyone types one guess
   on their phone, and the closer you get to number one, the more points you score.
 tagline: Ten top answers. One guess. Think like everyone else.

@@ -1,6 +1,7 @@
 # Slug is a public URL (/games/sequence-memory) — never change it once live.
 name: Sequence Memory
 slug: sequence-memory
+video_url: https://youtu.be/yaqVjPVb440 # muted loop in the game page header (768px+)
 description: Watch the grid light up in sequence, then repeat it on your phone! Each
   round adds one more step — how far can your memory take you?
 tagline: One more light every round. How long can your brain keep up?
