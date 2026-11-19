@@ -1,6 +1,7 @@
 # Slug is a public URL (/games/tug-of-war) — never change it once live.
 name: Tug of War
 slug: tug-of-war
+video_url: https://youtu.be/Cr3KuaT-jZI # muted loop in the game page header (768px+)
 description: A team math race. The room splits into Red and Blue, every phone gets its own sums,
   and each right answer pulls the rope on the big screen a little closer to your side.
 tagline: Solve the sums, pull the rope. First team to drag the flag over its line wins.
