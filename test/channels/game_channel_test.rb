@@ -54,4 +54,30 @@ class GameChannelTest < ActionCable::Channel::TestCase
   ensure
     PlayerRemover.define_singleton_method(:schedule, original)
   end
+  def reactions = broadcasts("game_#{@room.code}").map { JSON.parse(_1) }.select { _1["action"] == "reaction" }
+
+  test "a player's lobby reaction goes to the TV with their name" do
+    subscribe room_code: @room.code, player_id: @player.id.to_s
+    perform :react, emoji: "🎉"
+    assert_equal [ { "action" => "reaction", "emoji" => "🎉", "player_id" => @player.id.to_s, "nickname" => "Ana" } ], reactions
+  end
+
+  test "only the listed emojis, not too fast, only in the lobby, never from the host" do
+    subscribe room_code: @room.code, player_id: @player.id.to_s
+    perform :react, emoji: "<b>x</b>"
+    perform :react, emoji: "👋"
+    perform :react, emoji: "👋" # within the cooldown
+    assert_equal 1, reactions.size
+
+    @room.update!(status: "playing")
+    subscription.instance_variable_set(:@last_reaction_at, nil)
+    perform :react, emoji: "👋"
+    assert_equal 1, reactions.size
+
+    @room.update!(status: "lobby")
+    unsubscribe
+    subscribe room_code: @room.code, player_id: ""
+    perform :react, emoji: "👋"
+    assert_equal 1, reactions.size
+  end
 end

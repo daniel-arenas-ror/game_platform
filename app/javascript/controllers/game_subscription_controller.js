@@ -5,6 +5,9 @@ import { confirmRemove, removePlayer } from "controllers/shared/remove_player"
 import { avatar } from "controllers/shared/avatar"
 import { pop } from "controllers/shared/celebration"
 
+const REACTION_PAUSE = 300 // ms between two reactions from this phone
+const MAX_REACTIONS  = 40  // floating on the TV at once
+
 const REMOVE_CLASS = "shrink-0 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm font-bold text-red-300 hover:bg-red-500/20 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-red-400"
 
 export default class extends Controller {
@@ -47,6 +50,9 @@ export default class extends Controller {
             break;
           case "player_joined":
             this.addPlayer(data)
+            break;
+          case "reaction":
+            if (this.hostValue) this.showReaction(data)
             break;
           case "player_left":
             document.getElementById(`player-${data.player_id}`)?.remove();
@@ -93,6 +99,47 @@ export default class extends Controller {
     // Lit purple as it arrives, then settles like the others
     setTimeout(() => row.classList.replace("border-purple-400", "border-slate-700"), 1200)
     this.updateCount()
+  }
+
+  // A phone's emoji button: sends it to the TV. A short pause between taps (the server has its own).
+  react(event) {
+    const button = event.currentTarget
+    const now = Date.now()
+    if (this.lastReaction && now - this.lastReaction < REACTION_PAUSE) return
+
+    this.lastReaction = now
+    this.channel?.perform("react", { emoji: button.dataset.emoji })
+    pop(button)
+    navigator.vibrate?.(15)
+  }
+
+  // The TV: the emoji floats up from the bottom with the player's name under it (typed by the
+  // player, so it goes in as text). Capped, so a crowd tapping fast can't flood the screen.
+  showReaction({ emoji, nickname }) {
+    const layer = document.getElementById("lobby-reactions-layer")
+    if (!layer || layer.childElementCount >= MAX_REACTIONS) return
+
+    const bubble = document.createElement("div")
+    bubble.className = "absolute bottom-0 flex flex-col items-center gap-1"
+    bubble.style.left = `${5 + Math.random() * 85}%`
+    const face = document.createElement("span")
+    face.className = "text-6xl drop-shadow-lg select-none"
+    face.textContent = emoji
+    const name = document.createElement("span")
+    name.className = "max-w-40 truncate rounded-full bg-slate-950/80 px-3 py-0.5 text-sm font-bold text-white"
+    name.textContent = nickname || ""
+    bubble.append(face, name)
+    layer.append(bubble)
+
+    const rise = layer.clientHeight * (0.6 + Math.random() * 0.3)
+    const drift = (Math.random() - 0.5) * 120
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    const frames = reduced
+      ? [ { opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 } ]
+      : [ { transform: "translate(0, 20px) scale(.5)", opacity: 0 },
+          { transform: `translate(${drift / 4}px, -${rise * 0.15}px) scale(1.15)`, opacity: 1, offset: 0.15 },
+          { transform: `translate(${drift}px, -${rise}px) scale(1)`, opacity: 0 } ]
+    bubble.animate(frames, { duration: 3200, easing: "ease-out" }).finished.then(() => bubble.remove(), () => bubble.remove())
   }
 
   updateCount() {

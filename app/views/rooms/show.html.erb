@@ -17,8 +17,11 @@
     <% players = @room.players.to_a %>
 
     <% if host %>
+      <%# Players' reactions float up here (game_subscription_controller#showReaction), behind the code,
+          the QR and the players card so they never block a scan %>
+      <div id="lobby-reactions-layer" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden"></div>
       <%# ── Host: the TV ───────────────────────────────────────────────────── %>
-      <div class="max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-10 lg:gap-16 items-center">
+      <div class="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-10 lg:gap-16 items-center">
         <section class="text-center lg:text-left">
           <p class="eyebrow <%= accent[:text] %>"><%= game_category_label(@game) %></p>
           <h1 class="mt-2 text-display text-5xl lg:text-6xl text-white text-balance"><%= @game.name %></h1>
@@ -102,6 +105,18 @@
           <%# Avatar tiles; game_subscription_controller adds new ones in the same shape (data-compact) %>
           <div id="player-list" data-room-code="<%= @room.code %>" data-compact="true" class="grid grid-cols-4 gap-x-2 gap-y-3 pt-2">
             <%= render partial: "rooms/lobby_player", collection: players, as: :player, locals: { host: host, compact: true } %>
+          </div>
+        </section>
+
+        <%# Reactions: each tap floats the emoji up on the TV, with this player's name %>
+        <section class="mt-5 rounded-2xl border border-slate-700 bg-slate-800 p-3" aria-labelledby="lobby-reactions">
+          <h2 id="lobby-reactions" class="text-center text-xs font-bold uppercase tracking-widest text-slate-400"><%= t(".reactions") %></h2>
+          <div class="mt-2 grid grid-cols-6 gap-1.5">
+            <% GameChannel::LOBBY_REACTIONS.each do |emoji| %>
+              <button type="button" data-action="game-subscription#react" data-emoji="<%= emoji %>"
+                      aria-label="<%= t(".send_reaction", emoji: emoji) %>"
+                      class="grid aspect-square place-items-center rounded-xl bg-slate-900 text-3xl transition-transform active:scale-90 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-purple-400 [-webkit-tap-highlight-color:transparent]"><%= emoji %></button>
+            <% end %>
           </div>
         </section>
 

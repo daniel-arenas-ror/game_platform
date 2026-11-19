@@ -105,7 +105,7 @@ Each game service implements at minimum:
 
 ### ActionCable — Two-Layer Model
 
-**Layer 1 — Lobby:** `GameChannel` (`game_{room_code}`) — present before game starts. Broadcasts `player_joined`, `game_started`, `game_changed`.
+**Layer 1 — Lobby:** `GameChannel` (`game_{room_code}`) — present before game starts. Broadcasts `player_joined`, `game_started`, `game_changed`, and `reaction`: a phone's emoji (`GameChannel::LOBBY_REACTIONS`, 0.3 s cooldown, lobby only) floats up on the TV lobby with the player's name, behind the code, QR and players card so it never blocks a scan.
 
 **Player presence:** every channel loads the player with `find_player` (rejects removed players) and calls `track_player_subscribed` / `track_player_unsubscribed` (helpers in `ApplicationCable::Channel`). When a player's last subscription closes, `PlayerRemover` deletes them after a 2-minute grace period (`PlayerRemover::GRACE_PERIOD`), drops their keys from `game_state`, broadcasts `player_left`, and calls the game service's `player_removed!` hook.
 

@@ -315,6 +315,8 @@ en:
       configuration: "%{game} Configuration"
       save: "SAVE & READY"
     show:
+      reactions: "Send a reaction to the TV"
+      send_reaction: "Send %{emoji} to the TV"
       watch_video: "Watch how to play"
       watch_video_label: "Watch how to play %{game} on YouTube (opens in a new tab)"
       room: "ROOM: %{code}"
