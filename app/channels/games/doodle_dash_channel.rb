@@ -69,22 +69,22 @@ class Games::DoodleDashChannel < ApplicationCable::Channel
 
       # total_turns is read every time: players who leave are taken out of the turns to come.
       while (index += 1) < svc.total_turns
-        break if loop_id != @loop_id
+        break if loop_id != @loop_id || stopped?
 
         turn = svc.start_turn!(index)
         next unless turn # that artist left the room
 
         play_turn(svc, index, turn, loop_id)
-        break if loop_id != @loop_id
+        break if loop_id != @loop_id || stopped?
 
         reveal = svc.end_turn!
         broadcast({ action: "turn_over", **reveal, turn: index + 1, total_turns: svc.total_turns, nicknames: nicknames_map })
         sleep REVEAL_DURATION # also after the last turn, so the last word stays up
       end
 
-      run_vote(svc, loop_id) if loop_id == @loop_id && svc.voting?
+      run_vote(svc, loop_id) if loop_id == @loop_id && !stopped? && svc.voting?
 
-      if loop_id == @loop_id
+      if loop_id == @loop_id && !stopped?
         svc.finish_game!
         state = @room.game_state
         broadcast({ action: "game_over", scores: state["scores"], nicknames: nicknames_map,
@@ -235,7 +235,7 @@ class Games::DoodleDashChannel < ApplicationCable::Channel
       state = Room.where(_id: @room.id).only(:game_state).first.game_state
       state["status"] != "choosing" || state["artist_left"]
     end
-    return if loop_id != @loop_id || svc.artist_left?
+    return if loop_id != @loop_id || stopped? || svc.artist_left?
 
     svc.choose_word!(nil) # no-op if the artist already picked
     @room.reload
@@ -266,7 +266,7 @@ class Games::DoodleDashChannel < ApplicationCable::Channel
     broadcast({ action: "voting", drawings: @room.game_state["drawings"], nicknames: nicknames_map,
                 duration: GameServices::DoodleDash::VOTE_TIME })
     wait_for(GameServices::DoodleDash::VOTE_TIME + GRACE_PERIOD, loop_id) { svc.all_voted? }
-    svc.tally_votes! if loop_id == @loop_id
+    svc.tally_votes! if loop_id == @loop_id && !stopped?
   end
 
   # Sleeps until the block returns true, the time runs out, or the loop is replaced.
@@ -274,7 +274,7 @@ class Games::DoodleDashChannel < ApplicationCable::Channel
     deadline = monotonic_now + seconds
 
     while monotonic_now < deadline
-      return if loop_id != @loop_id
+      return if loop_id != @loop_id || stopped?
       return if yield
 
       sleep POLL_INTERVAL

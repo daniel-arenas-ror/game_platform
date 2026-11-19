@@ -45,7 +45,7 @@ class Games::SoupOfNumbersChannel < ApplicationCable::Channel
       sleep START_DELAY
 
       @room.game_state["total_rounds"].to_i.times do |i|
-        break if loop_id != @loop_id
+        break if loop_id != @loop_id || stopped?
         round  = i + 1
         target = svc.start_round!(round)
 
@@ -58,7 +58,7 @@ class Games::SoupOfNumbersChannel < ApplicationCable::Channel
         })
 
         found = wait_for_winner(@room.game_state["round_time"].to_i, loop_id)
-        break if loop_id != @loop_id
+        break if loop_id != @loop_id || stopped?
 
         unless found
           entry = svc.miss_round!
@@ -68,7 +68,7 @@ class Games::SoupOfNumbersChannel < ApplicationCable::Channel
         sleep RESULT_PAUSE
       end
 
-      if loop_id == @loop_id
+      if loop_id == @loop_id && !stopped?
         @room.reload
         @room.update!(status: "finished", game_state: @room.game_state.merge("status" => "game_over", "loop_running" => false))
         broadcast({
@@ -128,7 +128,7 @@ class Games::SoupOfNumbersChannel < ApplicationCable::Channel
     deadline = monotonic_now + seconds + GRACE_PERIOD
 
     while monotonic_now < deadline
-      return false if loop_id != @loop_id
+      return false if loop_id != @loop_id || stopped?
 
       state = Room.where(code: @room.code).only(:game_state).first&.game_state || {}
       return true if state["round_winner"]

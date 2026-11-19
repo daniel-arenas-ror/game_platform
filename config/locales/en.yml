@@ -27,6 +27,13 @@ en:
       outdated_browser: "Your browser is out of date, so some games may not work well. Update it for the best experience."
 
   shared:
+    host_game_menu:
+      open: "Game menu"
+      settings: "Change settings"
+      change_game: "Change game"
+      note: "Ends this game. Same room code and players."
+      confirm_settings: "End this game for everyone and change its settings?"
+      confirm_game: "End this game for everyone and pick another one?"
     christmas_link:
       label: "Christmas"
     room_players:

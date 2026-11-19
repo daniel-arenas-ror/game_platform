@@ -21,6 +21,13 @@ es:
       outdated_browser: "Tu navegador está desactualizado y algunos juegos pueden no funcionar bien. Actualízalo para una mejor experiencia."
 
   shared:
+    host_game_menu:
+      open: "Menú del juego"
+      settings: "Cambiar ajustes"
+      change_game: "Cambiar juego"
+      note: "Termina este juego. Mismo código de sala y jugadores."
+      confirm_settings: "¿Terminar este juego para todos y cambiar sus ajustes?"
+      confirm_game: "¿Terminar este juego para todos y elegir otro?"
     christmas_link:
       label: "Navidad"
     room_players:

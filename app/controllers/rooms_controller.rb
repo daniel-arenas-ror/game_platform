@@ -128,7 +128,8 @@ class RoomsController < ApplicationController
     new_game = Game.find(params[:game_id])
     @room.update!(game: new_game, status: "lobby", game_state: starting_settings(new_game))
 
-    redirect_to edit_room_path(@room.code)
+    # The host's in-game menu sends "Change game" here too (the game stops first), then to the games
+    redirect_to(params[:next] == "games" ? games_path(room: @room.code) : edit_room_path(@room.code))
   end
 
   # Host only: the room's players for the "Players" panel on the lobby and game screens.

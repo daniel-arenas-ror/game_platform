@@ -1,0 +1,25 @@
+<%# The host's menu in the top-right corner of every game screen: ends the game for everyone and goes
+    to this game's settings, or to the games to pick another one, keeping the room, its code and its
+    players (rooms#change_game: phones go back to the lobby). It asks first, since it ends the game.
+    open-settings stops this screen following the phones to the lobby before the new page loads.
+    Many games show the room code there, so the button fades out when the host isn't using the mouse
+    (host_game_menu_controller). %>
+<% item = "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm font-bold text-slate-200 hover:bg-slate-800 hover:text-white cursor-pointer focus-visible:outline-2 focus-visible:outline-purple-400" %>
+<% form = ->(confirm) { { data: { controller: "open-settings", action: "submit->open-settings#stopListening", turbo_confirm: confirm } } } %>
+<details class="group fixed top-3 right-3 z-[60] transition-opacity duration-500" data-controller="host-game-menu" data-action="toggle->host-game-menu#toggle">
+  <summary aria-label="<%= t(".open") %>" title="<%= t(".open") %>"
+           class="grid size-10 list-none place-items-center rounded-full border border-slate-700 bg-slate-900/85 text-slate-300 backdrop-blur transition-colors hover:text-white hover:border-slate-500 cursor-pointer focus-visible:outline-2 focus-visible:outline-purple-400 [&::-webkit-details-marker]:hidden group-open:text-white">
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+  </summary>
+  <div class="absolute right-0 mt-2 w-64 rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl shadow-black/60">
+    <%= button_to change_game_room_path(room.code), params: { game_id: room.game_id }, method: :post,
+          class: item, form: form.(t(".confirm_settings")) do %>
+      <span aria-hidden="true" class="text-lg">⚙</span><%= t(".settings") %>
+    <% end %>
+    <%= button_to change_game_room_path(room.code), params: { game_id: room.game_id, next: "games" }, method: :post,
+          class: item, form: form.(t(".confirm_game")) do %>
+      <span aria-hidden="true" class="text-lg">⇄</span><%= t(".change_game") %>
+    <% end %>
+    <p class="px-3 pb-1 pt-2 text-xs text-slate-400"><%= t(".note") %></p>
+  </div>
+</details>

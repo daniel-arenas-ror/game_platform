@@ -93,7 +93,7 @@ class Games::SubmarineCombatChannel < ApplicationCable::Channel
 
     Thread.new do
       loop do
-        break if @stop_loop
+        break if stopped?
 
         @room.reload
         round = @room.game_state["round"].to_i + 1
@@ -114,7 +114,7 @@ class Games::SubmarineCombatChannel < ApplicationCable::Channel
         })
 
         sleep ROUND_DURATION
-        break if @stop_loop
+        break if stopped?
 
         # ── 2. Resolve picks ──────────────────────────────────────────────
         @room.reload
@@ -153,7 +153,7 @@ class Games::SubmarineCombatChannel < ApplicationCable::Channel
         end
 
         sleep REVEAL_DURATION
-        break if @stop_loop
+        break if stopped?
       end
     rescue => e
       Rails.logger.error("[SubmarineCombatChannel] game loop crashed in room #{@room&.code}: #{e.message}\n#{e.backtrace.first(3).join("\n")}")

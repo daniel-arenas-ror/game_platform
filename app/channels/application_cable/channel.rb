@@ -2,6 +2,13 @@ module ApplicationCable
   class Channel < ActionCable::Channel::Base
     private
 
+    # For game loops without a ClaimedLoop: true once Play Again or the host leaving set @stop_loop, or
+    # once the room left the game (the host's Change game / Change settings in the middle of one: the
+    # room goes back to the lobby). Checked between steps; a quick read on the indexed room code.
+    def stopped?
+      @stop_loop || !Room.where(code: params[:room_code], status: "playing").exists?
+    end
+
     # Finds the subscribing player. A player_id that no longer exists (the player was removed
     # after disconnecting) is rejected, so a stale phone can't fall through to host privileges.
     def find_player

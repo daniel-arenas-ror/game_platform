@@ -55,6 +55,7 @@ class Games::BattleCityChannel < ApplicationCable::Channel
         tick_start = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
         @room.reload
+        break unless @room.status == "playing" # Change game / Change settings ended it
         inputs = @room.game_state["pending_inputs"] || {}
 
         delta = service.tick!(state, inputs)

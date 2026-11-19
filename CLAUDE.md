@@ -153,6 +153,10 @@ Every game opens with a 5-second "Get ready!" countdown on the TV and every phon
 - Tests shrink `GameServices::Base::GET_READY_SECONDS`.
 - Done in: Sequence Memory, Crowd Says. Letter Wheel has its own older intro (phase `intro`). The other games don't have it yet.
 
+### Host Game Menu (every game, nothing to add)
+
+`rooms/playing` renders `shared/_host_game_menu` for the host: a ⋯ button in the top-right corner with Change settings and Change game. Both ask first, end the game for everyone and keep the room, code and players (`rooms#change_game` with the same game; `next: "games"` then opens the games for the room). The button fades out after 3 s without mouse, touch or keys (`host_game_menu_controller`), since many games show the room code in that corner. A game loop must stop when the room leaves the game: ClaimedLoop does it (it requires `status: "playing"`); loops without it check `stopped?` (`ApplicationCable::Channel`) between steps and in their waits.
+
 ### Game Over Screen (every game)
 
 Render `rooms/games/_change_game` on the host's game-over overlay (plus `game_over_ad`). It adds the join QR (bottom-right corner, big screens), "Change settings" (`change_game` with the same game, so phones go back to the lobby) and "Change Game". A game must set `room.status = "finished"` at game over and call `broadcast_start` in `setup_game!`: that's how a player who joined from the QR reaches the next game.

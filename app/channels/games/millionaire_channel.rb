@@ -43,7 +43,7 @@ class Games::MillionaireChannel < ApplicationCable::Channel
 
     Thread.new do
       total_rounds.times do |index|
-        break if @stop_loop
+        break if stopped?
 
         @room.reload
         sleep_time = @room.game_state["time_per_round"].to_i
@@ -61,7 +61,7 @@ class Games::MillionaireChannel < ApplicationCable::Channel
             duration:  BET_SECONDS
           }, BET_SECONDS)
           wait_until(BET_SECONDS) { svc.everyone_bet? }
-          break if @stop_loop
+          break if stopped?
           @room.reload
         end
 
@@ -79,7 +79,7 @@ class Games::MillionaireChannel < ApplicationCable::Channel
         }, sleep_time)
 
         wait_until(sleep_time) { svc.everyone_answered? }
-        break if @stop_loop
+        break if stopped?
 
         # ── 2. Score the round ────────────────────────────────────────────
         result   = svc.score_round!(index)
@@ -108,13 +108,13 @@ class Games::MillionaireChannel < ApplicationCable::Channel
         }, (manual ? nil : REVEAL_DURATION))
 
         manual ? wait_for_next : sleep(REVEAL_DURATION)
-        break if @stop_loop
+        break if stopped?
 
         # ── 3. Load next question (skip on final round) ───────────────────
         svc.advance_question!(index + 1) if index < total_rounds - 1
       end
 
-      unless @stop_loop
+      unless stopped?
         @room.reload
         @room.update!(status: "finished")
         @room.atomic_set("game_state.screen" => nil)
@@ -233,7 +233,7 @@ class Games::MillionaireChannel < ApplicationCable::Channel
   def wait_until(seconds)
     deadline = Time.current.to_f + seconds
     while Time.current.to_f < deadline
-      return if @stop_loop
+      return if stopped?
       return sleep(ALL_IN_PAUSE) if yield
 
       sleep ANSWER_POLL
@@ -245,7 +245,7 @@ class Games::MillionaireChannel < ApplicationCable::Channel
   def wait_for_next
     @next_signal.clear
     deadline = MANUAL_WAIT_LIMIT.from_now
-    until @stop_loop || Time.current > deadline
+    until stopped? || Time.current > deadline
       return if @next_signal.pop(timeout: 1)
     end
     @stop_loop = true

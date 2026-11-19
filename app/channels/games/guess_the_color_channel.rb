@@ -43,7 +43,7 @@ class Games::GuessTheColorChannel < ApplicationCable::Channel
 
     Thread.new do
       total_rounds.times do |i|
-        break if @stop_loop
+        break if stopped?
         round = i + 1
 
         # ── 1. Generate & show color (or, in real-world mode, name the thing) ─
@@ -95,7 +95,7 @@ class Games::GuessTheColorChannel < ApplicationCable::Channel
       end
 
       # ── 4. Game over ───────────────────────────────────────────────────
-      unless @stop_loop
+      unless stopped?
         @room.reload
         @room.update!(
           status:     "finished",

@@ -48,7 +48,7 @@ class Games::MindMatchChannel < ApplicationCable::Channel
 
     Thread.new do
       total_rounds.times do |i|
-        break if @stop_loop
+        break if stopped?
         round = i + 1
 
         # ── 0. Transition screen between rounds (skipped before round 1) ──
@@ -59,7 +59,7 @@ class Games::MindMatchChannel < ApplicationCable::Channel
             total_rounds: total_rounds
           })
           sleep TRANSITION_DURATION
-          break if @stop_loop
+          break if stopped?
         end
 
         # ── 1. Pick a category and broadcast it ───────────────────────────
@@ -78,7 +78,7 @@ class Games::MindMatchChannel < ApplicationCable::Channel
 
         sleep time_per_round
         sleep 1.5   # grace period for in-flight submissions
-        break if @stop_loop
+        break if stopped?
 
         # ── 2. Score and reveal ───────────────────────────────────────────
         @room.atomic_set("game_state.status" => "revealing")
@@ -100,7 +100,7 @@ class Games::MindMatchChannel < ApplicationCable::Channel
       end
 
       # ── 3. Game over ──────────────────────────────────────────────────
-      unless @stop_loop
+      unless stopped?
         @room.reload
         @room.update!(
           status:     "finished",

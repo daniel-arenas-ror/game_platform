@@ -54,7 +54,7 @@ class Games::MatchingPairsChannel < ApplicationCable::Channel
       total_rounds = @room.game_state["total_rounds"].to_i
 
       total_rounds.times do |i|
-        break if loop_id != @loop_id
+        break if loop_id != @loop_id || stopped?
         round = i + 1
         deck  = svc.start_round!(round)
         state = @room.game_state
@@ -70,7 +70,7 @@ class Games::MatchingPairsChannel < ApplicationCable::Channel
         ActionCable.server.broadcast(host_stream, { action: "memorize_board", **round_info, deck: deck })
 
         sleep state["memorize_time"].to_i
-        break if loop_id != @loop_id
+        break if loop_id != @loop_id || stopped?
 
         svc.begin_play!
         broadcast({
@@ -81,7 +81,7 @@ class Games::MatchingPairsChannel < ApplicationCable::Channel
         })
 
         wait_for_round(@room.game_state["round_time"].to_i, svc, loop_id)
-        break if loop_id != @loop_id
+        break if loop_id != @loop_id || stopped?
 
         svc.end_round!
         broadcast({
@@ -97,7 +97,7 @@ class Games::MatchingPairsChannel < ApplicationCable::Channel
         sleep ROUND_PAUSE # also after the last round, so the final board and celebrations stay up
       end
 
-      if loop_id == @loop_id
+      if loop_id == @loop_id && !stopped?
         svc.finish_game!
         broadcast({
           action:    "game_over",
@@ -154,7 +154,7 @@ class Games::MatchingPairsChannel < ApplicationCable::Channel
     deadline = monotonic_now + seconds + GRACE_PERIOD
 
     while monotonic_now < deadline
-      return if loop_id != @loop_id
+      return if loop_id != @loop_id || stopped?
       return if svc.all_cleared?
 
       sleep POLL_INTERVAL
