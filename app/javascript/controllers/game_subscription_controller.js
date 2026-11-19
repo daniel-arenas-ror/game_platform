@@ -59,11 +59,25 @@ export default class extends Controller {
     })
   }
 
-  // Same row as rooms/_lobby_player; it pops in at the top of the list.
+  // Same row as rooms/_lobby_player; it pops in at the top of the list (on a phone, a tile at the end).
   // Nicknames are typed by players, so they go in as text, never as HTML.
   addPlayer(data) {
     const playerList = document.getElementById("player-list")
     if (!playerList || document.getElementById(`player-${data.player_id}`)) return
+
+    // The phone's list is avatar tiles (rooms/_lobby_player, compact)
+    if (playerList.dataset.compact) {
+      const tile = document.createElement("div")
+      tile.id = `player-${data.player_id}`
+      tile.className = "flex min-w-0 flex-col items-center gap-1 motion-safe:animate-pop-in"
+      const label = document.createElement("span")
+      label.className = "w-full truncate text-center text-xs font-bold text-slate-200"
+      label.textContent = data.nickname
+      tile.append(avatar(data.nickname, "size-12"), label)
+      playerList.append(tile)
+      this.updateCount()
+      return
+    }
 
     const row = document.createElement("div")
     row.id = `player-${data.player_id}`

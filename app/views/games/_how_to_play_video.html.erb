@@ -1,6 +1,6 @@
-<%# The game's video under "How to play", for games with a video_url: the thumbnail and a play
-    button; the YouTube player loads only when it's pressed (youtube_embed_controller). %>
-<div class="relative mt-8 aspect-video overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl shadow-black/40"
+<%# The game's video under "How to play" (game page, and the phone lobby), for games with a video_url:
+    the thumbnail and a play button; the YouTube player loads only when it's pressed (youtube_embed_controller). %>
+<div class="relative <%= local_assigns.fetch(:css, "mt-8") %> aspect-video overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl shadow-black/40"
      data-controller="youtube-embed" data-youtube-embed-id-value="<%= game.youtube_id %>"
      data-youtube-embed-title-value="<%= t("games.video_hero.video_title", game: game.name) %>">
   <button type="button" data-action="youtube-embed#play"
