@@ -305,10 +305,11 @@ es:
       configuration: "Configuración de %{game}"
       save: "GUARDAR Y LISTO"
     show:
+      room_options: "Opciones de la sala"
+      settings: "Ajustes"
+      change_game: "Cambiar juego"
       reactions: "Envía una reacción a la TV"
       send_reaction: "Enviar %{emoji} a la TV"
-      watch_video: "Mira cómo se juega"
-      watch_video_label: "Mira cómo se juega %{game} en YouTube (se abre en otra pestaña)"
       room: "SALA: %{code}"
       image_alt: "%{game} — cómo se juega"
       scan: "Escanea para unirte al juego"

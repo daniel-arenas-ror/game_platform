@@ -54,7 +54,8 @@ class RoomPlayersTest < ActionDispatch::IntegrationTest
 
   test "the lobby list has a remove button per player, for the host only" do
     get room_path(@room.code, locale: nil)
-    assert_select "#player-list button[data-action='game-subscription#remove'][data-player-id=?]", @bob.id.to_s, text: "Remove"
+    assert_select "#player-list button[data-action='game-subscription#remove'][data-player-id=?]", @bob.id.to_s, text: "✕"
+    assert_select "#player-list button[aria-label=?]", "Remove Bob"
     assert_select "#player-list button[data-action='game-subscription#remove']", count: 2
 
     post submit_join_path(@room.code, locale: nil), params: { nickname: "Cleo" }

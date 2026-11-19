@@ -13,70 +13,70 @@
      data-game-subscription-players-url-value="<%= players_room_path(@room.code) %>"
      data-game-subscription-min-players-value="<%= @game.min_players_to_start %>">
 
-  <div class="bg-slate-900 min-h-screen text-white px-4 sm:px-8 py-8 sm:py-12 overflow-x-clip">
+  <div class="bg-slate-900 min-h-screen text-white px-4 sm:px-8 py-8 sm:py-12 lg:py-8 overflow-x-clip">
     <% players = @room.players.to_a %>
 
     <% if host %>
-      <%# Players' reactions float up here (game_subscription_controller#showReaction), behind the code,
-          the QR and the players card so they never block a scan %>
-      <div id="lobby-reactions-layer" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden"></div>
+      <%# Players' reactions float up here (game_subscription_controller#showReaction): over the cards but
+          under the room code and the QR (z-30), so they never block a scan. Taps go through (pointer-events). %>
+      <div id="lobby-reactions-layer" aria-hidden="true" class="pointer-events-none fixed inset-0 z-20 overflow-hidden"></div>
+
       <%# ── Host: the TV ───────────────────────────────────────────────────── %>
-      <div class="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-10 lg:gap-16 items-center">
-        <section class="text-center lg:text-left">
-          <p class="eyebrow <%= accent[:text] %>"><%= game_category_label(@game) %></p>
-          <h1 class="mt-2 text-display text-5xl lg:text-6xl text-white text-balance"><%= @game.name %></h1>
-          <%= render "rooms/watch_video", game: @game, css: "mt-4" %>
-
-          <p class="mt-8 eyebrow text-slate-400"><%= t(".code_label") %></p>
-          <%# Read across the room: one big tile per character %>
-          <p class="mt-3 flex justify-center lg:justify-start gap-2 sm:gap-3" aria-label="<%= t(".room", code: @room.code) %>">
-            <% @room.code.each_char.with_index do |ch, i| %>
-              <span aria-hidden="true" class="grid place-items-center size-16 sm:size-20 lg:size-24 rounded-3xl border-[3px] border-purple-400 bg-slate-950 font-mono font-black text-4xl sm:text-5xl text-white shadow-[0_5px_0_var(--color-purple-900)] motion-safe:animate-pop-in" style="animation-delay: <%= i * 90 %>ms"><%= ch %></span>
+      <%# One screen, no scrolling: the game, how to join, the players, Start. The game's video (when it has
+          one) plays here with sound, for the room to watch while people join; without one, nothing. %>
+      <% video = @game.youtube_id.present? %>
+      <% card = "rounded-[2rem] border border-slate-700 bg-slate-800 shadow-2xl shadow-black/40" %>
+      <% top_link = "inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-4 py-2 text-sm font-bold text-slate-200 hover:text-white hover:border-slate-500 transition-colors focus-visible:outline-2 focus-visible:outline-purple-400" %>
+      <div class="max-w-7xl mx-auto flex flex-col gap-5 lg:min-h-[calc(100dvh-4rem)]">
+        <header class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="eyebrow <%= accent[:text] %>"><%= game_category_label(@game) %></p>
+            <h1 class="mt-1 text-display text-5xl lg:text-6xl text-white text-balance"><%= @game.name %></h1>
+          </div>
+          <nav class="flex flex-wrap gap-2" aria-label="<%= t(".room_options") %>">
+            <%= link_to edit_room_path(@room.code), class: top_link do %>
+              <span aria-hidden="true">⚙</span><%= t(".settings") %>
             <% end %>
-          </p>
+            <%= link_to games_path(room: @room.code), class: top_link do %>
+              <span aria-hidden="true">⇄</span><%= t(".change_game") %>
+            <% end %>
+          </nav>
+        </header>
 
-          <div class="mt-10 flex flex-col sm:flex-row items-center lg:items-end gap-6 sm:gap-8 justify-center lg:justify-start">
-            <%# The QR on a tilted block of house purple %>
-            <div class="relative shrink-0">
-              <div aria-hidden="true" class="absolute inset-0 -rotate-6 rounded-[2rem] bg-purple-600"></div>
-              <div class="relative rounded-[2rem] bg-white p-4 shadow-2xl shadow-black/50 [&>svg]:block [&>svg]:size-48 lg:[&>svg]:size-56">
+        <div class="grid flex-1 gap-6 lg:grid-cols-2">
+          <%# How to join: the code and the QR, big enough to read across the room %>
+          <section class="<%= card %> p-6 lg:p-8 flex flex-col justify-center" aria-label="<%= t(".room", code: @room.code) %>">
+            <p class="eyebrow text-slate-400"><%= t(".code_label") %></p>
+            <p class="relative z-30 mt-3 flex w-fit gap-2 sm:gap-3" aria-hidden="true">
+              <% @room.code.each_char.with_index do |ch, i| %>
+                <span class="grid place-items-center size-16 sm:size-20 rounded-3xl border-[3px] border-purple-400 bg-slate-950 font-mono font-black text-4xl sm:text-5xl text-white shadow-[0_5px_0_var(--color-purple-900)] motion-safe:animate-pop-in" style="animation-delay: <%= i * 90 %>ms"><%= ch %></span>
+              <% end %>
+            </p>
+            <div class="mt-6 flex flex-col sm:flex-row items-center gap-6">
+              <div class="relative z-30 shrink-0 rounded-[1.5rem] bg-white p-3 shadow-xl shadow-black/50 [&>svg]:block [&>svg]:size-40 xl:[&>svg]:size-48">
                 <%= @svg.html_safe %>
               </div>
+              <div class="text-center sm:text-left">
+                <p class="font-display text-2xl font-extrabold text-white"><%= t(".scan") %></p>
+                <p class="mt-2 text-slate-400"><%= t(".or_go_to") %></p>
+                <p class="mt-1 inline-block rounded-xl bg-slate-900 border border-slate-700 px-3 py-1.5 font-mono font-bold text-purple-300 break-all"><%= @join_url.sub(%r{\Ahttps?://}, "") %></p>
+              </div>
             </div>
-            <div class="text-center sm:text-left">
-              <p class="font-display text-2xl font-extrabold text-white"><%= t(".scan") %></p>
-              <p class="mt-2 text-slate-400"><%= t(".or_go_to") %></p>
-              <p class="mt-1 inline-block rounded-xl bg-slate-800 border border-slate-700 px-3 py-1.5 font-mono font-bold text-purple-300 break-all"><%= @join_url.sub(%r{\Ahttps?://}, "") %></p>
-            </div>
-          </div>
-        </section>
+          </section>
 
-        <section class="rounded-[2rem] border border-slate-700 bg-slate-800 p-6 lg:p-8 shadow-2xl shadow-black/40 min-h-[26rem] flex flex-col" aria-labelledby="lobby-players">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <h2 id="lobby-players" class="font-display text-3xl font-extrabold"><%= t(".players") %></h2>
-            <span id="player-count" class="rounded-full bg-purple-600 px-3.5 py-1 font-bold text-sm" aria-live="polite"><%= t(".players_count", count: players.size) %></span>
-          </div>
+          <% if video %>
+            <section class="<%= card %> p-4 lg:p-5 flex flex-col" aria-labelledby="lobby-how-to-play">
+              <h2 id="lobby-how-to-play" class="px-2 font-display text-2xl font-extrabold"><%= t(".how_to_play") %></h2>
+              <div class="flex-1 grid place-items-center">
+                <%= render "games/how_to_play_video", game: @game, css: "mt-3 w-full" %>
+              </div>
+            </section>
+          <% else %>
+            <%= render "rooms/lobby_players_tv", players: players, host: host, css: card, wide: true %>
+          <% end %>
+        </div>
 
-          <div id="player-list" data-room-code="<%= @room.code %>" class="grid sm:grid-cols-2 gap-3 content-start">
-            <%= render partial: "rooms/lobby_player", collection: players, as: :player, locals: { host: host } %>
-          </div>
-          <div class="mt-3 flex items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-700 p-4 text-slate-400 font-semibold">
-            <%= t(".waiting_players") %><%= render "shared/bouncing_dots" %>
-          </div>
-
-          <div class="mt-auto pt-10">
-            <%# Shown when the host tries to start without enough players (JS, or the server's redirect) %>
-            <p id="start-warning" role="alert"
-               class="<%= "hidden" unless flash[:alert] %> mb-4 rounded-2xl border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-center font-semibold text-amber-200 text-pretty">
-              <%= flash[:alert] || t(".need_players", count: @game.min_players_to_start) %>
-            </p>
-            <%= button_to start_room_path(@room.code), method: :post, remote: true,
-                  form: { data: { action: "submit->game-subscription#start" } },
-                  class: "btn btn-lg btn-go w-full uppercase tracking-widest" do %>
-              <%= t(".start") %>
-            <% end %>
-          </div>
-        </section>
+        <%= render "rooms/lobby_players_tv", players: players, host: host, css: card, wide: false if video %>
       </div>
 
     <% else %>
@@ -102,9 +102,9 @@
             <h2 id="lobby-players" class="font-display text-xl font-extrabold"><%= t(".players") %></h2>
             <span id="player-count" class="rounded-full bg-slate-800 border border-slate-700 px-3 py-0.5 font-bold text-sm" aria-live="polite"><%= t(".players_count", count: players.size) %></span>
           </div>
-          <%# Avatar tiles; game_subscription_controller adds new ones in the same shape (data-compact) %>
-          <div id="player-list" data-room-code="<%= @room.code %>" data-compact="true" class="grid grid-cols-4 gap-x-2 gap-y-3 pt-2">
-            <%= render partial: "rooms/lobby_player", collection: players, as: :player, locals: { host: host, compact: true } %>
+          <%# Avatar tiles; game_subscription_controller adds new ones in the same shape %>
+          <div id="player-list" data-room-code="<%= @room.code %>" class="grid grid-cols-4 gap-x-2 gap-y-3 pt-2">
+            <%= render partial: "rooms/lobby_player", collection: players, as: :player, locals: { host: host } %>
           </div>
         </section>
 

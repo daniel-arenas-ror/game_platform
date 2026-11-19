@@ -66,4 +66,25 @@ class ChangeGameFlowTest < ActionDispatch::IntegrationTest
     assert_equal "lobby", @room.status
     assert_empty @room.game_state
   end
+
+  test "changing the game from the lobby sends the waiting phones to the new game too" do
+    room = Room.create!(game: @trivia)
+    lobby = "game_#{room.code}"
+    assert_broadcasts(lobby, 1) do
+      post change_game_room_path(room.code), params: { game_id: @color.id }
+    end
+    assert_equal @color, room.reload.game
+  ensure
+    room&.delete
+  end
+
+  test "the TV lobby offers Settings and Change game for the same room" do
+    room = Room.create!(game: @trivia)
+    get room_path(room.code)
+    assert_select "a[href=?]", edit_room_path(room.code)
+    assert_select "a[href=?]", games_path(room: room.code)
+    assert_select "footer", 0
+  ensure
+    room&.delete
+  end
 end

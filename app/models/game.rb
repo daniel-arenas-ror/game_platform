@@ -62,11 +62,6 @@ class Game
   YOUTUBE_ID = /\A[\w-]{11}\z/
   YOUTUBE_HOSTS = %w[youtube.com www.youtube.com m.youtube.com youtube-nocookie.com www.youtube-nocookie.com].freeze
 
-  # The video on YouTube itself (the lobby's "watch how to play" link opens it in a new tab).
-  def youtube_watch_url
-    "https://www.youtube.com/watch?v=#{youtube_id}" if youtube_id
-  end
-
   # The 11-character YouTube video id from video_url, or nil.
   def youtube_id
     uri = URI.parse(video_url.to_s.strip)

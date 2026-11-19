@@ -315,10 +315,11 @@ en:
       configuration: "%{game} Configuration"
       save: "SAVE & READY"
     show:
+      room_options: "Room options"
+      settings: "Settings"
+      change_game: "Change game"
       reactions: "Send a reaction to the TV"
       send_reaction: "Send %{emoji} to the TV"
-      watch_video: "Watch how to play"
-      watch_video_label: "Watch how to play %{game} on YouTube (opens in a new tab)"
       room: "ROOM: %{code}"
       image_alt: "%{game} — how to play"
       scan: "Scan to join the game"

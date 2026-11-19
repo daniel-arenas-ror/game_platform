@@ -120,8 +120,10 @@ class RoomsController < ApplicationController
   def change_game
     @room = Room.find_by!(code: params[:id].upcase)
 
-    # Broadcast to current game channel so all players redirect to the new lobby
+    # Broadcast to current game channel so all players redirect to the new lobby, and to the lobby's
+    # (phones still waiting there reload with the new game)
     ActionCable.server.broadcast(@room.game_stream_name, { action: "game_changed", room_code: @room.code })
+    ActionCable.server.broadcast("game_#{@room.code}", { action: "game_changed", room_code: @room.code })
 
     new_game = Game.find(params[:game_id])
     @room.update!(game: new_game, status: "lobby", game_state: starting_settings(new_game))

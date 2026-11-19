@@ -1,7 +1,7 @@
 require "test_helper"
 
-# A game with a YouTube video: the TV lobby gets a small "Watch how to play" link (YouTube, new tab) and
-# the phones get the video itself to play right there, in place of the written steps.
+# A game with a YouTube video: the TV lobby and the phones play it right there (the phones in place of
+# the written steps). Without one, the TV shows nothing in its place.
 class LobbyVideoLinkTest < ActionDispatch::IntegrationTest
   setup do
     @game = Game.create!(name: "Trivia", code: "how_want_be_billionare", description: "Trivia")
@@ -14,17 +14,16 @@ class LobbyVideoLinkTest < ActionDispatch::IntegrationTest
     @game.delete
   end
 
-  def link = "a[href='https://www.youtube.com/watch?v=dQw4w9WgXcQ'][target=_blank][rel~=noopener]"
-
-  test "no video, no link" do
+  test "no video, nothing on the TV" do
     get room_path(@room.code)
-    assert_select "a[href*='youtube.com/watch']", 0
+    assert_select "[data-controller='youtube-embed']", 0
+    assert_select "#lobby-how-to-play", 0
   end
 
-  test "the TV gets the link" do
+  test "the TV gets the video to play" do
     @game.update!(video_url: "https://youtu.be/dQw4w9WgXcQ")
     get room_path(@room.code)
-    assert_select link, text: /Watch how to play/
+    assert_select "[data-controller='youtube-embed'][data-youtube-embed-id-value='dQw4w9WgXcQ'] button", text: /Watch how to play/
   end
 
   test "a player's phone plays the video instead of the steps" do

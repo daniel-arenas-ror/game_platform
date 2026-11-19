@@ -8,7 +8,8 @@ import { pop } from "controllers/shared/celebration"
 const REACTION_PAUSE = 300 // ms between two reactions from this phone
 const MAX_REACTIONS  = 40  // floating on the TV at once
 
-const REMOVE_CLASS = "shrink-0 rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm font-bold text-red-300 hover:bg-red-500/20 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-red-400"
+// The ✕ on a TV tile (same as rooms/_lobby_player)
+const REMOVE_CLASS = "absolute -top-1 right-1 grid size-7 place-items-center rounded-full border border-slate-600 bg-slate-900 text-sm font-black text-slate-300 opacity-40 transition-opacity group-hover:opacity-100 hover:border-red-400 hover:text-red-300 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-red-400 disabled:opacity-50 cursor-pointer"
 
 export default class extends Controller {
   static values = { roomCode: String, userId: String, host: Boolean, playersUrl: String, minPlayers: Number }
@@ -65,39 +66,22 @@ export default class extends Controller {
     })
   }
 
-  // Same row as rooms/_lobby_player; it pops in at the top of the list (on a phone, a tile at the end).
+  // Same tile as rooms/_lobby_player (phone, or the TV's with a ✕ to remove); it pops in at the end.
   // Nicknames are typed by players, so they go in as text, never as HTML.
   addPlayer(data) {
     const playerList = document.getElementById("player-list")
     if (!playerList || document.getElementById(`player-${data.player_id}`)) return
 
-    // The phone's list is avatar tiles (rooms/_lobby_player, compact)
-    if (playerList.dataset.compact) {
-      const tile = document.createElement("div")
-      tile.id = `player-${data.player_id}`
-      tile.className = "flex min-w-0 flex-col items-center gap-1 motion-safe:animate-pop-in"
-      const label = document.createElement("span")
-      label.className = "w-full truncate text-center text-xs font-bold text-slate-200"
-      label.textContent = data.nickname
-      tile.append(avatar(data.nickname, "size-12"), label)
-      playerList.append(tile)
-      this.updateCount()
-      return
-    }
-
-    const row = document.createElement("div")
-    row.id = `player-${data.player_id}`
-    row.className = "flex items-center gap-3 rounded-2xl border-2 border-purple-400 bg-slate-900 p-3 motion-safe:animate-pop-in transition-colors duration-1000"
-
-    const name = document.createElement("span")
-    name.className = "flex-1 min-w-0 truncate font-bold text-white"
-    name.textContent = data.nickname
-
-    row.append(avatar(data.nickname, "size-10 text-lg"), name)
-    if (this.hostValue) row.append(this.removeButton(data))
-    playerList.prepend(row)
-    // Lit purple as it arrives, then settles like the others
-    setTimeout(() => row.classList.replace("border-purple-400", "border-slate-700"), 1200)
+    const tv = playerList.dataset.tiles === "tv"
+    const tile = document.createElement("div")
+    tile.id = `player-${data.player_id}`
+    tile.className = `${tv ? "group relative " : ""}flex min-w-0 flex-col items-center gap-1 motion-safe:animate-pop-in`
+    const label = document.createElement("span")
+    label.className = `w-full truncate text-center ${tv ? "text-base text-white" : "text-xs text-slate-200"} font-bold`
+    label.textContent = data.nickname
+    tile.append(avatar(data.nickname, tv ? "size-16" : "size-12"), label)
+    if (tv && this.hostValue) tile.append(this.removeButton(data))
+    playerList.append(tile)
     this.updateCount()
   }
 
@@ -171,8 +155,10 @@ export default class extends Controller {
     button.dataset.action = "game-subscription#remove"
     button.dataset.playerId = data.player_id
     button.dataset.nickname = data.nickname
-    button.setAttribute("aria-label", t("room_players.remove_player", { name: data.nickname }))
-    button.textContent = t("room_players.remove")
+    const label = t("room_players.remove_player", { name: data.nickname })
+    button.setAttribute("aria-label", label)
+    button.title = label
+    button.textContent = "✕"
     return button
   }
 
