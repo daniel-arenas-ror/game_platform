@@ -21,8 +21,9 @@ long_description: >-
   A: a large grey animal with a trunk", or for the tricky letters, "Contains X". Every phone shows the
   same clue and a box to type the answer, and you get one try per word. A right answer scores 100
   points plus up to 100 more for answering fast, and your phone tells you straight away if you got it.
-  When the time is up, the big screen shows the answer, who got it, and colours the letter green,
-  orange or red by how many players knew it. Spelling doesn't have to be perfect: accents, capitals,
+  When the time is up, the big screen shows who got it and colours the letter green, orange or red by
+  how many players knew it. It shows the answer too, unless nobody got it: then it stays secret for
+  the next game. Spelling doesn't have to be perfect: accents, capitals,
   "the" and plurals don't matter, and one typo is forgiven on longer words. The player with the most
   words wins, and points break a tie. The host picks the time per word, whether to play 12 random
   letters or the whole alphabet, and the words: everyday ones for the whole family, general knowledge
@@ -31,7 +32,7 @@ how_to_play:
   - The host picks the time per word (10, 15, 20 or 30 seconds), the length (12 random letters or the whole alphabet) and the words (everyday, general knowledge or a mix).
   - The big screen lights up a letter and shows its clue. The answer starts with that letter, or contains it when the screen says so.
   - Type your answer on your phone and send it. You get one try per word, and your phone tells you at once if it's right.
-  - A right answer scores 100 points plus up to 100 more for speed. When the time is up, the big screen shows the answer.
+  - A right answer scores 100 points plus up to 100 more for speed. When the time is up, the big screen shows the answer, unless nobody got it.
   - After the last letter, the player with the most words wins. Points break a tie.
 tips:
   - Read the hint above the clue. "Contains" means the letter can be anywhere in the word.
@@ -73,8 +74,9 @@ translations:
       "Contiene la X". Todos los celulares muestran la misma pista y una casilla para escribir la
       respuesta, y tienes un solo intento por palabra. Una respuesta correcta vale 100 puntos más hasta
       100 extra por responder rápido, y tu celular te dice al instante si acertaste. Cuando se acaba el
-      tiempo, la pantalla grande muestra la respuesta, quién acertó y pinta la letra de verde, naranja o
-      rojo según cuántos la sabían. No hace falta escribir perfecto: las tildes, las mayúsculas, el
+      tiempo, la pantalla grande muestra quién acertó y pinta la letra de verde, naranja o rojo según
+      cuántos la sabían. También muestra la respuesta, salvo si nadie acertó: entonces sigue en secreto
+      para la próxima partida. No hace falta escribir perfecto: las tildes, las mayúsculas, el
       artículo y el plural no importan, y en las palabras largas se perdona una errata. Gana quien
       acierte más palabras, y los puntos deciden un empate. El anfitrión elige el tiempo por palabra, si
       se juegan 12 letras al azar o todo el abecedario con la Ñ, y las palabras: cotidianas para toda la
@@ -84,7 +86,7 @@ translations:
       - El anfitrión elige el tiempo por palabra (10, 15, 20 o 30 segundos), la duración (12 letras al azar o todo el abecedario) y las palabras (cotidianas, cultura general o una mezcla).
       - La pantalla grande ilumina una letra y muestra su pista. La respuesta empieza por esa letra, o la contiene si la pantalla lo dice.
       - Escribe tu respuesta en el celular y envíala. Tienes un intento por palabra y el celular te dice al momento si acertaste.
-      - Una respuesta correcta vale 100 puntos más hasta 100 extra por rapidez. Al acabar el tiempo, la pantalla grande muestra la respuesta.
+      - Una respuesta correcta vale 100 puntos más hasta 100 extra por rapidez. Al acabar el tiempo, la pantalla grande muestra la respuesta, salvo si nadie acertó.
       - Tras la última letra, gana quien tenga más palabras. Los puntos deciden un empate.
     tips:
       - Lee el aviso encima de la pista. "Contiene" significa que la letra puede estar en cualquier parte de la palabra.

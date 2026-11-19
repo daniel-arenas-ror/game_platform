@@ -144,7 +144,7 @@ export default class extends Controller {
   // The answer, and what this player wrote when it was wrong (so they can see how close they were).
   revealHint(answer) {
     const mine = this.state.guesses?.[this.playerIdValue]
-    const hint = t("letter_wheel.answer_was", { answer })
+    const hint = answer ? t("letter_wheel.answer_was", { answer }) : t("letter_wheel.nobody_got_it")
     return mine && !mine.right ? `${hint} · ${t("letter_wheel.you_wrote", { text: mine.text })}` : hint
   }
 

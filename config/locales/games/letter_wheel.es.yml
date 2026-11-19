@@ -52,6 +52,7 @@ es:
       right: "¡Correcto!"
       wrong: "Casi… ✗"
       time_up: "¡Se acabó el tiempo!"
+      nobody_got_it: "Nadie acertó 🔒"
       answer_was: "La respuesta era: %{answer}"
       you_wrote: "Escribiste: %{text}"
       more: "+%{count} más"

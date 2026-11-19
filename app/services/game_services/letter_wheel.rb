@@ -182,7 +182,8 @@ module GameServices
       @room.game_state["words"].to_a[@room.game_state["round"].to_i - 1] || {}
     end
 
-    # What every screen may see: the clue, and the answer (with who got it) only once the word is over.
+    # What every screen may see: the clue, and once the word is over who got it, plus the answer when
+    # someone did.
     def public_state
       state = @room.game_state
       shown = state.except(*INTERNAL_KEYS)
@@ -194,12 +195,16 @@ module GameServices
       shown["contains"]     = word["contains"]
       shown["answered"]     = state["answers"].to_h.keys
       shown["seconds_left"] = seconds_left_f&.ceil
+      # A word nobody got stays secret (the TV says so instead), so it's still worth guessing when it
+      # comes up in another game. The same for the list of answers at game over.
       if REVEALED.include?(shown["phase"])
-        shown["answer"]  = word["answer"]
-        shown["guesses"] = state["answers"].to_h.transform_values { _1.slice("text", "right") }
+        guesses = state["answers"].to_h
+        shown["answer"]  = word["answer"] if guesses.values.any? { _1["right"] }
+        shown["guesses"] = guesses.transform_values { _1.slice("text", "right") }
       end
       if shown["phase"] == "game_over"
-        shown["solutions"] = state["words"].to_a.map { _1.slice("letter", "answer") }
+        shown["solutions"] = state["words"].to_a.select { state["results"].to_h[_1["letter"]].to_f.positive? }
+                                                 .map { _1.slice("letter", "answer") }
         shown["ranking"]   = self.class.ranking(state)
       end
       shown

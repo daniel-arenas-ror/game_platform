@@ -52,6 +52,7 @@ en:
       right: "Right!"
       wrong: "Not quite ✗"
       time_up: "Time's up!"
+      nobody_got_it: "Nobody got it 🔒"
       answer_was: "The answer was: %{answer}"
       you_wrote: "You wrote: %{text}"
       more: "+%{count} more"

@@ -144,7 +144,7 @@ export default class extends Controller {
       : intro ? t("letter_wheel.ready") : ""
     this.clueTarget.textContent = showing ? clue : intro ? t("letter_wheel.starts_in") : phase === "game_over" ? "" : t("letter_wheel.get_ready")
     this.answerTarget.classList.toggle("hidden", phase !== "reveal")
-    this.answerTarget.textContent = answer || ""
+    this.answerTarget.textContent = answer || t("letter_wheel.nobody_got_it")
 
     const right = Object.values(guesses).filter((guess) => guess.right).length
     this.statusTarget.textContent =
@@ -174,7 +174,10 @@ export default class extends Controller {
 
   renderGameOver() {
     this.finalBoardTarget.innerHTML = this.boardHtml(this.ranking())
-    this.solutionsTarget.innerHTML = (this.state.solutions || []).map(({ letter, answer }) => {
+    // Only the words someone got (the others stay secret); no heading when there are none
+    const solutions = this.state.solutions || []
+    this.solutionsTarget.previousElementSibling?.classList.toggle("hidden", solutions.length === 0)
+    this.solutionsTarget.innerHTML = solutions.map(({ letter, answer }) => {
       const share = this.state.results?.[letter]
       const color = share >= 0.5 ? "border-green-500" : share > 0 ? "border-orange-500" : "border-red-500"
       return `<span class="rounded-lg border-2 ${color} bg-slate-900 px-2 py-1 text-sm font-bold">

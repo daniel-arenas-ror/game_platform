@@ -191,8 +191,22 @@ class LetterWheelTest < ActiveSupport::TestCase
 
     svc.finish_game!
     shown = svc.public_state
-    assert_equal state["letters"], shown["solutions"].map { _1["letter"] }
+    assert_equal [ state["letters"].first ], shown["solutions"].map { _1["letter"] }, "only the words someone got"
     assert_equal @ana.id.to_s, shown["ranking"].first
+  end
+
+  test "a word nobody got stays secret at the reveal and at game over" do
+    svc.start_round!(1)
+    svc.answer!(@ana.id, "definitely wrong")
+    svc.score_round!
+    shown = svc.public_state
+    assert_nil shown["answer"]
+    assert_not_includes shown.to_json, answer
+    assert_equal({ "text" => "definitely wrong", "right" => false }, shown["guesses"][@ana.id.to_s])
+
+    svc.finish_game!
+    assert_empty svc.public_state["solutions"]
+    assert_not_includes svc.public_state.to_json, answer
   end
 
   test "the countdown before the first letter: every screen gets the seconds left, and nobody can answer" do
