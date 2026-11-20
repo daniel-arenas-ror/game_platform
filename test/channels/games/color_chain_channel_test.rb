@@ -72,7 +72,7 @@ class Games::ColorChainChannelTest < ActionCable::Channel::TestCase
     end
 
     assert_equal "game_over", state["phase"]
-    assert_equal 50, state["scores"][@ana.id.to_s] # 2 colours, then 3
+    assert_equal 110, state["scores"][@ana.id.to_s] # 2 colours, then 3, first both times (+30 each)
     assert_equal [ 2, 3 ], messages(host_stream).map { _1["sequence"].length }
     assert_equal %w[watching input reveal game_over], phases.uniq
     phases_before_reveal = messages.select { %w[watching input].include?(_1.dig("state", "phase")) }

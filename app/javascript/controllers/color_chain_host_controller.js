@@ -163,9 +163,10 @@ export default class extends Controller {
   }
 
   boardHtml(rows) {
-    const { phase, answered = [], round_scores: won = {} } = this.state
+    const { phase, answered = [], round_scores: won = {}, speed_bonuses: fast = {} } = this.state
     return rows.map(({ id, points, name }) => {
-      const note = phase === "input" && answered.includes(id) ? "✓" : phase === "reveal" ? `+${num(won[id])}` : ""
+      const note = phase === "input" && answered.includes(id) ? "✓"
+        : phase === "reveal" ? `${fast[id] ? "⚡ " : ""}+${num(won[id])}` : ""
       return `<div class="flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800 px-3 py-2">
         ${avatarHtml(name, "size-8")}
         <span class="flex-1 min-w-0 truncate font-bold">${escapeHtml(name)}</span>

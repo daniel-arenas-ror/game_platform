@@ -29,6 +29,7 @@ es:
       watch: "¡Mira los colores!"
       answered: "¡Su turno! %{done} de %{total} respondieron"
       perfect: "¡Perfecto!"
+      speed_bonus: "¡Perfecto! ⚡ El #%{place} más rápido: +%{bonus} extra"
       results: "Resultados"
       sent: "Enviado ✓"
       wait_others: "Esperando a los demás…"

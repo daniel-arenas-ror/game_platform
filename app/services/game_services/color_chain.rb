@@ -12,12 +12,15 @@ module GameServices
     # Points per correct colour from the start, up to the first mistake.
     POINTS_PER_COLOR = 10
 
+    # Extra points for the first three players to send the whole sequence right, in answer order.
+    SPEED_BONUS = [ 30, 20, 10 ].freeze
+
     # TV playback, in seconds: a pause before the first colour, then each colour and the gap after it.
     LEAD_IN        = 1
     FLASH_DURATION = 0.6
     FLASH_GAP      = 0.25
 
-    INTERNAL_KEYS = %w[chain answers loop_id loop_beat].freeze
+    INTERNAL_KEYS = %w[chain answers answer_order loop_id loop_beat].freeze
     REVEALED      = %w[reveal game_over].freeze
 
     attr_reader :room
@@ -46,7 +49,9 @@ module GameServices
           "phase_ends_at" => nil,
           "scores"        => @players.to_h { |p| [ p.id.to_s, 0 ] },
           "round_scores"  => {},
-          "answers"       => {}
+          "speed_bonuses" => {},
+          "answers"       => {},
+          "answer_order"  => []
         )
       )
 
@@ -79,7 +84,8 @@ module GameServices
 
     def start_round!(round)
       @room.atomic_set("game_state.phase" => "watching", "game_state.round" => round, "game_state.answers" => {},
-                       "game_state.round_scores" => {}, "game_state.phase_ends_at" => nil)
+                       "game_state.answer_order" => [], "game_state.round_scores" => {},
+                       "game_state.speed_bonuses" => {}, "game_state.phase_ends_at" => nil)
     end
 
     def start_input!
@@ -94,7 +100,8 @@ module GameServices
 
       apply({ "_id" => @room.id, "game_state.phase" => "input", "game_state.scores.#{player_id}" => { "$exists" => true },
               "game_state.answers.#{player_id}" => { "$exists" => false } },
-            "$set" => { "game_state.answers.#{player_id}" => colors.first(sequence.length) })
+            "$set" => { "game_state.answers.#{player_id}" => colors.first(sequence.length) },
+            "$push" => { "game_state.answer_order" => player_id.to_s })
     end
 
     def all_answered?
@@ -112,10 +119,12 @@ module GameServices
       points  = @room.game_state["scores"].to_h.keys.to_h do |pid|
         [ pid, self.class.correct_colors(sequence, answers[pid]) * POINTS_PER_COLOR ]
       end
+      bonuses = speed_bonuses(answers)
+      bonuses.each { |pid, bonus| points[pid] += bonus }
       totals = points.to_h { |pid, won| [ "game_state.scores.#{pid}", @room.game_state["scores"][pid].to_i + won ] }
 
-      @room.atomic_set(totals.merge("game_state.round_scores" => points, "game_state.phase" => "reveal",
-                                    "game_state.phase_ends_at" => nil))
+      @room.atomic_set(totals.merge("game_state.round_scores" => points, "game_state.speed_bonuses" => bonuses,
+                                    "game_state.phase" => "reveal", "game_state.phase_ends_at" => nil))
       true
     end
 
@@ -147,6 +156,15 @@ module GameServices
     end
 
     private
+
+    # { player_id => bonus } for the first perfect answers, fastest first (players still in the game).
+    def speed_bonuses(answers)
+      scores = @room.game_state["scores"].to_h
+      @room.game_state["answer_order"].to_a
+        .select { |pid| scores.key?(pid) && answers[pid] == sequence }
+        .first(SPEED_BONUS.size)
+        .each_with_index.to_h { |pid, i| [ pid, SPEED_BONUS[i] ] }
+    end
 
     def seconds_left
       ends_at = @room.game_state["phase_ends_at"]

@@ -29,6 +29,7 @@ en:
       watch: "Watch the colors!"
       answered: "Your turn! %{done} of %{total} answered"
       perfect: "Perfect!"
+      speed_bonus: "Perfect! ⚡ Fastest #%{place}: +%{bonus} bonus"
       results: "Results"
       sent: "Sent ✓"
       wait_others: "Waiting for the others…"

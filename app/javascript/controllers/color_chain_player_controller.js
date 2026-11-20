@@ -123,10 +123,11 @@ export default class extends Controller {
 
   showMessage() {
     const { phase, round_scores: won = {} } = this.state
+    const perfect = this.perfect() || this.state.speed_bonuses?.[this.playerIdValue] ? this.bonusHint() : t("color_chain.look_tv")
     const messages = {
       watching: [ t("color_chain.watch"), t("color_chain.look_tv") ],
       input:    [ t("color_chain.sent"), t("color_chain.wait_others") ],
-      reveal:   [ `+${num(won[this.playerIdValue])}`, this.perfect() ? t("color_chain.perfect") : t("color_chain.look_tv") ]
+      reveal:   [ `+${num(won[this.playerIdValue])}`, perfect ]
     }
     const [ title, hint ] = messages[phase] ?? [ t("color_chain.get_ready"), t("color_chain.look_tv") ]
     this.messageTitleTarget.textContent = title
@@ -136,6 +137,15 @@ export default class extends Controller {
   showGameOver() {
     const scores = Object.values(this.state.scores || {})
     this.gameOverTitleTarget.textContent = placeTitle(1 + scores.filter((points) => points > this.myPoints()).length)
+  }
+
+  // "Perfect!", plus the place and bonus when this phone was one of the fastest.
+  bonusHint() {
+    const bonus = this.state.speed_bonuses?.[this.playerIdValue]
+    if (!bonus) return t("color_chain.perfect")
+
+    const place = Object.keys(this.state.speed_bonuses).indexOf(this.playerIdValue) + 1
+    return t("color_chain.speed_bonus", { place, bonus: num(bonus) })
   }
 
   perfect() {

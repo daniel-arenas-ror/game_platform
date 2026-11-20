@@ -17,26 +17,26 @@ long_description: >-
   yellow and red, and lights them up one at a time, each with its own note. When it's done, every
   phone turns into the same four blocks, and everyone taps the colors back in the same order. Each
   round is the same chain plus one more color, so it gets harder without ever changing the rules.
-  You score 10 points for every correct color from the start of the chain, up to your first mistake.
-  Nobody is knocked out: slip up and you still play the next round. The host picks how many colors
+  You score 10 points for every correct color from the start of the chain, up to your first mistake,
+  and the first three players to get the whole chain right earn a speed bonus of 30, 20 and 10. Nobody is knocked out: slip up and you still play the next round. The host picks how many colors
   the first round has and how many rounds to play. Nobody sees the right answer until the reveal, so
   you can't copy it from a friend's screen, only from their face.
 how_to_play:
   - The host picks how many colors the first round has (2, 3 or 4) and how many rounds to play (5, 10 or 15).
   - Watch the big screen. The blocks light up one at a time, each with its own sound.
   - When your phone shows the four blocks, tap the colors in the same order. Your answer goes in with your last tap.
-  - You get 10 points for each correct color from the start, up to your first mistake. Then the big screen shows the right sequence.
+  - You get 10 points for each correct color from the start, up to your first mistake. The first three to send the whole chain right get 30, 20 and 10 extra. Then the big screen shows the right sequence.
   - The next round is the same chain plus one more color. The most points after the last round wins.
 tips:
   - The blocks are in the same places on the TV and on your phone, so remember positions as well as colors.
   - Say the colors in your head as they light up, or turn them into a little tune.
   - Split a long chain into groups of three. It's easier to remember than one long line.
   - Your first colors are worth the most, because a mistake stops the count. Get the start right.
-  - You get more time as the chain grows, so take a breath before you start tapping.
+  - You get more time as the chain grows, but the first three perfect answers earn a bonus. Be quick, not careless: a mistake loses more than speed wins.
 perfect_for: [party, family, classroom, work]
 faq:
   - q: How do you score points in Color Chain?
-    a: You get 10 points for each correct color from the start of the sequence, up to your first mistake. Get 4 of 6 right and then slip, and you score 40. Colors after a mistake don't count.
+    a: You get 10 points for each correct color from the start of the sequence, up to your first mistake. Get 4 of 6 right and then slip, and you score 40. Colors after a mistake don't count. The first three players to send the whole sequence right also get a speed bonus of 30, 20 and 10 points.
   - q: Is a player out after a mistake?
     a: No. Everyone plays every round. A mistake only costs you points in that round, and you're back in for the next one.
   - q: How long does a player have to answer?
@@ -62,7 +62,8 @@ translations:
       Al terminar, todos los celulares se convierten en los mismos cuatro bloques y cada jugador toca
       los colores en el mismo orden. Cada ronda es la misma cadena más un color, así que se pone más
       difícil sin cambiar nunca las reglas. Ganas 10 puntos por cada color correcto desde el inicio de
-      la cadena, hasta tu primer error. Nadie queda eliminado: si te equivocas, igual juegas la
+      la cadena, hasta tu primer error, y los tres primeros en acertar la cadena completa ganan un extra
+      por rapidez de 30, 20 y 10. Nadie queda eliminado: si te equivocas, igual juegas la
       siguiente ronda. El anfitrión elige cuántos colores tiene la primera ronda y cuántas rondas se
       juegan. Nadie ve la respuesta correcta hasta el final de la ronda, así que no puedes copiarla de
       la pantalla de un amigo, solo de su cara.
@@ -70,17 +71,17 @@ translations:
       - El anfitrión elige cuántos colores tiene la primera ronda (2, 3 o 4) y cuántas rondas se juegan (5, 10 o 15).
       - Mira la pantalla grande. Los bloques se encienden uno por uno, cada uno con su propio sonido.
       - Cuando tu celular muestre los cuatro bloques, toca los colores en el mismo orden. Tu respuesta se envía con el último toque.
-      - Ganas 10 puntos por cada color correcto desde el inicio, hasta tu primer error. Después la pantalla grande muestra la secuencia correcta.
+      - Ganas 10 puntos por cada color correcto desde el inicio, hasta tu primer error. Los tres primeros en enviar la cadena completa bien ganan 30, 20 y 10 extra. Después la pantalla grande muestra la secuencia correcta.
       - La siguiente ronda es la misma cadena más un color. Gana quien tenga más puntos al final de la última ronda.
     tips:
       - Los bloques están en los mismos lugares en la TV y en tu celular, así que recuerda las posiciones además de los colores.
       - Di los colores mentalmente cuando se enciendan, o conviértelos en una pequeña melodía.
       - Divide una cadena larga en grupos de tres. Es más fácil de recordar que una sola línea larga.
       - Tus primeros colores valen más, porque un error detiene la cuenta. Asegura el comienzo.
-      - Tienes más tiempo a medida que crece la cadena, así que respira antes de empezar a tocar.
+      - Tienes más tiempo a medida que crece la cadena, pero las tres primeras respuestas perfectas ganan un extra. Sé rápido sin descuidarte: un error quita más de lo que da la rapidez.
     faq:
       - q: ¿Cómo se ganan puntos en Cadena de Colores?
-        a: Ganas 10 puntos por cada color correcto desde el inicio de la secuencia, hasta tu primer error. Si aciertas 4 de 6 y fallas, sumas 40. Los colores después de un error no cuentan.
+        a: Ganas 10 puntos por cada color correcto desde el inicio de la secuencia, hasta tu primer error. Si aciertas 4 de 6 y fallas, sumas 40. Los colores después de un error no cuentan. Los tres primeros en enviar la secuencia completa bien ganan además un extra por rapidez de 30, 20 y 10 puntos.
       - q: ¿Un jugador queda eliminado si se equivoca?
         a: No. Todos juegan todas las rondas. Un error solo te cuesta puntos en esa ronda, y vuelves a jugar en la siguiente.
       - q: ¿Cuánto tiempo hay para responder?

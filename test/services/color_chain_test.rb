@@ -63,13 +63,32 @@ class ColorChainTest < ActiveSupport::TestCase
     assert svc.answer!(@beto.id, seq.first(3) + [ wrong(seq[3]), seq[4] ])
     assert svc.score_round!
 
-    assert_equal({ @ana.id.to_s => 50, @beto.id.to_s => 30 }, state["round_scores"])
+    assert_equal({ @ana.id.to_s => 80, @beto.id.to_s => 30 }, state["round_scores"]) # 50 + the first speed bonus
     assert_equal "reveal", state["phase"]
 
     input!(4)
     assert svc.answer!(@ana.id, seq)
     assert svc.score_round!
-    assert_equal({ @ana.id.to_s => 100, @beto.id.to_s => 30 }, state["scores"])
+    assert_equal({ @ana.id.to_s => 160, @beto.id.to_s => 30 }, state["scores"])
+  end
+
+  test "the first three perfect answers get a speed bonus, in answer order" do
+    carla, dani = %w[Carla Dani].map { |n| @room.players.create!(nickname: n).tap { |p| svc.join!(p.id) } }
+    input!(2) # three colours
+    seq = svc.sequence
+    assert svc.answer!(@beto.id, [ wrong(seq[0]) ] + seq.drop(1)) # first, but wrong: no bonus
+    assert svc.answer!(dani.id, seq)
+    assert svc.answer!(@ana.id, seq)
+    assert svc.answer!(carla.id, seq)
+    assert svc.score_round!
+
+    ids = [ dani, @ana, carla ].map { |p| p.id.to_s }
+    assert_equal ids.zip(Chain::SPEED_BONUS).to_h, state["speed_bonuses"]
+    assert_equal [ 60, 50, 40, 0 ], (ids + [ @beto.id.to_s ]).map { |id| state["round_scores"][id] }
+    assert_not svc.public_state.key?("answer_order")
+
+    svc.start_round!(3)
+    assert_empty state["speed_bonuses"]
   end
 
   test "an answer counts once, only while the phones are open, and only with real colours" do
@@ -111,7 +130,7 @@ class ColorChainTest < ActiveSupport::TestCase
     svc.score_round!
 
     assert_not svc.join!(late.id)
-    assert_equal 20, state["scores"][late.id.to_s]
+    assert_equal 50, state["scores"][late.id.to_s] # 2 colours + the first speed bonus
   end
 
   test "phones never see the colours before the reveal; the TV always does" do
