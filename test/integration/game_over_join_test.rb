@@ -3,7 +3,7 @@ require "test_helper"
 # The host's Game Over screen (rooms/games/_change_game, in every game): a QR for new players, a link
 # back to this game's settings and the Change Game link. Players' phones get none of the QR.
 class GameOverJoinTest < ActionDispatch::IntegrationTest
-  QR = "svg path".freeze
+  QR = "svg[shape-rendering=crispEdges] path".freeze # the join QR (RQRCode), not the icons
 
   setup do
     @game = Game.create!(name: "Count Birds", code: "count_birds", description: "x", slug: "count-birds-#{SecureRandom.hex(3)}")

@@ -36,6 +36,15 @@ en:
       confirm_game: "End this game for everyone and pick another one?"
     christmas_link:
       label: "Christmas"
+    game_rating:
+      question: "Did you like %{game}?"
+      like: "Loved it"
+      dislike: "Not for me"
+      thanks: "Thanks for telling us!"
+      follow: "Follow Grouparty to hear about new games first."
+      instagram: "Instagram"
+      facebook: "Facebook"
+      close: "Close"
     room_players:
       button: "Players"
       title: "Players"

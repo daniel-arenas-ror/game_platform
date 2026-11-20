@@ -50,6 +50,8 @@ export default class extends Controller {
     // Google Analytics funnel events (Room#broadcast_analytics): only the host sends them.
     if (data.action === "analytics") {
       if (this.isHost && this.sendsAnalytics) track(data.event, data.params)
+      // Every screen: the phones' "did you like it?" card (game_rating_controller) listens for this.
+      if (data.event === "game_finished") this.dispatch("finished", { detail: { params: data.params } })
       return
     }
     if (data.action === "player_left" && data.player_id === this.playerIdValue) {

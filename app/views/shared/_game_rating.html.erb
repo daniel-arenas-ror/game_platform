@@ -1,0 +1,40 @@
+<%# Players' phones, every game: a few seconds after the game ends (room status "finished", heard
+    by room_players_controller), a card asks whether they liked the game, then invites them to
+    follow Grouparty. The vote goes to Google Analytics as "game_rating" (game_rating_controller).
+    Once per room and game on each phone. %>
+<% icon_link = "flex flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-600 bg-slate-900 px-3 py-3 font-bold text-white transition-colors hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-purple-400" %>
+<% vote = "flex flex-1 flex-col items-center gap-1 rounded-2xl border-2 border-slate-600 bg-slate-900 px-3 py-3 font-bold text-white transition-colors active:scale-95 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-purple-400" %>
+<section hidden aria-labelledby="game-rating-title"
+         data-controller="game-rating"
+         data-game-rating-params-value="<%= room.analytics_params.to_json %>"
+         data-game-rating-finished-value="<%= room.status == "finished" %>"
+         data-action="room-players:finished@window->game-rating#finished"
+         class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-md rounded-3xl border border-slate-600 bg-slate-800 p-4 text-white shadow-2xl motion-safe:animate-pop-in">
+  <button type="button" data-action="game-rating#close" aria-label="<%= t(".close") %>"
+          class="absolute right-2 top-2 rounded-lg px-2 py-1 text-2xl leading-none text-slate-400 hover:text-white focus-visible:outline-2 focus-visible:outline-purple-400">×</button>
+
+  <div data-game-rating-target="ask">
+    <h2 id="game-rating-title" class="pr-8 font-display text-xl font-extrabold"><%= t(".question", game: room.game.name) %></h2>
+    <div class="mt-3 flex gap-3">
+      <button type="button" data-action="game-rating#vote" data-rating="like" class="<%= vote %>">
+        <span class="text-3xl" aria-hidden="true">👍</span><%= t(".like") %>
+      </button>
+      <button type="button" data-action="game-rating#vote" data-rating="dislike" class="<%= vote %>">
+        <span class="text-3xl" aria-hidden="true">👎</span><%= t(".dislike") %>
+      </button>
+    </div>
+  </div>
+
+  <div data-game-rating-target="thanks" hidden>
+    <h2 class="pr-8 font-display text-xl font-extrabold"><%= t(".thanks") %></h2>
+    <p class="mt-1 text-sm text-slate-300"><%= t(".follow") %></p>
+    <div class="mt-3 flex gap-3">
+      <% %i[instagram facebook].each do |network| %>
+        <%= link_to SeoHelper::SOCIAL_LINKS.fetch(network), target: "_blank", rel: "noopener",
+                    class: icon_link, data: { action: "game-rating#follow", network: network } do %>
+          <%= game_page_icon(network, css: "size-5") %><%= t(".#{network}") %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+</section>

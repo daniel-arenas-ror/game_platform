@@ -1,5 +1,6 @@
 <%= render "rooms/games/#{@room.game.code}/index" %>
 <%= render "shared/room_players", room: @room %>
+<%= render "shared/game_rating", room: @room if current_player %>
 <%= render "shared/host_game_menu", room: @room if session[:player_id].blank? %>
 <%= render "shared/sound_chip" %>
 <%# Christmas mode: a jingle on the TV when the game screen opens (christmas_jingle_controller) %>

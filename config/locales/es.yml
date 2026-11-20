@@ -30,6 +30,15 @@ es:
       confirm_game: "¿Terminar este juego para todos y elegir otro?"
     christmas_link:
       label: "Navidad"
+    game_rating:
+      question: "¿Te gustó %{game}?"
+      like: "Me encantó"
+      dislike: "No es para mí"
+      thanks: "¡Gracias por contarnos!"
+      follow: "Sigue a Grouparty para enterarte primero de los juegos nuevos."
+      instagram: "Instagram"
+      facebook: "Facebook"
+      close: "Cerrar"
     room_players:
       button: "Jugadores"
       title: "Jugadores"
