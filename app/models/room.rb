@@ -6,6 +6,9 @@ class Room
   field :status, type: String, default: 'lobby'     # 'lobby', 'playing', 'finished'
   # Language of every screen in the room (lobby, join page, game), whatever the player's own setting.
   field :locale, type: String, default: "en"
+  # True for rooms whose host is known by the session that created them (ApplicationController#host_of?).
+  # Rooms from before that (nil) still treat any screen without a player as the host.
+  field :hosted, type: Boolean
   
   belongs_to :game
   has_many :players, dependent: :destroy

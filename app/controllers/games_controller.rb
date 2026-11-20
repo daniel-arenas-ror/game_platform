@@ -6,7 +6,9 @@ class GamesController < ApplicationController
   def index
     @games = Game.catalog
     # Set when the host clicks "Change Game": picking a game switches this room instead of creating a new one.
-    @room = Room.where(code: params[:room].to_s.upcase).first if params[:room].present?
+    # Only for the room's host: anyone else gets the plain catalog.
+    room  = Room.where(code: params[:room].to_s.upcase).first if params[:room].present?
+    @room = room if host_of?(room)
   end
 
   def show

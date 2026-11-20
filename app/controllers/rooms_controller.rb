@@ -7,7 +7,8 @@ class RoomsController < ApplicationController
   # Rooms and join links are temporary and private — keep them out of search results.
   before_action { response.set_header("X-Robots-Tag", "noindex, nofollow") }
   before_action :redirect_removed_player, only: %i[show playing]
-  before_action :host_only, only: %i[players remove_player]
+  before_action :player_or_host, only: %i[show playing]
+  before_action :host_only, only: %i[edit update start change_game players remove_player]
 
   # Christmas mode (SiteSetting): a new room starts with the game's Christmas option picked. The host
   # can still change it on the settings screen.
@@ -24,7 +25,8 @@ class RoomsController < ApplicationController
   def create
     session[:player_id] = nil
     @game = Game.find(params[:game_id])
-    @room = Room.create!(game: @game, locale: I18n.locale, game_state: starting_settings(@game))
+    @room = Room.create!(game: @game, locale: I18n.locale, hosted: true, game_state: starting_settings(@game))
+    mark_host!(@room)
     track_analytics("room_created", **@room.analytics_params)
 
     redirect_to edit_room_path(@room.code)
@@ -155,9 +157,26 @@ class RoomsController < ApplicationController
     SiteSetting.christmas? ? CHRISTMAS_SETTINGS.fetch(game.code, {}).dup : {}
   end
 
-  # The host is the screen without a player in its session.
+  # Settings, start, change game and the players list: the host's screen only (see #host_of?).
   def host_only
-    head :forbidden if session[:player_id].present?
+    return if current_player.nil? && host_of?(current_room)
+
+    # The settings page is a page: someone who isn't the host lands on the join page instead.
+    action_name == "edit" && current_room ? redirect_to(join_room_path(current_room.code)) : head(:forbidden)
+  end
+
+  # Lobby and game screens: a player's, or the host's. Anyone else (a phone that lost its session,
+  # someone with just the code) goes to the join page instead of getting the host's screen.
+  def player_or_host
+    return if current_player || host_of?(current_room) || current_room.nil?
+
+    redirect_to join_room_path(current_room.code)
+  end
+
+  # By code (most room pages) or by id (the settings form).
+  def current_room
+    @current_room ||= Room.where(code: (params[:id] || params[:code]).to_s.upcase).first ||
+                      Room.where(id: params[:id]).first
   end
 
   def prepare_join_qr
@@ -179,9 +198,7 @@ class RoomsController < ApplicationController
   def room_locale
     return if action_name == "create"
 
-    @locale_room ||= Room.where(code: (params[:id] || params[:code]).to_s.upcase).first ||
-                     Room.where(id: params[:id]).first
-    @locale_room&.locale
+    current_room&.locale
   end
 
   # Players are deleted after staying disconnected too long (see ApplicationCable::Channel), but

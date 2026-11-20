@@ -1,7 +1,10 @@
 class ApplicationController < ActionController::Base
   LOCALE_COOKIE = :locale
 
-  helper_method :current_player
+  helper_method :current_player, :host_of?
+
+  # Rooms this browser created (ids, newest last): its host screens. A few, so the cookie stays small.
+  HOSTED_ROOMS_KEPT = 10
 
   around_action :switch_locale
   before_action :redirect_to_preferred_locale
@@ -15,6 +18,19 @@ class ApplicationController < ActionController::Base
     @current_player ||= Player.where(id: session[:player_id]).first
     session[:player_id] = nil unless @current_player
     @current_player
+  end
+
+  # The host is the browser that created the room, never just a screen without a player: a phone
+  # that lost its session (or anyone with the room code) would otherwise get the host's screen.
+  def host_of?(room)
+    return false unless room
+    return current_player.nil? unless room.hosted # rooms from before the host mark
+
+    Array(session[:hosted_rooms]).include?(room.id.to_s)
+  end
+
+  def mark_host!(room)
+    session[:hosted_rooms] = (Array(session[:hosted_rooms]) - [ room.id.to_s ] + [ room.id.to_s ]).last(HOSTED_ROOMS_KEPT)
   end
 
   # English URLs have no prefix ("/games"), Spanish ones do ("/es/games").
