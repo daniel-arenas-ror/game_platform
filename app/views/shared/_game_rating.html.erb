@@ -1,12 +1,14 @@
 <%# Players' phones, every game: a few seconds after the game ends (room status "finished", heard
     by room_players_controller), a card asks whether they liked the game, then invites them to
-    follow Grouparty. The vote goes to Google Analytics as "game_rating" (game_rating_controller).
+    follow Grouparty. The vote is saved (rooms#rating, counted on the admin Games page) and goes to
+    Google Analytics as "game_rating" (game_rating_controller).
     Once per room and game on each phone. %>
 <% icon_link = "flex flex-1 items-center justify-center gap-2 rounded-2xl border-2 border-slate-600 bg-slate-900 px-3 py-3 font-bold text-white transition-colors hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-purple-400" %>
 <% vote = "flex flex-1 flex-col items-center gap-1 rounded-2xl border-2 border-slate-600 bg-slate-900 px-3 py-3 font-bold text-white transition-colors active:scale-95 hover:border-slate-400 focus-visible:outline-2 focus-visible:outline-purple-400" %>
 <section hidden aria-labelledby="game-rating-title"
          data-controller="game-rating"
          data-game-rating-params-value="<%= room.analytics_params.to_json %>"
+         data-game-rating-url-value="<%= rating_room_path(room.code) %>"
          data-game-rating-finished-value="<%= room.status == "finished" %>"
          data-action="room-players:finished@window->game-rating#finished"
          class="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-md rounded-3xl border border-slate-600 bg-slate-800 p-4 text-white shadow-2xl motion-safe:animate-pop-in">

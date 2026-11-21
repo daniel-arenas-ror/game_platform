@@ -43,4 +43,36 @@ class GameRatingTest < ActionDispatch::IntegrationTest
     get playing_room_path(@room.code)
     assert_select CARD, 0
   end
+
+  def votes = Event.where(kind: "game_rated", room_id: @room.id)
+
+  test "a player's vote is saved once per room and game, only after the game ends" do
+    post submit_join_path(@room.code), params: { nickname: "Ana" }
+    post rating_room_path(@room.code), params: { rating: "like" }
+    assert_response :forbidden, "still playing"
+
+    @room.update!(status: "finished")
+    post rating_room_path(@room.code), params: { rating: "meh" }
+    assert_response :unprocessable_entity
+    post rating_room_path(@room.code), params: { rating: "like" }
+    assert_response :no_content
+    post rating_room_path(@room.code), params: { rating: "dislike" }
+    assert_equal [ [ "like", @game.id ] ], votes.pluck(:rating, :game_id)
+  end
+
+  test "the TV and players of another room can't vote" do
+    @room.update!(status: "finished")
+    post rating_room_path(@room.code), params: { rating: "like" }
+    assert_response :forbidden
+
+    other = Room.create!(game: @game, status: "playing")
+    post submit_join_path(other.code), params: { nickname: "Beto" }
+    post rating_room_path(@room.code), params: { rating: "like" }
+    assert_response :forbidden
+    assert_equal 0, votes.count
+  ensure
+    Player.where(room_id: other&.id).delete_all
+    Event.where(room_id: other&.id).delete_all
+    other&.delete
+  end
 end

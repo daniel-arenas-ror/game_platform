@@ -13,6 +13,7 @@ class AdminGamesTest < ActionDispatch::IntegrationTest
 
   teardown do
     # Only this test's records: tests run in parallel against one database.
+    Event.where(:game_id.in => [ @first.id, @second.id ]).delete_all
     Game.where(:id.in => [ @first.id, @second.id ]).delete_all
     @admin.delete
   end
@@ -42,6 +43,15 @@ class AdminGamesTest < ActionDispatch::IntegrationTest
     assert_select "td", text: /#{@first.name}/
     assert_select "input[name=?][type=checkbox][checked]", "games[#{@first.id}][listed]"
     assert_select "input[name=?][type=checkbox]:not([checked])", "games[#{@second.id}][listed]"
+  end
+
+  test "shows each game's likes and dislikes from the players' votes" do
+    %w[like like like dislike].each { Event.create!(kind: "game_rated", game_id: @first.id, rating: _1) }
+    log_in
+    get admin_games_path
+    row = css_select("tr").find { _1.text.include?(@first.name) }
+    assert_match(/👍 3\s+👎 1\s+75%/, row.text)
+    assert_match "—", css_select("tr").find { _1.text.include?(@second.name) }.text
   end
 
   test "saves the order and who is shown, and a blank position goes back to popularity" do

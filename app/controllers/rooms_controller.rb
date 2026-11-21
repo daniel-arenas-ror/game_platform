@@ -151,6 +151,19 @@ class RoomsController < ApplicationController
     head :no_content
   end
 
+  # A player's "Did you like it?" vote at game over (shared/_game_rating), for the admin Games page.
+  # One per player per room and game: Play Again in the same room doesn't ask again either.
+  def rating
+    room   = current_room
+    player = current_player
+    return head(:forbidden) unless room && player&.room_id == room.id && room.status == "finished"
+    return head(:unprocessable_entity) unless Event::RATINGS.include?(params[:rating])
+
+    voted = Event.where(kind: "game_rated", room_id: room.id, game_id: room.game_id, player_id: player.id).exists?
+    Event.record(:game_rated, room: room, rating: params[:rating], player_id: player.id) unless voted
+    head :no_content
+  end
+
   private
 
   def starting_settings(game)

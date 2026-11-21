@@ -4,10 +4,10 @@ import { track } from "controllers/shared/analytics"
 const SHOW_AFTER = 4000 // ms after the game ends, so the winner's celebration plays first
 
 // shared/_game_rating on players' phones: "Did you like it?" when a game ends, then the social
-// links. Sends "game_rating" (rating: like / dislike) and "social_follow" to Google Analytics with
+// links. Saves the vote (rooms#rating, the admin Games page) and sends "game_rating" (rating: like / dislike) and "social_follow" to Google Analytics with
 // the room's usual parameters. Asks once per room and game on each phone.
 export default class extends Controller {
-  static values  = { params: Object, finished: Boolean }
+  static values  = { params: Object, finished: Boolean, url: String }
   static targets = [ "ask", "thanks" ]
 
   connect() {
@@ -35,9 +35,20 @@ export default class extends Controller {
   vote(event) {
     const rating = event.currentTarget.dataset.rating
     track("game_rating", { ...this.paramsValue, rating })
+    this.save(rating)
     this.remember(rating)
     this.askTarget.hidden = true
     this.thanksTarget.hidden = false
+  }
+
+  // Also kept on our side, for the counts on the admin Games page. A failed save is only a lost vote.
+  save(rating) {
+    const token = document.querySelector("meta[name='csrf-token']")?.content
+    fetch(this.urlValue, {
+      method: "POST",
+      headers: { "X-CSRF-Token": token, "Content-Type": "application/json" },
+      body: JSON.stringify({ rating })
+    }).catch(() => {})
   }
 
   follow(event) {

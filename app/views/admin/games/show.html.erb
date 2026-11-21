@@ -26,6 +26,7 @@
           <th class="px-5 py-3 font-black">Position</th>
           <th class="py-3 font-black">Game</th>
           <th class="py-3 text-right font-black">Rooms</th>
+          <th class="py-3 pl-6 font-black">Rating</th>
           <th class="py-3 pl-6 font-black">Shown</th>
           <th class="py-3 pr-5 font-black"><span class="sr-only">Page</span></th>
         </tr>
@@ -44,6 +45,16 @@
               <span class="ml-2 font-mono text-xs text-slate-500"><%= game.code %></span>
             </td>
             <td class="py-3 text-right text-slate-300"><%= number_with_delimiter game.rooms_count.to_i %></td>
+            <% votes = @ratings[game.id] %>
+            <td class="py-3 pl-6 whitespace-nowrap text-slate-300">
+              <% if votes.values.sum.positive? %>
+                <span title="Liked">👍 <%= number_with_delimiter votes["like"] %></span>
+                <span class="ml-2" title="Disliked">👎 <%= number_with_delimiter votes["dislike"] %></span>
+                <span class="ml-2 text-xs text-slate-500"><%= (100.0 * votes["like"] / votes.values.sum).round %>%</span>
+              <% else %>
+                <span class="text-slate-600">—</span>
+              <% end %>
+            </td>
             <td class="py-3 pl-6">
               <%= hidden_field_tag "#{field}[listed]", "0", id: nil %>
               <label class="inline-flex cursor-pointer items-center gap-2">

@@ -6,7 +6,8 @@ module Admin
     MAX_POSITION = 999
 
     def show
-      @games = Game.in_catalog_order(Game.all.to_a)
+      @games   = Game.in_catalog_order(Game.all.to_a)
+      @ratings = Event.ratings_by_game
     end
 
     # { games: { "<id>" => { position: "2", listed: "1" } } }. A blank position clears it.
