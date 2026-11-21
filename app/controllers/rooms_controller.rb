@@ -61,6 +61,7 @@ class RoomsController < ApplicationController
     @room = Room.find_by!(code: params[:code].upcase)
     @game = @room.game
     flash.now[:alert] = t("rooms.kicked") if params[:removed] == "host"
+    flash.now[:alert] = t("rooms.no_cookies") if params[:cookies] == "off"
   end
 
   def player_join
@@ -69,10 +70,17 @@ class RoomsController < ApplicationController
     nickname = params[:nickname].to_s.strip
 
     if nickname.present?
-      @player = @room.players.create!(nickname: nickname)
+      # A phone that's already in this room (QR scanned again, Back to this page) keeps its player:
+      # a second one would sit on the TV next to it.
+      if current_player && current_player.room_id == @room.id
+        current_player.update!(nickname: nickname)
+        return redirect_to room_path(@room.code)
+      end
 
-      # For now, we'll store the player in the session
-      # Later, we will broadcast this to the Room's ActionCable channel
+      @player = @room.players.create!(nickname: nickname)
+      # Removed after the grace period if no room screen ever connects for it (PlayerRemover).
+      PlayerRemover.schedule(@player.id, check: :remove_if_never_connected)
+
       session[:player_id] = @player.id
       session[:nickname] = nickname
       session[:room_code] = @room.code
@@ -84,7 +92,8 @@ class RoomsController < ApplicationController
       track_analytics("players_joined", **@room.analytics_params)
 
 
-      redirect_to room_path(@room.code), notice: t("rooms.joined", nickname: nickname)
+      # `joined` lets the lobby tell a browser that dropped the session cookie (player_or_host).
+      redirect_to room_path(@room.code, joined: 1), notice: t("rooms.joined", nickname: nickname)
     else
       flash.now[:alert] = t("rooms.nickname_blank")
       render :join, status: :unprocessable_entity
@@ -192,7 +201,9 @@ class RoomsController < ApplicationController
   def player_or_host
     return if current_player || host_of?(current_room) || current_room.nil?
 
-    redirect_to join_room_path(current_room.code)
+    # Straight from Join with no player: this browser didn't keep the session cookie (some in-app
+    # browsers, cookies blocked). Say so, rather than loop back to Join (room HFQT, 2026-11-21).
+    redirect_to join_room_path(current_room.code, cookies: (params[:joined].present? ? "off" : nil))
   end
 
   # By code (most room pages) or by id (the settings form).

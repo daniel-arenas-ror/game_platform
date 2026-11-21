@@ -318,6 +318,7 @@ es:
     not_started: "El juego todavía no ha empezado"
     removed: "Estuviste desconectado demasiado tiempo y saliste de la sala. Vuelve a unirte para seguir jugando."
     kicked: "El anfitrión te sacó de la sala. Vuelve a unirte si quieres jugar."
+    no_cookies: "Tu navegador no te mantuvo en la sala. Abre esta página en Safari o Chrome (dentro de una app, toca ⋯ → Abrir en el navegador) y vuelve a unirte."
     edit:
       pick_another: "← Elegir otro juego"
       back: "← Volver a los juegos"

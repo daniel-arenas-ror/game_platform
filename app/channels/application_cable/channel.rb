@@ -24,7 +24,7 @@ module ApplicationCable
     def track_player_subscribed(player)
       return unless player
 
-      Player.collection.update_one({ _id: player.id }, { "$inc" => { "connections" => 1 }, "$set" => { "connected" => true } })
+      Player.collection.update_one({ _id: player.id }, { "$inc" => { "connections" => 1 }, "$set" => { "connected" => true, "ever_connected" => true } })
     end
 
     def track_player_unsubscribed(player)

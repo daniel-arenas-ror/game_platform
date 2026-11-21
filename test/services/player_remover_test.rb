@@ -41,6 +41,18 @@ class PlayerRemoverTest < ActiveSupport::TestCase
     assert Player.where(id: @ana.id).exists?
   end
 
+  test "removes a player whose phone never connected after joining" do
+    assert PlayerRemover.remove_if_never_connected(@ana.id)
+    assert_nil Player.where(id: @ana.id).first
+  end
+
+  test "keeps a joined player whose phone connected, even between two pages" do
+    @ana.update!(connections: 0, ever_connected: true)
+
+    assert_not PlayerRemover.remove_if_never_connected(@ana.id)
+    assert Player.where(id: @ana.id).exists?
+  end
+
   test "fisherman re-deals roles when the fisherman leaves" do
     game = Game.create!(name: "Fisherman", code: "fisherman", description: "x")
     question = Fisherman::Question.create!(text: "Q?", answerds: [ "a" ])
