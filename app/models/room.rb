@@ -9,6 +9,8 @@ class Room
   # True for rooms whose host is known by the session that created them (ApplicationController#host_of?).
   # Rooms from before that (nil) still treat any screen without a player as the host.
   field :hosted, type: Boolean
+  # The host's ⋯ menu turns the players' emoji reactions off (lobby and games) when they get too many.
+  field :reactions_off, type: Boolean
   
   belongs_to :game
   has_many :players, dependent: :destroy

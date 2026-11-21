@@ -34,8 +34,12 @@ en:
       note: "Ends this game. Same room code and players."
       confirm_settings: "End this game for everyone and change its settings?"
       confirm_game: "End this game for everyone and pick another one?"
+      reactions: "Player reactions"
     christmas_link:
       label: "Christmas"
+    room_reactions:
+      open: "Send a reaction to the TV"
+      send: "Send %{emoji}"
     game_rating:
       question: "Did you like %{game}?"
       like: "Loved it"

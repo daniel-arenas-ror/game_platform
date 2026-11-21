@@ -4,11 +4,16 @@ import { t } from "controllers/shared/i18n"
 import { confirmRemove, removePlayer } from "controllers/shared/remove_player"
 import { avatar } from "controllers/shared/avatar"
 import { track } from "controllers/shared/analytics"
+import { floatReaction } from "controllers/shared/reactions"
+
+const MAX_REACTIONS = 20 // floating on a game screen at once
 
 // The shared "Players" panel (shared/_room_players) on the lobby and every game screen.
 // Host: lists the room's players and removes the ones who aren't playing.
 // Player: listens on RoomChannel and goes to the join page when the host removes them.
 // Host: also sends the room's Google Analytics events (game_started, play_again, game_finished).
+// Players' emoji reactions during a game: the phone's button (room_reactions_controller) sends them
+// through this subscription, and the TV floats them along its sides (#room-reactions-layer).
 export default class extends Controller {
   static values  = { roomCode: String, playerId: String, playersUrl: String, removedUrl: String }
   static targets = ["dialog", "list", "count"]
@@ -54,11 +59,25 @@ export default class extends Controller {
       if (data.event === "game_finished") this.dispatch("finished", { detail: { params: data.params } })
       return
     }
+    if (data.action === "reaction") {
+      floatReaction(document.getElementById("room-reactions-layer"), data, { max: MAX_REACTIONS, edges: true, size: "text-5xl" })
+      return
+    }
+    // The host turned reactions on or off: the phone's emoji button shows or hides.
+    if (data.action === "reactions") {
+      this.dispatch("reactions", { detail: { enabled: data.enabled } })
+      return
+    }
     if (data.action === "player_left" && data.player_id === this.playerIdValue) {
       window.location.href = this.removedUrlValue
       return
     }
     if (this.isHost && (data.action === "player_left" || data.action === "player_joined")) this.refresh()
+  }
+
+  // room_reactions_controller: a player tapped an emoji.
+  react({ detail }) {
+    this.channel?.perform("react", { emoji: detail.emoji })
   }
 
   open() {

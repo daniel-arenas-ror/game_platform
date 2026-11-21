@@ -28,8 +28,12 @@ es:
       note: "Termina este juego. Mismo código de sala y jugadores."
       confirm_settings: "¿Terminar este juego para todos y cambiar sus ajustes?"
       confirm_game: "¿Terminar este juego para todos y elegir otro?"
+      reactions: "Reacciones de los jugadores"
     christmas_link:
       label: "Navidad"
+    room_reactions:
+      open: "Enviar una reacción a la pantalla"
+      send: "Enviar %{emoji}"
     game_rating:
       question: "¿Te gustó %{game}?"
       like: "Me encantó"

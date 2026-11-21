@@ -52,6 +52,7 @@ Rails.application.routes.draw do
         get "players"
         delete "players/:player_id", action: :remove_player, as: :remove_player
         post "rating"
+        patch "reactions"
       end
     end
 

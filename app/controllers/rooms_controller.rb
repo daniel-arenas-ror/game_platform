@@ -8,7 +8,7 @@ class RoomsController < ApplicationController
   before_action { response.set_header("X-Robots-Tag", "noindex, nofollow") }
   before_action :redirect_removed_player, only: %i[show playing]
   before_action :player_or_host, only: %i[show playing]
-  before_action :host_only, only: %i[edit update start change_game players remove_player]
+  before_action :host_only, only: %i[edit update start change_game players remove_player reactions]
 
   # Christmas mode (SiteSetting): a new room starts with the game's Christmas option picked. The host
   # can still change it on the settings screen.
@@ -148,6 +148,15 @@ class RoomsController < ApplicationController
     room   = Room.find_by!(code: params[:id].upcase)
     player = room.players.where(id: params[:player_id]).first
     PlayerRemover.new(player).remove! if player
+    head :no_content
+  end
+
+  # Host only: turns the players' emoji reactions on or off (the ⋯ menu on the game screen). The phones
+  # show or hide their emoji button at once (RoomChannel → room_players_controller).
+  def reactions
+    enabled = params[:enabled] == "1"
+    current_room.set(reactions_off: !enabled)
+    ActionCable.server.broadcast(RoomChannel.stream_for_room(current_room.code), { action: "reactions", enabled: enabled })
     head :no_content
   end
 

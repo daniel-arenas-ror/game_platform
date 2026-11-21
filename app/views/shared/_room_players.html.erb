@@ -5,7 +5,8 @@
      data-room-players-room-code-value="<%= room.code %>"
      data-room-players-player-id-value="<%= current_player&.id %>"
      data-room-players-players-url-value="<%= players_room_path(room.code) %>"
-     data-room-players-removed-url-value="<%= join_room_path(room.code, removed: "host") %>">
+     data-room-players-removed-url-value="<%= join_room_path(room.code, removed: "host") %>"
+     data-action="room-reactions:send@window->room-players#react">
   <% if current_player.nil? %>
     <button type="button" data-action="room-players#open"
             class="fixed bottom-3 left-3 z-[60] flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/85 px-4 py-2 text-sm font-bold text-slate-300 backdrop-blur transition-colors hover:text-white hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-purple-400">

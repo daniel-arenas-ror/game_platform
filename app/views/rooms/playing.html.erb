@@ -1,6 +1,12 @@
 <%= render "rooms/games/#{@room.game.code}/index" %>
 <%= render "shared/room_players", room: @room %>
 <%= render "shared/game_rating", room: @room if current_player %>
+<%# Players' emoji reactions: the phone's button, and where they float up on the TV %>
+<% if current_player && @room.game.code != "doodle_dash" %>
+  <%= render "shared/room_reactions", room: @room %>
+<% elsif current_player.nil? %>
+  <div id="room-reactions-layer" aria-hidden="true" class="pointer-events-none fixed inset-0 z-[55] overflow-hidden"></div>
+<% end %>
 <%= render "shared/host_game_menu", room: @room if session[:player_id].blank? %>
 <%= render "shared/sound_chip" %>
 <%# Christmas mode: a jingle on the TV when the game screen opens (christmas_jingle_controller) %>

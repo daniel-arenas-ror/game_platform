@@ -1,0 +1,20 @@
+<%# Players' phones, every game: an emoji button in the bottom-right corner opens a column of
+    reactions; each tap floats that emoji up the side of the TV with the player's name
+    (room_reactions_controller → room_players_controller → RoomChannel#react). Closed again after a few
+    seconds. Hidden while the host has reactions off (the ⋯ menu on the TV). Doodle Dash keeps its own. %>
+<div data-controller="room-reactions"
+     data-action="room-players:reactions@window->room-reactions#toggle click@document->room-reactions#outside"
+     <%= "hidden" if room.reactions_off %>
+     class="fixed bottom-3 right-3 z-[65] flex flex-col items-end gap-2">
+  <div id="room-reactions-tray" data-room-reactions-target="tray" hidden
+       class="flex flex-col gap-1 rounded-full border border-slate-700 bg-slate-900/90 p-1.5 shadow-2xl backdrop-blur motion-safe:animate-pop-in">
+    <% RoomChannel::REACTIONS.each do |emoji| %>
+      <button type="button" data-action="room-reactions#send" data-emoji="<%= emoji %>"
+              aria-label="<%= t(".send", emoji: emoji) %>"
+              class="grid size-11 place-items-center rounded-full text-2xl transition-transform active:scale-90 select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-purple-400 [-webkit-tap-highlight-color:transparent]"><%= emoji %></button>
+    <% end %>
+  </div>
+  <button type="button" data-room-reactions-target="toggle" data-action="room-reactions#open"
+          aria-expanded="false" aria-controls="room-reactions-tray" aria-label="<%= t(".open") %>"
+          class="grid size-12 place-items-center rounded-full border border-slate-700 bg-slate-900/85 text-2xl shadow-lg backdrop-blur select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-purple-400 aria-expanded:border-purple-400 [-webkit-tap-highlight-color:transparent]">😀</button>
+</div>

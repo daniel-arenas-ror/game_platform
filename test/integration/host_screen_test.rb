@@ -93,4 +93,27 @@ class HostScreenTest < ActionDispatch::IntegrationTest
     @host.get room_path(rooms.last.code)
     @host.assert_response :success
   end
+
+  test "the host turns the players' reactions off and on; phones hide their button" do
+    playing!
+    @host.get playing_room_path(@room.code)
+    @host.assert_select "#{MENU} button[role=switch][aria-checked=true]"
+    @host.assert_select "#room-reactions-layer"
+
+    phone = open_session
+    phone.post submit_join_path(@room.code), params: { nickname: "Ana" }
+    phone.get playing_room_path(@room.code)
+    phone.assert_select "[data-controller=room-reactions]:not([hidden]) button[data-emoji]", RoomChannel::REACTIONS.size
+    phone.patch reactions_room_path(@room.code), params: { enabled: "0" }
+    phone.assert_response :forbidden
+
+    @host.patch reactions_room_path(@room.code), params: { enabled: "0" }
+    @host.assert_response :no_content
+    assert @room.reload.reactions_off
+    phone.get playing_room_path(@room.code)
+    phone.assert_select "[data-controller=room-reactions][hidden]"
+
+    @host.patch reactions_room_path(@room.code), params: { enabled: "1" }
+    assert_not @room.reload.reactions_off
+  end
 end

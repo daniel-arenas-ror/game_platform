@@ -108,8 +108,9 @@
           </div>
         </section>
 
-        <%# Reactions: each tap floats the emoji up on the TV, with this player's name %>
-        <section class="mt-5 rounded-2xl border border-slate-700 bg-slate-800 p-3" aria-labelledby="lobby-reactions">
+        <%# Reactions: each tap floats the emoji up on the TV, with this player's name. Not while the
+            host has them off (the ⋯ menu on the game screen). %>
+        <section <%= "hidden" if @room.reactions_off %> class="mt-5 rounded-2xl border border-slate-700 bg-slate-800 p-3" aria-labelledby="lobby-reactions">
           <h2 id="lobby-reactions" class="text-center text-xs font-bold uppercase tracking-widest text-slate-400"><%= t(".reactions") %></h2>
           <div class="mt-2 grid grid-cols-6 gap-1.5">
             <% GameChannel::LOBBY_REACTIONS.each do |emoji| %>

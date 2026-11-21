@@ -26,7 +26,7 @@ class GameChannel < ApplicationCable::Channel
     return if @last_reaction_at && now - @last_reaction_at < REACTION_COOLDOWN
 
     @last_reaction_at = now
-    return unless Room.where(code: params[:room_code], status: "lobby").exists?
+    return unless Room.where(code: params[:room_code], status: "lobby", :reactions_off.ne => true).exists?
 
     ActionCable.server.broadcast("game_#{params[:room_code]}",
                                  { action: "reaction", emoji: emoji, player_id: @player.id.to_s, nickname: @player.nickname })
