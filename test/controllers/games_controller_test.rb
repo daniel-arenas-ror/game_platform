@@ -221,6 +221,21 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  # An unquoted list item with ": " in it is read as a hash, and the page prints {"…" => "…"}.
+  test "every step, tip and FAQ in the seeds is plain text" do
+    Dir[Rails.root.join("db/seeds/games/*.yml")].each do |file|
+      data = YAML.load_file(file)
+      [ data, data.dig("translations", "es") || {} ].each do |content|
+        %w[how_to_play tips].each do |key|
+          Array(content[key]).each { |item| assert_kind_of String, item, "#{File.basename(file)} #{key}: quote this item" }
+        end
+        Array(content["faq"]).each do |item|
+          assert(item["q"].is_a?(String) && item["a"].is_a?(String), "#{File.basename(file)} faq: quote #{item.inspect}")
+        end
+      end
+    end
+  end
+
   test "the Spanish game page shows the Spanish content" do
     @game.update!(min_players: 1, max_players: 12, duration_minutes: 10, category: "puzzle", how_to_play: %w[One Two],
                   faq: [ { "q" => "How many points?", "a" => "50 per digit" } ],
