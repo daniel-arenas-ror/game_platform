@@ -3,6 +3,7 @@ import { t, num } from "controllers/shared/i18n"
 import { celebrateWin } from "controllers/shared/celebration"
 import { showGetReady, hideGetReady } from "controllers/shared/get_ready"
 import { soundFile } from "controllers/shared/sound"
+import { track } from "controllers/shared/analytics"
 import { ChainSounds } from "controllers/color_chain/sounds"
 import { sequence, length, allowedMs, roundPoints, compareRuns } from "controllers/solo/rules"
 
@@ -32,7 +33,7 @@ const store = {
 // (controllers/solo/rules, the same formula the server checks). The best 10 runs stay on the phone.
 // During a weekly challenge the sequence comes from its seed and every run goes to its leaderboard.
 export default class extends Controller {
-  static values  = { game: String, rules: Object, challenge: Object, entriesUrl: String }
+  static values  = { game: String, rules: Object, challenge: Object, entriesUrl: String, playedUrl: String }
   static targets = [
     "startScreen", "playScreen", "overScreen",
     "nickname", "nicknameError", "timeLeft", "bestList",
@@ -77,6 +78,7 @@ export default class extends Controller {
     this.run = run
     this.showScreen("play")
     this.renderPlay()
+    track("solo_started", this.analyticsParams())
     this.statusTarget.textContent = ""
 
     await showGetReady(GET_READY_SECONDS)
@@ -165,7 +167,25 @@ export default class extends Controller {
     this.showScreen("over")
 
     if (place === 0) { celebrateWin(this.overTitleTarget); this.sounds?.win() }
-    if (this.challenge && result.rounds > 0) this.submit(run.times)
+    track("solo_finished", { ...this.analyticsParams(), rounds: result.rounds, score: result.score })
+    if (result.rounds === 0) return
+    if (this.challenge) this.submit(run.times)
+    else this.countPractice(result.rounds)
+  }
+
+  // Google Analytics: the game and how it's played, never the nickname.
+  analyticsParams() {
+    return { game: this.gameValue, mode: "solo", challenge: this.challenge ? "yes" : "no",
+             game_language: document.documentElement.lang || "en" }
+  }
+
+  // A practice run for the admin stats (challenge runs are counted when they're sent).
+  countPractice(rounds) {
+    fetch(this.playedUrlValue, {
+      method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken() },
+      body: JSON.stringify({ rounds })
+    }).catch(() => {})
   }
 
   // Cancels every pending flash, timer and round.
@@ -206,7 +226,7 @@ export default class extends Controller {
       const response = await fetch(this.entriesUrlValue, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json",
-                   "X-CSRF-Token": document.querySelector("meta[name=csrf-token]")?.content || "" },
+                   "X-CSRF-Token": csrfToken() },
         body: JSON.stringify({ device_token: deviceToken(), nickname: store.get(NICK_KEY) || "", times })
       })
       const data = await response.json().catch(() => ({}))
@@ -366,6 +386,8 @@ export default class extends Controller {
     request()
   }
 }
+
+const csrfToken = () => document.querySelector("meta[name=csrf-token]")?.content || ""
 
 // "1:52.4" from milliseconds.
 function duration(ms) {

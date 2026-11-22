@@ -1,6 +1,7 @@
 <%# /solo-games: what solo play is, how the score works, each game's weekly challenge and the past ones. %>
 <% content_for :title, t(".title") %>
 <% content_for :description, t(".description") %>
+<% content_for :og_image, "/solo-games/#{I18n.locale.to_s == "es" ? "og-es" : "og"}.png?v=1" %>
 <% card = "rounded-3xl border border-slate-700 bg-slate-800 p-6" %>
 
 <div class="min-h-screen py-12 px-4 sm:px-6">

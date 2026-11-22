@@ -8,6 +8,7 @@
 <div data-controller="solo-game"
      data-solo-game-game-value="<%= @game.code %>"
      data-solo-game-rules-value="<%= SoloGames.rules(@game.code).to_json %>"
+     data-solo-game-played-url-value="<%= solo_played_path(@game.slug, locale: nil) %>"
      data-solo-game-entries-url-value="<%= @challenge && challenge_entries_path(@challenge.code, locale: nil) %>"
      <% if @challenge %>data-solo-game-challenge-value="<%= { code: @challenge.code, name: @challenge.name, seed: @challenge.seed, ends_at: @challenge.ends_at.iso8601 }.to_json %>"<% end %>
      class="fixed inset-0 overflow-y-auto bg-slate-950 text-white select-none touch-manipulation">

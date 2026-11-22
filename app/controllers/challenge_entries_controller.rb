@@ -31,6 +31,7 @@ class ChallengeEntriesController < ApplicationController
       retry
     end
 
+    Event.record_solo(game: challenge.game, rounds: times.size, challenge:)
     render json: { score:, rounds: times.size, best:, best_score: entry.score, rank: entry.rank,
                    players: challenge.entries.count }, status: :created
   rescue Mongoid::Errors::Validations

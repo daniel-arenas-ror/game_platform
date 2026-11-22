@@ -10,6 +10,7 @@ class SoloGameTest < ActionDispatch::IntegrationTest
 
   teardown do
     games = [ @memory, @chain, @trivia ]
+    Event.where(:game_id.in => games.map(&:id)).delete_all
     Challenge.where(:game_id.in => games.map(&:id)).delete_all
     games.each(&:delete)
   end
@@ -57,5 +58,19 @@ class SoloGameTest < ActionDispatch::IntegrationTest
 
     get game_path(@memory.slug)
     assert_not strings.key?("solo")
+  end
+
+  test "a finished practice run is counted for the stats, with only the game and the rounds" do
+    SoloController::RATE_LIMIT_STORE.clear
+    post solo_played_path(@memory.slug, locale: nil), params: { rounds: 7 }, as: :json
+    assert_response :no_content
+    event = Event.where(game_id: @memory.id).sole
+    assert_equal [ "solo_played", 7, nil, nil ], [ event.kind, event.rounds, event.challenge_id, event.room_id ]
+
+    post solo_played_path(@memory.slug, locale: nil), params: { rounds: 0 }, as: :json
+    assert_response :unprocessable_entity
+    post solo_played_path(@trivia.slug, locale: nil), params: { rounds: 3 }, as: :json
+    assert_response :not_found
+    assert_equal 1, Event.where(kind: "solo_played", :game_id.in => [ @memory.id, @trivia.id ]).count
   end
 end

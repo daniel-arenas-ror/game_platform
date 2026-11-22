@@ -4,7 +4,7 @@
 
 <div class="min-h-screen py-12 px-4 sm:px-6">
   <article class="max-w-3xl mx-auto text-slate-300 leading-relaxed space-y-8">
-    <%= render "pages/header", title: "Política de privacidad", subtitle: "Última actualización: 19 de noviembre de 2026" %>
+    <%= render "pages/header", title: "Política de privacidad", subtitle: "Última actualización: 21 de noviembre de 2026" %>
 
     <section class="space-y-4">
       <p>
@@ -21,6 +21,7 @@
       <ul class="list-disc pl-6 space-y-2">
         <li><strong class="text-white">Apodo:</strong> el nombre que escribes al unirte a una sala. Se muestra a las demás personas de esa sala. Por favor no uses tu nombre real completo ni información sensible como apodo.</li>
         <li><strong class="text-white">Datos del juego:</strong> el código de sala, la configuración del juego y lo que pasa durante la partida (respuestas, puntajes, movimientos). Se usa para hacer funcionar el juego y mostrar los resultados.</li>
+        <li><strong class="text-white">Juegos en solitario y el reto semanal:</strong> cuando juegas en solitario durante un reto semanal, guardamos el apodo que escribes, tu mejor puntaje, rondas y tiempo, y un identificador al azar que crea tu navegador para la tabla (no se relaciona contigo ni con tu dispositivo de ninguna otra forma). Tu apodo y tus resultados se muestran públicamente en la tabla del reto, que puede ver cualquiera que tenga el enlace. De las partidas de práctica solo contamos que se jugó una partida y cuántas rondas duró.</li>
         <li><strong class="text-white">Datos técnicos:</strong> como la mayoría de sitios web, nuestros servidores registran datos básicos de cada solicitud (dirección IP, tipo de navegador, páginas solicitadas, fecha y hora) para mantener el servicio funcionando, corregir errores y prevenir abusos.</li>
       </ul>
       <p>No pedimos tu correo, número de teléfono, ubicación ni datos de pago, y no vendemos tu información personal.</p>
@@ -36,6 +37,7 @@
         <li><strong class="text-white">Cookies publicitarias:</strong> las colocan Google y sus socios cuando se muestran anuncios (ver la siguiente sección).</li>
       </ul>
       <p>Puedes bloquear o borrar las cookies en la configuración de tu navegador. Si bloqueas las cookies esenciales, no podrás unirte a un juego.</p>
+      <p>Los juegos en solitario también guardan algunas cosas en el almacenamiento local de tu navegador, solo en tu dispositivo: tus 10 mejores resultados, el apodo que usaste en el reto semanal y el identificador al azar de la tabla. Si borras los datos del sitio en tu navegador, se eliminan.</p>
     </section>
 
     <section class="space-y-4">
@@ -63,7 +65,7 @@
         qué páginas y juegos abren, cuánto tiempo se quedan, y el tipo de dispositivo, el navegador y el país
         aproximado desde el que entran. Esto nos ayuda a corregir problemas y decidir qué juegos mejorar. Google
         Analytics usa cookies y recopila esta información en nombre de Google; no recibe tu apodo ni lo que haces
-        dentro de un juego.
+        dentro de un juego, salvo, en un juego en solitario, cuántas rondas alcanzaste y tu puntaje.
       </p>
       <ul class="list-disc pl-6 space-y-2">
         <li>Más información en <%= link_to "Cómo utiliza Google la información de los sitios o aplicaciones que usan sus servicios", "https://policies.google.com/technologies/partner-sites?hl=es", class: link, target: "_blank", rel: "noopener" %>.</li>
@@ -94,8 +96,8 @@
       <p>
         Los jugadores que salen de una sala se eliminan de ella poco después de desconectarse. Los datos de la sala
         (código, configuración, apodos y puntajes) quedan en nuestra base de datos cuando termina el juego, y solo se
-        usan para operar el servicio. Los registros del servidor se usan solo para seguridad y resolución de problemas.
-        Puedes pedirnos que borremos los datos de una sala en cualquier momento escribiendo a
+        usan para operar el servicio. Las tablas de los retos semanales se conservan, y siguen visibles, cuando el reto termina. Los registros del servidor se usan solo para seguridad y resolución de problemas.
+        Puedes pedirnos que borremos los datos de una sala, o que quitemos tu apodo de una tabla, en cualquier momento escribiendo a
         <%= mail_to PagesController::CONTACT_EMAIL, nil, class: link %>.
       </p>
     </section>

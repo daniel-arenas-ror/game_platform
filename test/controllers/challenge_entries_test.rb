@@ -9,6 +9,7 @@ class ChallengeEntriesTest < ActionDispatch::IntegrationTest
   end
 
   teardown do
+    Event.where(game_id: @game.id).delete_all
     ids = Challenge.where(game_id: @game.id).pluck(:id)
     ChallengeEntry.where(:challenge_id.in => ids).delete_all
     Challenge.where(game_id: @game.id).delete_all
@@ -27,6 +28,8 @@ class ChallengeEntriesTest < ActionDispatch::IntegrationTest
     assert_equal({ "score" => expected, "rounds" => 2, "best" => true, "best_score" => expected, "rank" => 1, "players" => 1 }, response.parsed_body)
     entry = @challenge.entries.first
     assert_equal [ "Ana", expected, 2, 5_000, 1 ], [ entry.nickname, entry.score, entry.rounds, entry.time_ms, entry.attempts ]
+    event = Event.where(game_id: @game.id).sole
+    assert_equal [ "solo_played", 2, @challenge.id ], [ event.kind, event.rounds, event.challenge_id ]
   end
 
   test "a worse run counts as a try but keeps the best one, and the nickname can change" do
@@ -64,5 +67,6 @@ class ChallengeEntriesTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     assert_equal "closed", response.parsed_body["error"]
     assert_equal 0, @challenge.entries.count
+    assert_equal 0, Event.where(game_id: @game.id).count, "turned-away runs aren't counted"
   end
 end

@@ -4,7 +4,7 @@
 
 <div class="min-h-screen py-12 px-4 sm:px-6">
   <article class="max-w-3xl mx-auto text-slate-300 leading-relaxed space-y-8">
-    <%= render "pages/header", title: "Privacy Policy", subtitle: "Last updated: November 19, 2026" %>
+    <%= render "pages/header", title: "Privacy Policy", subtitle: "Last updated: November 21, 2026" %>
 
     <section class="space-y-4">
       <p>
@@ -21,6 +21,7 @@
       <ul class="list-disc pl-6 space-y-2">
         <li><strong class="text-white">Nickname:</strong> the name you type when you join a room. It is shown to the other people in that room. Please don't use your full real name or any sensitive information as a nickname.</li>
         <li><strong class="text-white">Game data:</strong> the room code, the game settings, and what happens during the game (answers, scores, moves). This is used to run the game and show results.</li>
+        <li><strong class="text-white">Solo games and the weekly challenge:</strong> when you play a solo game during a weekly challenge, we store the nickname you type, your best score, rounds and time, and a random ID your browser makes up for the leaderboard (it isn't linked to you or your device in any other way). Your nickname and results are shown publicly on the challenge's leaderboard page, which anyone with the link can see. For practice games we only count that a game was played and how many rounds it lasted.</li>
         <li><strong class="text-white">Technical data:</strong> like most websites, our servers record basic request logs (IP address, browser type, pages requested, date and time) to keep the service running, fix errors and prevent abuse.</li>
       </ul>
       <p>We don't ask for your email, phone number, location or payment details, and we don't sell your personal information.</p>
@@ -36,6 +37,7 @@
         <li><strong class="text-white">Advertising cookies:</strong> set by Google and its partners when ads are shown (see the next section).</li>
       </ul>
       <p>You can block or delete cookies in your browser settings. If you block essential cookies, you won't be able to join a game.</p>
+      <p>The solo games also keep a few things in your browser's local storage, on your device only: your 10 best results, the nickname you used for the weekly challenge and the leaderboard's random ID. Clearing your browser's site data deletes them.</p>
     </section>
 
     <section class="space-y-4">
@@ -63,7 +65,7 @@
         which pages and games they open, how long they stay, and the type of device, browser and approximate
         country they use. This helps us fix problems and decide which games to improve. Google Analytics uses
         cookies and collects this information on Google's behalf; it doesn't receive your nickname or what you
-        do inside a game.
+        do inside a game, except, for a solo game, how many rounds you reached and your score.
       </p>
       <ul class="list-disc pl-6 space-y-2">
         <li>Learn more in <%= link_to "How Google uses information from sites or apps that use its services", "https://policies.google.com/technologies/partner-sites", class: link, target: "_blank", rel: "noopener" %>.</li>
@@ -94,8 +96,8 @@
       <p>
         Players who leave a room are removed from it shortly after they disconnect. Room data (room code,
         settings, nicknames and scores) stays in our database after the game ends, and is only used to run the
-        service. Server logs are used only for security and troubleshooting. You can ask us to delete data related
-        to a room at any time by writing to
+        service. Weekly challenge leaderboards are kept, and stay visible, after the challenge ends. Server logs are used only for security and troubleshooting. You can ask us to delete data related
+        to a room, or to take your nickname off a leaderboard, at any time by writing to
         <%= mail_to PagesController::CONTACT_EMAIL, nil, class: link %>.
       </p>
     </section>

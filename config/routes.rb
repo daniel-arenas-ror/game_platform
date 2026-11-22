@@ -37,6 +37,7 @@ Rails.application.routes.draw do
 
   # A finished solo run, sent to its weekly challenge (JSON from the solo game page).
   post "solo-games/challenges/:code/entries", to: "challenge_entries#create", as: :challenge_entries
+  post "solo-games/:slug/played", to: "solo#played", as: :solo_played # a practice run, for the stats
 
   # English has no prefix; every other language gets one ("/es/games"). Room pages use the
   # room's own language whatever the prefix (see ApplicationController#room_locale).

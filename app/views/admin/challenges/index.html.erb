@@ -9,6 +9,34 @@
   </p>
 </div>
 
+<%# Solo runs: practice and challenge, per game (Event solo_played) %>
+<section class="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900" aria-labelledby="solo-runs">
+  <h2 id="solo-runs" class="px-5 pt-4 text-xl font-extrabold text-white">Solo runs</h2>
+  <p class="px-5 text-xs text-slate-500">Finished runs with at least one round · practice / challenge · days in UTC</p>
+  <table class="mt-2 w-full min-w-[36rem] text-sm tabular-nums">
+    <thead class="text-left text-xs uppercase tracking-widest text-slate-500">
+      <tr class="border-b border-slate-800">
+        <th class="px-5 py-3 font-black">Game</th>
+        <% @solo_runs.each_key do |period| %><th class="py-3 pr-5 text-right font-black"><%= period %></th><% end %>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-800">
+      <% @solo_games.each do |game| %>
+        <tr>
+          <td class="px-5 py-3 font-semibold text-white"><%= game.name %></td>
+          <% @solo_runs.each_value do |runs| %>
+            <% counts = runs.key?(game.id) ? runs[game.id] : { practice: 0, challenge: 0 } %>
+            <td class="py-3 pr-5 text-right">
+              <span class="font-bold text-white"><%= number_with_delimiter counts.values.sum %></span>
+              <span class="text-xs text-slate-500">(<%= counts[:practice] %> / <%= counts[:challenge] %>)</span>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</section>
+
 <%# The next one %>
 <section class="mt-6 rounded-2xl border border-slate-800 bg-slate-900 p-5" aria-labelledby="new-challenge">
   <h2 id="new-challenge" class="text-xl font-extrabold text-white">New challenge</h2>

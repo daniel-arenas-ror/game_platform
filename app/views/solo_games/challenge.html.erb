@@ -1,6 +1,7 @@
 <%# One weekly challenge's whole leaderboard (top 100). %>
 <% content_for :title, t(".title", name: @challenge.name, game: @game.name) %>
 <% content_for :description, t(".description", game: @game.name) %>
+<% content_for :og_image, "/solo-games/#{I18n.locale.to_s == "es" ? "og-es" : "og"}.png?v=1" %>
 
 <div class="min-h-screen py-12 px-4 sm:px-6">
   <article class="max-w-2xl mx-auto space-y-6">

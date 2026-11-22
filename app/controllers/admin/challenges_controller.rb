@@ -35,6 +35,9 @@ module Admin
         { "$group" => { "_id" => "$challenge_id", "n" => { "$sum" => 1 } } }
       ]).to_h { [ _1["_id"], _1["n"] ] }
       @leaders = @challenges.to_h { [ _1.id, _1.leaderboard.first ] }
+      now = Time.current.utc
+      @solo_runs = { "Today" => now.beginning_of_day, "7 days" => now - 7.days, "30 days" => now - 30.days, "All" => nil }
+                   .transform_values { Event.solo_runs_by_game(since: _1) }
     end
 
     # The next week for the first solo game: from where its last challenge ends (or now), 7 days long.

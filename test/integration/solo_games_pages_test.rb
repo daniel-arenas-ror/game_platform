@@ -35,9 +35,10 @@ class SoloGamesPagesTest < ActionDispatch::IntegrationTest
     assert_select "p", I18n.t("solo_games.index.no_challenge") # Color Chain has none
   end
 
-  test "in Spanish" do
+  test "in Spanish, with its own share image" do
     get solo_games_path(locale: "es")
     assert_select "h2", "Los retos de esta semana"
+    assert_select "meta[property='og:image'][content*='/solo-games/og-es.png']"
   end
 
   test "a challenge's page has its whole leaderboard, kept out of search results" do

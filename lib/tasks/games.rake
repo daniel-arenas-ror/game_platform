@@ -75,6 +75,24 @@ namespace :games do
   end
 end
 
+namespace :games do
+  desc "Build the /solo-games share images (public/solo-games/og.png, og-es.png) from Sequence Memory's picture"
+  task solo_og: :environment do
+    art = Rails.public_path.join("games", "sequence_memory", "instructions.png")
+    FileUtils.mkdir_p(Rails.public_path.join("solo-games"))
+    {
+      "og.png"    => [ "GROUPARTY  ·  SOLO GAMES", "Memory games for one, with a weekly leaderboard",
+                       "Repeat the sequence, beat your record", "Free  ·  On your phone  ·  No app, no sign-up" ],
+      "og-es.png" => [ "GROUPARTY  ·  EN SOLITARIO", "Juegos de memoria para uno, con tabla semanal",
+                       "Repite la secuencia y supera tu récord", "Gratis  ·  En tu celular  ·  Sin app ni registro" ]
+    }.each do |file, (eyebrow, title, tagline, footer)|
+      out = OgImage.build(art: art, out: Rails.public_path.join("solo-games", file), eyebrow: eyebrow, title: title,
+                          tagline: tagline, footer: footer, color: "#fcd34d", title_size: 58)
+      puts "#{out.relative_path_from(Rails.root)} (#{File.size(out) / 1024} KB)"
+    end
+  end
+end
+
 # A 1200×630 share card: eyebrow, title and tagline on the left, the art as a tilted card on the right.
 module OgImage
   BOLD    = ENV.fetch("OG_FONT_BOLD", "/System/Library/Fonts/Supplemental/Arial Bold.ttf")

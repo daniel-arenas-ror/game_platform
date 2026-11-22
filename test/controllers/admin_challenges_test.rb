@@ -13,6 +13,7 @@ class AdminChallengesTest < ActionDispatch::IntegrationTest
   end
 
   teardown do
+    Event.where(game_id: @game.id).delete_all
     ids = Challenge.where(game_id: @game.id).pluck(:id)
     ChallengeEntry.where(:challenge_id.in => ids).delete_all
     Challenge.where(game_id: @game.id).delete_all
@@ -38,6 +39,17 @@ class AdminChallengesTest < ActionDispatch::IntegrationTest
     assert_select "nav[aria-label=Admin] a[aria-current=page]", "Challenges"
     assert_select "td a[href=?]", admin_challenge_path(@challenge.code), @challenge.name
     assert_select "td", "Ana · 120"
+  end
+
+  test "counts the solo runs per game, practice and challenge" do
+    2.times { Event.record_solo(game: @game, rounds: 3) }
+    Event.record_solo(game: @game, rounds: 5, challenge: @challenge)
+    Event.create!(kind: "solo_played", game_id: @game.id, rounds: 1, created_at: 40.days.ago)
+
+    log_in
+    get admin_challenges_path
+    row = css_select("#solo-runs ~ table tr").find { _1.text.include?(@game.name) }
+    assert_equal [ "3 (2 / 1)", "3 (2 / 1)", "3 (2 / 1)", "4 (3 / 1)" ], row.css("td")[1..].map { _1.text.squish }
   end
 
   test "creates the next week's challenge" do
