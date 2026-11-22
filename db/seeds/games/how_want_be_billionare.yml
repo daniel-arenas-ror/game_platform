@@ -1,7 +1,7 @@
 # Slug is a public URL (/games/how-to-be-a-billionaire) — never change it once live.
 name: How Want to Be a Billionaire
 slug: how-to-be-a-billionaire
-video_url: https://youtu.be/CsVLUT44xx8 # muted loop in the game page header (768px+)
+video_url: https://youtu.be/7UCwwWzF5qY # muted loop in the game page header (768px+)
 description: A trivia game. Answer questions correctly to earn points and become a
   billionaire!
 tagline: Four answers, one is right, and the clock is ticking.

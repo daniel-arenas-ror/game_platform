@@ -3,7 +3,7 @@
 name: Letter Wheel
 slug: letter-wheel
 listed: false # only when the game is first created; after that the admin Games page decides
-video_url: https://youtu.be/quxSmYuFBls # muted loop in the game page header (768px+)
+video_url: https://youtu.be/uVhi3LWV1Ag # muted loop in the game page header (768px+)
 description: Go round the alphabet one clue at a time. Each letter hides a word, and everyone types
   their answer on their phone at once. Get the most words to win.
 tagline: One clue per letter. Everyone answers. Fastest gets more.

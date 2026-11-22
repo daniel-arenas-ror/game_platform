@@ -1,7 +1,7 @@
 # Slug is a public URL (/games/guess-the-color) — never change it once live.
 name: Guess the Color
 slug: guess-the-color
-video_url: https://youtu.be/hp8rNp_z4Ts # muted loop in the game page header (768px+)
+video_url: https://youtu.be/HinBpwssZgI # muted loop in the game page header (768px+)
 description: The host screen shows a color for 5 seconds. Match it on your phone with
   three simple sliders before time runs out!
 tagline: You saw it for 5 seconds. Now mix it from memory.
