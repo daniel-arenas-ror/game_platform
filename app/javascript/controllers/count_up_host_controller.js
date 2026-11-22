@@ -112,7 +112,7 @@ export default class extends Controller {
         </div>
         <div class="relative flex-1 h-full rounded-full bg-slate-800">
           <div data-fill class="absolute inset-y-0 left-0 rounded-full bg-teal-500/30 transition-[width] duration-300"></div>
-          <div class="absolute inset-y-0 right-3 w-1 border-r-4 border-dashed border-slate-600"></div>
+          <div aria-hidden="true" class="absolute inset-y-1 right-3 w-1 rounded-full bg-slate-500"></div>
           <div data-runner class="absolute inset-y-0.5 aspect-square -translate-x-1/2 transition-[left] duration-300">${avatarHtml(name, "size-full")}</div>
         </div>
         <span data-note class="w-32 shrink-0 text-right font-black text-xl tabular-nums"></span>
