@@ -1,16 +1,20 @@
 import { Controller } from "@hotwired/stimulus"
 import consumer from "channels/consumer"
 import { t, num, placeTitle } from "controllers/shared/i18n"
-import { celebrateWin, isTopScore } from "controllers/shared/celebration"
+import { celebrateWin, isTopScore, pop } from "controllers/shared/celebration"
 import { showGetReady, hideGetReady, secondsUntil } from "controllers/shared/get_ready"
 import { startCountdown, stopCountdown } from "controllers/haunted_house/common"
+import { CountUpSounds } from "controllers/count_up/sounds"
 
 const FREEZE_MARGIN_MS = 100 // a touch longer than the server's freeze, so the next tap isn't refused
+const ACK_TIMEOUT_MS   = 1500 // a tap's answer that never came: send the next one anyway
 const TEXT_SIZE = { 3: "text-6xl", 4: "text-5xl", 5: "text-4xl" }
 
 // A phone: the round's grid; tap 1, 2, 3… in order. The phone answers a tap at once (it knows the
 // grid and its own progress) and the server, which checks every tap, has the last word (tap_result).
-// A wrong tap freezes the grid for a moment.
+// A wrong tap freezes the grid for a moment. Taps go to the server one at a time (the next once the
+// last is answered): ActionCable may run two messages from one phone at once, and "2" handled
+// before "1" would count as a wrong tap.
 export default class extends Controller {
   static values  = { roomCode: String, playerId: String }
   static targets = [
@@ -24,6 +28,8 @@ export default class extends Controller {
     this.round = null
     this.found = 0
     this.frozenUntil = 0
+    this.queue = []
+    this.sounds = new CountUpSounds()
     this.keepAwake()
 
     this.channel = consumer.subscriptions.create(
@@ -40,6 +46,8 @@ export default class extends Controller {
     stopCountdown(this.countdownTarget)
     hideGetReady()
     clearTimeout(this.freezeTimer)
+    clearTimeout(this.ackTimer)
+    this.sounds.close()
     this.wakeLock?.release().catch(() => {})
     this.channel?.unsubscribe()
   }
@@ -70,24 +78,46 @@ export default class extends Controller {
     if (number === this.found + 1) {
       this.found += 1
       navigator.vibrate?.(10)
+      this.sounds.tap(this.found / this.state.cells)
+      cell.animate([ { scale: 0.85 }, { scale: 1 } ], { duration: 140, easing: "ease-out" })
       this.renderGrid()
-      if (this.finished()) this.render()
+      pop(this.nextTarget)
+      if (this.finished()) { this.sounds.finished(); this.render(); pop(this.messageTitleTarget) }
     } else {
       navigator.vibrate?.([ 60, 40, 60 ])
+      this.sounds.wrong()
       cell.animate([ { backgroundColor: "#ef4444" }, { backgroundColor: "" } ], { duration: 500 })
       this.freeze(1000)
     }
-    this.channel.perform("tap", { number })
+    this.send(number)
   }
 
-  // The server's word on a tap. When it disagrees (a tap it refused), the phone follows it.
+  send(number) {
+    this.queue.push(number)
+    if (!this.sending) this.sendNext()
+  }
+
+  sendNext() {
+    clearTimeout(this.ackTimer)
+    const number = this.queue.shift()
+    this.sending = number !== undefined
+    if (!this.sending) return
+
+    this.channel.perform("tap", { number })
+    this.ackTimer = setTimeout(() => this.sendNext(), ACK_TIMEOUT_MS)
+  }
+
+  // The server's word on a tap. When it refused one the phone counted (it was still frozen there),
+  // the phone follows it, once nothing else is on its way.
   onTapResult({ result, found, frozen_seconds: frozen }) {
     if (result === "wrong") this.freeze(frozen * 1000)
-    if (typeof found === "number" && found !== this.found && result !== "closed") {
+    const refused = [ "wrong", "frozen", "found" ].includes(result)
+    if (refused && this.queue.length === 0 && typeof found === "number" && found !== this.found) {
       this.found = found
       this.renderGrid()
       this.render()
     }
+    this.sendNext()
   }
 
   onProgress({ player_id, place, time }) {
@@ -113,6 +143,8 @@ export default class extends Controller {
       this.round = state.round
       this.found = server
       this.frozenUntil = 0
+      this.queue = []
+      this.sending = false
       this.freezeTarget.classList.add("hidden")
       this.state = state
       this.buildGrid()

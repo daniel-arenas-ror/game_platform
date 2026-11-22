@@ -22,6 +22,7 @@ en:
           get_ready: "Get ready!"
           look_tv: "Look at the TV"
           next: "Next"
+          sound: "Sound"
           frozen: "Wrong one!"
   js:
     count_up:

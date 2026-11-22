@@ -22,6 +22,7 @@ es:
           get_ready: "¡Prepárate!"
           look_tv: "Mira la tele"
           next: "Sigue"
+          sound: "Sonido"
           frozen: "¡Esa no!"
   js:
     count_up:

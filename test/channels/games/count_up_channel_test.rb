@@ -49,6 +49,22 @@ class Games::CountUpChannelTest < ActionCable::Channel::TestCase
     assert_equal 0, transmissions.last.dig("state", "scores", @ana.id.to_s)
   end
 
+  test "a phone that joins mid-game is announced to every screen, so the TV adds its lane" do
+    CountUp.new(@room.reload).start_round!(1)
+    cleo = @room.players.create!(nickname: "Cleo")
+    subscribe(room_code: @room.code, player_id: cleo.id.to_s)
+
+    announced = messages.last
+    assert_equal "state", announced["action"]
+    assert_equal 0, announced.dig("state", "progress", cleo.id.to_s)
+    assert_equal "Cleo", announced.dig("nicknames", cleo.id.to_s)
+
+    unsubscribe
+    subscribe(room_code: @room.code, player_id: cleo.id.to_s)
+    assert_equal 1, messages.count { _1["action"] == "state" }, "a phone that's back is only told itself"
+    assert_equal "state", transmissions.last["action"]
+  end
+
   test "a tap: the phone hears how it went, every screen hears a step forward" do
     CountUp.new(@room.reload).start_round!(1)
     subscribe(room_code: @room.code, player_id: @ana.id.to_s)

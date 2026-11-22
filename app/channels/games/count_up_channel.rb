@@ -16,8 +16,12 @@ class Games::CountUpChannel < ApplicationCable::Channel
     track_player_subscribed(@player)
     stream_from room_stream
 
-    service.join!(@player.id) if @player
-    sync
+    # A phone new to the game (it joined from the QR mid-game): every screen hears, so the TV adds its lane.
+    if @player && (svc = service).join!(@player.id)
+      send_state(svc)
+    else
+      sync
+    end
   end
 
   def unsubscribed

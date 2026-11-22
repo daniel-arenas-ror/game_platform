@@ -6,19 +6,23 @@ import { escapeHtml } from "controllers/shared/html"
 import { confetti } from "controllers/shared/celebration"
 import { showGetReady, hideGetReady, secondsUntil } from "controllers/shared/get_ready"
 import { startCountdown, stopCountdown } from "controllers/haunted_house/common"
+import { CountUpSounds } from "controllers/count_up/sounds"
 
 const MEDALS = [ "🥇", "🥈", "🥉" ]
+const COMPACT_FROM = 12 // players: from here the lanes get smaller text
 
 // The TV: a race, one lane per player, each avatar moving along as its phone finds the numbers.
 // The server sends the state on every phase change ("state") and every right tap ("progress").
 export default class extends Controller {
   static values  = { roomCode: String }
-  static targets = [ "roundLabel", "countdown", "status", "lanes", "results", "resultsTitle", "resultsBoard",
+  static targets = [ "soundButton", "roundLabel", "countdown", "status", "lanes", "results", "resultsTitle", "resultsBoard",
                      "phaseGameOver", "finalBoard" ]
 
   connect() {
     this.state     = null
     this.nicknames = {}
+    this.sounds    = new CountUpSounds()
+    this.soundLabel = this.soundButtonTarget.textContent.trim().replace(/^\S+\s*/, "")
 
     this.channel = consumer.subscriptions.create(
       { channel: "Games::CountUpChannel", room_code: this.roomCodeValue, player_id: "" },
@@ -32,6 +36,7 @@ export default class extends Controller {
   disconnect() {
     stopCountdown(this.countdownTarget)
     hideGetReady()
+    this.sounds.close()
     this.channel?.unsubscribe()
   }
 
@@ -45,6 +50,12 @@ export default class extends Controller {
       case "game_changed":   window.location.href = `/rooms/${this.roomCodeValue}`; break
       case "game_error":     this.statusTarget.textContent = t("count_up.error"); break
     }
+  }
+
+  toggleSound() {
+    const on = this.sounds.toggle()
+    this.soundButtonTarget.textContent = `${on ? "🔊" : "🔇"} ${this.soundLabel}`
+    this.soundButtonTarget.classList.toggle("opacity-50", !on)
   }
 
   restart(event) {
@@ -71,17 +82,20 @@ export default class extends Controller {
     this.phaseGameOverTarget.classList.toggle("hidden", state.phase !== "game_over")
     if (state.phase === "game_over") this.finalBoardTarget.innerHTML = this.totalsHtml()
 
-    if (previous && previous !== state.phase && state.phase === "game_over") confetti(80)
+    if (!previous || previous === state.phase) return
+    if (state.phase === "playing") this.sounds.go()
+    if (state.phase === "game_over") { this.sounds.win(); confetti(80) }
   }
 
   onProgress({ player_id, found, place, time }) {
     if (!this.state) return
     this.state.progress = { ...this.state.progress, [player_id]: found }
     if (place) {
+      this.sounds.someoneFinished(place)
       this.state.finish_order = [ ...new Set([ ...(this.state.finish_order || []), player_id ]) ]
       this.state.finish_times = { ...this.state.finish_times, [player_id]: time }
     }
-    this.updateLane(player_id)
+    this.updateLane(player_id, true)
     this.renderStatus()
   }
 
@@ -104,31 +118,37 @@ export default class extends Controller {
   }
 
   renderLanes() {
+    const text = this.players().length >= COMPACT_FROM ? "text-sm" : "text-lg"
+    this.lanesTarget.classList.toggle("gap-2", this.players().length < COMPACT_FROM)
+    this.lanesTarget.classList.toggle("gap-1", this.players().length >= COMPACT_FROM)
     this.lanesTarget.innerHTML = this.players().map((id) => {
       const name = this.nicknames[id]
-      return `<div data-lane="${escapeHtml(id)}" class="flex items-center gap-4 flex-1 min-h-6 max-h-16">
+      return `<div data-lane="${escapeHtml(id)}" class="flex items-center gap-4 flex-1 min-h-4 max-h-16 ${text}">
         <div class="flex w-48 shrink-0 items-center gap-2 h-full">
-          <span class="min-w-0 truncate font-bold text-lg">${escapeHtml(name)}</span>
+          <span class="min-w-0 truncate font-bold">${escapeHtml(name)}</span>
         </div>
         <div class="relative flex-1 h-full rounded-full bg-slate-800">
           <div data-fill class="absolute inset-y-0 left-0 rounded-full bg-teal-500/30 transition-[width] duration-300"></div>
           <div aria-hidden="true" class="absolute inset-y-1 right-3 w-1 rounded-full bg-slate-500"></div>
           <div data-runner class="absolute inset-y-0.5 aspect-square -translate-x-1/2 transition-[left] duration-300">${avatarHtml(name, "size-full")}</div>
         </div>
-        <span data-note class="w-32 shrink-0 text-right font-black text-xl tabular-nums"></span>
+        <span data-note class="w-32 shrink-0 text-right font-black tabular-nums"></span>
       </div>`
     }).join("")
     this.players().forEach((id) => this.updateLane(id))
   }
 
-  updateLane(id) {
+  // moved: a step forward just now (a little hop on the runner).
+  updateLane(id, moved = false) {
     const lane = this.lanesTarget.querySelector(`[data-lane="${CSS.escape(id)}"]`)
     if (!lane) return
 
     const { cells = 1, progress = {}, finish_order: order = [], finish_times: times = {} } = this.state
     const share = Math.min(1, (progress[id] || 0) / cells)
     lane.querySelector("[data-fill]").style.width = `${share * 100}%`
-    lane.querySelector("[data-runner]").style.left = `calc(1.5rem + (100% - 3rem) * ${share})`
+    const runner = lane.querySelector("[data-runner]")
+    runner.style.left = `calc(1.5rem + (100% - 3rem) * ${share})`
+    if (moved) runner.animate([ { scale: 1 }, { scale: 1.25 }, { scale: 1 } ], { duration: 220, easing: "ease-out" })
 
     const place = order.indexOf(id) + 1
     lane.querySelector("[data-note]").textContent = place
@@ -152,6 +172,10 @@ export default class extends Controller {
       const detail = place ? t("count_up.seconds", { seconds: tenths(times[id]) }) : `${progress[id] || 0} / ${cells}`
       return this.rowHtml(id, place ? (MEDALS[place - 1] || `#${place}`) : "—", detail, `+${num(won[id] || 0)}`)
     }).join("")
+    // One row after another, first place first.
+    ;[ ...this.resultsBoardTarget.children ].forEach((row, i) => row.animate(
+      [ { opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" } ],
+      { duration: 250, delay: i * 90, fill: "backwards", easing: "ease-out" }))
   }
 
   totalsHtml() {

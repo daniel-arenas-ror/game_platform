@@ -14,6 +14,10 @@
       <p data-count-up-host-target="roundLabel" class="text-slate-300 font-bold text-lg"></p>
       <div class="flex items-center gap-5">
         <p data-count-up-host-target="countdown" class="font-mono font-black text-4xl tabular-nums"></p>
+        <button type="button" data-action="count-up-host#toggleSound" data-count-up-host-target="soundButton"
+                class="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-bold text-slate-300 hover:text-white cursor-pointer">
+          🔊 <%= t(".sound") %>
+        </button>
         <p class="text-slate-500 text-xs font-mono tracking-widest">
           <%= t("rooms.games.shared.room") %> <span class="text-white font-bold"><%= @room.code %></span>
         </p>
