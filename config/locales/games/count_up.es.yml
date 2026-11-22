@@ -18,7 +18,7 @@ es:
           hard: "Difícil"
           hard_hint: "Los encontrados no cambian: recuerda dónde vas"
         index:
-          title: "Count Up"
+          title: "Conteo Veloz"
           get_ready: "¡Prepárate!"
           look_tv: "Mira la tele"
           next: "Sigue"

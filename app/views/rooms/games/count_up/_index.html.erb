@@ -10,7 +10,7 @@
 
     <%# Header (right side kept short: the ⋯ menu sits in that corner) %>
     <div class="flex items-center justify-between gap-6 px-6 pt-5 pb-3 pr-20">
-      <h1 class="text-2xl font-black tracking-widest uppercase text-teal-400"><%= t(".title") %></h1>
+      <h1 class="text-2xl font-black tracking-widest uppercase text-fuchsia-400"><%= t(".title") %></h1>
       <p data-count-up-host-target="roundLabel" class="text-slate-300 font-bold text-lg"></p>
       <div class="flex items-center gap-5">
         <p data-count-up-host-target="countdown" class="font-mono font-black text-4xl tabular-nums"></p>
@@ -32,7 +32,7 @@
     <%# A round's results %>
     <div data-count-up-host-target="results"
          class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center gap-6 bg-slate-950/95 px-8">
-      <h2 data-count-up-host-target="resultsTitle" class="text-5xl font-black text-teal-300"></h2>
+      <h2 data-count-up-host-target="resultsTitle" class="text-5xl font-black text-fuchsia-300"></h2>
       <div data-count-up-host-target="resultsBoard" class="flex flex-col gap-2 w-full max-w-2xl"></div>
     </div>
 
@@ -45,7 +45,7 @@
         <div data-count-up-host-target="finalBoard" class="flex flex-col gap-2 w-full max-w-xl mt-6 text-left"></div>
         <div class="flex flex-col items-center mt-6">
           <button data-action="count-up-host#restart"
-                  class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-black px-10 py-3 rounded-xl uppercase tracking-widest text-lg transition-colors cursor-pointer">
+                  class="bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-black px-10 py-3 rounded-xl uppercase tracking-widest text-lg transition-colors cursor-pointer">
             <%= t("rooms.games.shared.play_again") %>
           </button>
           <%= render partial: "rooms/games/change_game", locals: { room: @room, games: @games } %>
@@ -77,7 +77,7 @@
     <div data-count-up-player-target="phaseGrid" class="hidden absolute inset-0 flex flex-col items-center gap-3 px-3 pt-4 pb-20">
       <div class="flex w-full max-w-md items-center justify-between font-black tabular-nums">
         <p class="text-lg"><span class="text-slate-400 text-sm uppercase tracking-widest"><%= t(".next") %></span>
-          <span data-count-up-player-target="next" class="ml-1 text-4xl text-teal-300"></span></p>
+          <span data-count-up-player-target="next" class="ml-1 text-4xl text-fuchsia-300"></span></p>
         <p data-count-up-player-target="found" class="text-slate-300"></p>
         <p data-count-up-player-target="countdown" class="font-mono text-2xl"></p>
       </div>

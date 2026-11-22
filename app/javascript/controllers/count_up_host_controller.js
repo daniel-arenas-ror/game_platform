@@ -128,7 +128,7 @@ export default class extends Controller {
           <span class="min-w-0 truncate font-bold">${escapeHtml(name)}</span>
         </div>
         <div class="relative flex-1 h-full rounded-full bg-slate-800">
-          <div data-fill class="absolute inset-y-0 left-0 rounded-full bg-teal-500/30 transition-[width] duration-300"></div>
+          <div data-fill class="absolute inset-y-0 left-0 rounded-full bg-fuchsia-500/30 transition-[width] duration-300"></div>
           <div aria-hidden="true" class="absolute inset-y-1 right-3 w-1 rounded-full bg-slate-500"></div>
           <div data-runner class="absolute inset-y-0.5 aspect-square -translate-x-1/2 transition-[left] duration-300">${avatarHtml(name, "size-full")}</div>
         </div>
@@ -192,7 +192,7 @@ export default class extends Controller {
       ${avatarHtml(name, "size-9")}
       <span class="flex-1 min-w-0 truncate font-bold">${escapeHtml(name)}</span>
       <span class="text-slate-400 font-semibold tabular-nums">${escapeHtml(detail)}</span>
-      <span class="w-28 text-right font-black text-teal-300 tabular-nums">${escapeHtml(points)}</span>
+      <span class="w-28 text-right font-black text-fuchsia-300 tabular-nums">${escapeHtml(points)}</span>
     </div>`
   }
 }

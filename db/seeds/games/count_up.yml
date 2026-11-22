@@ -1,0 +1,101 @@
+# Slug is a public URL (/games/count-up) — never change it once live.
+# Hidden from the public site until it has been tried with real players.
+name: Count Up
+slug: count-up
+listed: false # only when the game is first created; after that the admin Games page decides
+description: Everyone gets the same shuffled grid of numbers. Find 1, 2, 3… all the way to the end,
+  in order, faster than everyone else, while the big screen shows the race.
+tagline: Same grid for everyone. Find every number in order. Fastest wins.
+category: perception
+min_players: 1
+max_players: 30
+players_note: >-
+  Everyone plays on their own phone at the same time, so it works for any group, from one player
+  practising to a full classroom. With 3 or more the race on the big screen is the best part.
+duration_minutes: 5
+age: 8
+long_description: >-
+  Count Up is a concentration race for the whole room. When a round starts, every phone shows the
+  same grid with the numbers shuffled: 1 to 9, 1 to 16 or 1 to 25, depending on the size the host
+  picked. Find 1 and tap it, then 2, then 3, all the way to the last number, in order. Tap a wrong
+  number and your phone freezes for a second, so guessing doesn't pay. The big screen shows a race:
+  every player's avatar moves along their lane as they find the numbers, with how far they've got,
+  and finishers get their place and time. The round ends when everyone has finished or the time runs
+  out (30, 45 or 60 seconds, depending on the grid). The first to finish scores 10 points, then 8, 6,
+  5, 4, 3, 2, and everyone else who finishes gets 1. A new grid comes every round, and the most points
+  after the last round wins. On Hard, the numbers you've found don't fade out, so you have to remember
+  where you're up to.
+how_to_play:
+  - The host picks the grid (3×3, 4×4 or 5×5), how many rounds to play (1, 3 or 5) and the level (Normal or Hard).
+  - When the round starts, your phone shows the grid. Everyone gets the same numbers in the same places.
+  - Tap 1, then 2, then 3, all the way to the last number. A wrong number freezes your phone for a second.
+  - The big screen shows the race. The first to finish gets 10 points, then 8, 6, 5, 4, 3 and 2, and every other finisher gets 1.
+  - The round ends when everyone has finished or the time runs out. A new grid comes every round, and the most points after the last round wins.
+tips:
+  - Look for the next number while your finger is still on the last one. Your eyes should always be one step ahead.
+  - Don't read the grid row by row. Let your eyes jump around: the number usually catches your attention.
+  - A wrong tap costs a whole second. Slow down a little rather than guess.
+  - "On Normal, the numbers you've found fade out, so the grid gets easier as you go. Use it: the end of a round is faster than the start."
+  - On Hard, nothing fades. Keep the number you're looking for in your head, and say it quietly if it helps.
+perfect_for: [party, family, classroom, work]
+faq:
+  - q: How do you score points in Count Up?
+    a: By finishing place in each round. The first to find every number scores 10, then 8, 6, 5, 4, 3 and 2, and every other player who finishes gets 1. Not finishing in time scores 0 for that round.
+  - q: What happens if I tap the wrong number?
+    a: Your phone freezes for one second, then you carry on from where you were. Tapping a number you've already found does nothing.
+  - q: How long is a round?
+    a: Up to 30 seconds on a 3×3 grid, 45 on 4×4 and 60 on 5×5. It ends early once everyone has finished.
+  - q: Does everyone get the same grid?
+    a: Yes. Every phone has the same numbers in the same places, so the race is fair. Each round brings a new grid.
+  - q: What is the Hard level?
+    a: On Normal, the numbers you've found fade out. On Hard they stay as they are, so you have to remember where you're up to.
+  - q: Can someone join after the game has started?
+    a: Yes. They scan the QR code and play from the current round, starting at 1, with 0 points.
+
+# Spanish. Same fields as above; anything missing falls back to English.
+translations:
+  es:
+    name: Conteo Veloz
+    description: Todos reciben la misma cuadrícula con los números revueltos. Encuentra el 1, el 2, el 3…
+      hasta el final, en orden y más rápido que los demás, mientras la pantalla grande muestra la carrera.
+    tagline: La misma cuadrícula para todos. Encuentra los números en orden. Gana el más rápido.
+    players_note: >-
+      Cada uno juega en su celular al mismo tiempo, así que funciona con cualquier grupo, desde un
+      jugador practicando hasta un salón entero. Con 3 o más, la carrera en la pantalla grande es lo mejor.
+    long_description: >-
+      Conteo Veloz es una carrera de concentración para toda la sala. Cuando empieza una ronda, todos
+      los celulares muestran la misma cuadrícula con los números revueltos: del 1 al 9, del 1 al 16 o
+      del 1 al 25, según el tamaño que eligió el anfitrión. Encuentra el 1 y tócalo, luego el 2, luego
+      el 3, hasta el último número, en orden. Si tocas un número equivocado, tu celular se congela un
+      segundo, así que adivinar no sirve. La pantalla grande muestra una carrera: el avatar de cada
+      jugador avanza por su carril a medida que encuentra los números, con cuánto lleva, y quienes
+      terminan reciben su puesto y su tiempo. La ronda termina cuando todos terminaron o se acaba el
+      tiempo (30, 45 o 60 segundos, según la cuadrícula). El primero en terminar gana 10 puntos, luego
+      8, 6, 5, 4, 3 y 2, y todos los demás que terminan ganan 1. Cada ronda trae una cuadrícula nueva, y
+      gana quien tenga más puntos al final de la última. En Difícil, los números que ya encontraste no
+      se apagan, así que tienes que recordar por dónde vas.
+    how_to_play:
+      - El anfitrión elige la cuadrícula (3×3, 4×4 o 5×5), cuántas rondas se juegan (1, 3 o 5) y el nivel (Normal o Difícil).
+      - Cuando empieza la ronda, tu celular muestra la cuadrícula. Todos tienen los mismos números en los mismos lugares.
+      - Toca el 1, luego el 2, luego el 3, hasta el último número. Un número equivocado congela tu celular un segundo.
+      - La pantalla grande muestra la carrera. El primero en terminar gana 10 puntos, luego 8, 6, 5, 4, 3 y 2, y todos los demás que terminan ganan 1.
+      - La ronda termina cuando todos terminaron o se acaba el tiempo. Cada ronda trae una cuadrícula nueva, y gana quien tenga más puntos al final de la última.
+    tips:
+      - Busca el siguiente número mientras tu dedo todavía está en el anterior. Tus ojos siempre deben ir un paso adelante.
+      - No leas la cuadrícula fila por fila. Deja que tus ojos salten: el número suele llamarte la atención.
+      - Un toque equivocado cuesta un segundo entero. Mejor ir un poco más despacio que adivinar.
+      - "En Normal, los números que encontraste se apagan, así que la cuadrícula se vuelve más fácil. Aprovéchalo: el final de la ronda va más rápido que el comienzo."
+      - En Difícil, nada se apaga. Ten en la cabeza el número que buscas, y dilo en voz baja si te ayuda.
+    faq:
+      - q: ¿Cómo se ganan puntos en Conteo Veloz?
+        a: Por el puesto en que terminas cada ronda. El primero en encontrar todos los números gana 10, luego 8, 6, 5, 4, 3 y 2, y todos los demás que terminan ganan 1. Si no terminas a tiempo, sumas 0 en esa ronda.
+      - q: ¿Qué pasa si toco un número equivocado?
+        a: Tu celular se congela un segundo y luego sigues desde donde ibas. Tocar un número que ya encontraste no hace nada.
+      - q: ¿Cuánto dura una ronda?
+        a: Hasta 30 segundos en una cuadrícula de 3×3, 45 en 4×4 y 60 en 5×5. Termina antes si todos ya terminaron.
+      - q: ¿Todos reciben la misma cuadrícula?
+        a: Sí. Todos los celulares tienen los mismos números en los mismos lugares, así que la carrera es justa. Cada ronda trae una cuadrícula nueva.
+      - q: ¿Qué es el nivel Difícil?
+        a: En Normal, los números que encontraste se apagan. En Difícil se quedan igual, así que tienes que recordar por dónde vas.
+      - q: ¿Alguien puede unirse cuando el juego ya empezó?
+        a: Sí. Escanea el código QR y juega desde la ronda actual, empezando en el 1, con 0 puntos.

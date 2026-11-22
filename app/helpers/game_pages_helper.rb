@@ -22,6 +22,7 @@ module GamePagesHelper
     "tug_of_war"             => { text: "text-red-400",     soft: "text-red-300",     tint: "bg-red-500/10",     border: "border-red-500/40",     dot: "bg-red-400", solid: "bg-red-500", ink: "text-white", var: "--color-red-400", hex: "#fca5a5" },
     "color_chain"            => { text: "text-pink-400",    soft: "text-pink-300",    tint: "bg-pink-500/10",    border: "border-pink-500/40",    dot: "bg-pink-400", solid: "bg-pink-500", ink: "text-white", var: "--color-pink-400", hex: "#f9a8d4" },
     "letter_wheel"           => { text: "text-teal-400",    soft: "text-teal-300",    tint: "bg-teal-500/10",    border: "border-teal-500/40",    dot: "bg-teal-400", solid: "bg-teal-500", ink: "text-slate-950", var: "--color-teal-400", hex: "#5eead4" },
+    "count_up"               => { text: "text-fuchsia-400", soft: "text-fuchsia-300", tint: "bg-fuchsia-500/10", border: "border-fuchsia-500/40", dot: "bg-fuchsia-400", solid: "bg-fuchsia-600", ink: "text-white", var: "--color-fuchsia-400", hex: "#f0abfc" },
     "crowd_says"             => { text: "text-amber-400",   soft: "text-amber-300",   tint: "bg-amber-500/10",   border: "border-amber-500/40",   dot: "bg-amber-400", solid: "bg-amber-500", ink: "text-slate-950", var: "--color-amber-400", hex: "#fcd34d" }
   }.freeze
 
@@ -180,7 +181,7 @@ module GamePagesHelper
   TEXT_FREE_IMAGES = %w[
     battle_city character_hunt count_birds doodle_dash fisherman guess_the_color haunted_house
     how_want_be_billionare matching_pairs mind_match monster_mash sequence_memory soup_of_numbers
-    submarine_combat tug_of_war color_chain letter_wheel crowd_says
+    submarine_combat tug_of_war color_chain letter_wheel crowd_says count_up
   ].freeze
 
   def game_image_text_free?(game)
