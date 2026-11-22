@@ -12,14 +12,29 @@ module AdminHelper
     "finished" => "text-slate-300 bg-slate-500/10 border-slate-500/30"
   }.freeze
 
+  CHALLENGE_STATUS_STYLES = {
+    "upcoming" => ROOM_STATUS_STYLES["lobby"],
+    "live"     => ROOM_STATUS_STYLES["playing"],
+    "finished" => ROOM_STATUS_STYLES["finished"]
+  }.freeze
+
   # The pages in the admin menu: label, path helper and the controller that marks it current.
   def admin_menu
     [ [ "Dashboard", admin_root_path, "admin/dashboard" ], [ "Rooms", admin_rooms_path, "admin/rooms" ],
-      [ "Games", admin_games_path, "admin/games" ] ]
+      [ "Games", admin_games_path, "admin/games" ], [ "Challenges", admin_challenges_path, "admin/challenges" ] ]
   end
 
   def admin_room_status(status)
     tag.span(status, class: "inline-block rounded-md border px-2 py-0.5 text-xs font-bold #{ROOM_STATUS_STYLES.fetch(status.to_s, ROOM_STATUS_STYLES["finished"])}")
+  end
+
+  def admin_challenge_status(status)
+    tag.span(status, class: "inline-block rounded-md border px-2 py-0.5 text-xs font-bold #{CHALLENGE_STATUS_STYLES.fetch(status)}")
+  end
+
+  # "1:52.4": a solo run's time, from milliseconds.
+  def admin_duration(ms)
+    format("%d:%04.1f", ms / 60_000, (ms % 60_000) / 1000.0)
   end
 
   # "Oct 10, 14:05 UTC" with "3 hours ago" on hover. Like the stats, admin times are in UTC.

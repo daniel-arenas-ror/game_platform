@@ -1,0 +1,79 @@
+<% content_for :title, "Challenges" %>
+<% input = "mt-1 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-white focus:border-purple-500 focus:outline-none" %>
+<% label = "block text-xs font-black uppercase tracking-widest text-slate-500" %>
+
+<div>
+  <h1 class="text-3xl font-extrabold tracking-tight text-white">Challenges</h1>
+  <p class="mt-1 text-sm text-slate-400">
+    The weekly solo challenges. Everyone playing that game solo while one is live joins it. Times in UTC.
+  </p>
+</div>
+
+<%# The next one %>
+<section class="mt-6 rounded-2xl border border-slate-800 bg-slate-900 p-5" aria-labelledby="new-challenge">
+  <h2 id="new-challenge" class="text-xl font-extrabold text-white">New challenge</h2>
+  <% if @challenge.errors.any? %>
+    <ul role="alert" class="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-200">
+      <% @challenge.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+    </ul>
+  <% end %>
+  <%= form_with model: @challenge, url: admin_challenges_path, class: "mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1.5fr_1fr_1fr_auto] lg:items-end" do |f| %>
+    <div>
+      <%= f.label :game_id, "Game", class: label %>
+      <%= f.select :game_id, @solo_games.map { [ _1.name, _1.id ] }, {}, class: input %>
+    </div>
+    <div>
+      <%= f.label :name, class: label %>
+      <%= f.text_field :name, required: true, maxlength: 60, class: input %>
+    </div>
+    <div>
+      <%= f.label :starts_at, "Starts (UTC)", class: label %>
+      <%= f.datetime_local_field :starts_at, value: @challenge.starts_at&.utc&.strftime("%Y-%m-%dT%H:%M"), required: true, class: input %>
+    </div>
+    <div>
+      <%= f.label :ends_at, "Ends (UTC)", class: label %>
+      <%= f.datetime_local_field :ends_at, value: @challenge.ends_at&.utc&.strftime("%Y-%m-%dT%H:%M"), required: true, class: input %>
+    </div>
+    <%= f.submit "Create", class: "rounded-lg bg-purple-600 px-5 py-2 font-semibold text-white hover:bg-purple-500 cursor-pointer" %>
+  <% end %>
+  <p class="mt-3 text-xs text-slate-500">Friday 6 pm in Colombia or New York (UTC−5) is Friday 23:00 UTC. A game can't have two challenges at the same time.</p>
+</section>
+
+<%# Every challenge %>
+<% if @challenges.empty? %>
+  <p class="mt-6 rounded-2xl border border-dashed border-slate-700 px-5 py-10 text-center text-slate-400">No challenges yet.</p>
+<% else %>
+  <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900">
+    <table class="w-full min-w-[52rem] text-sm tabular-nums">
+      <thead class="text-left text-xs uppercase tracking-widest text-slate-500">
+        <tr class="border-b border-slate-800">
+          <th class="px-5 py-3 font-black">Name</th>
+          <th class="py-3 font-black">Game</th>
+          <th class="py-3 font-black">Status</th>
+          <th class="py-3 font-black">Starts</th>
+          <th class="py-3 font-black">Ends</th>
+          <th class="py-3 text-right font-black">Players</th>
+          <th class="px-5 py-3 font-black">Leader</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-800">
+        <% @challenges.each do |challenge| %>
+          <% leader = @leaders[challenge.id] %>
+          <tr class="hover:bg-slate-800/50">
+            <td class="px-5 py-3">
+              <%= link_to challenge.name, admin_challenge_path(challenge.code), class: "font-bold text-purple-300 hover:text-purple-200 underline-offset-4 hover:underline" %>
+            </td>
+            <td class="py-3 text-white"><%= @game_names[challenge.game_id] || "—" %></td>
+            <td class="py-3"><%= admin_challenge_status(challenge.status) %></td>
+            <td class="py-3 text-slate-400"><%= admin_time(challenge.starts_at) %></td>
+            <td class="py-3 text-slate-400"><%= admin_time(challenge.ends_at) %></td>
+            <td class="py-3 text-right text-white"><%= @entry_counts[challenge.id].to_i %></td>
+            <td class="px-5 py-3 text-slate-300">
+              <%= leader ? "#{leader.nickname} · #{number_with_delimiter(leader.score)}" : "—" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
