@@ -60,7 +60,8 @@ class Room
     "tug_of_war"             => "tug_of_war_room_",
     "color_chain"            => "color_chain_room_",
     "letter_wheel"           => "letter_wheel_room_",
-    "crowd_says"             => "crowd_says_room_"
+    "crowd_says"             => "crowd_says_room_",
+    "count_up"               => "count_up_room_"
   }.freeze
 
   def enough_players?

@@ -1,0 +1,38 @@
+# Count Up: in-game screens, settings and their JS.
+en:
+  rooms:
+    games:
+      count_up:
+        edit:
+          grid: "GRID"
+          numbers:
+            one: "%{count} number"
+            other: "1 to %{count}"
+          rounds: "ROUNDS"
+          rounds_option:
+            one: "%{count} round"
+            other: "%{count} rounds"
+          level: "LEVEL"
+          normal: "Normal"
+          normal_hint: "Found numbers fade out"
+          hard: "Hard"
+          hard_hint: "Found numbers stay: remember where you are"
+        index:
+          title: "Count Up"
+          get_ready: "Get ready!"
+          look_tv: "Look at the TV"
+          next: "Next"
+          frozen: "Wrong one!"
+  js:
+    count_up:
+      get_ready: "Get ready!"
+      look_tv: "Look at the TV"
+      race: "Find 1 to %{cells} in order!"
+      finished_count: "%{done} of %{total} finished"
+      round_results: "Round %{round} results"
+      seconds: "%{seconds} s"
+      finished: "Finished!"
+      wait_others: "Waiting for the others…"
+      your_place: "#%{place} in %{seconds} s"
+      not_finished: "You found %{found} of %{cells}"
+      error: "Something went wrong. Start a new game."

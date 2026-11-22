@@ -1,0 +1,52 @@
+<% count_up = GameServices::CountUp %>
+<% state = @room.game_state %>
+<% picked = "peer-checked:border-teal-400 peer-checked:bg-teal-400/10" %>
+<% option = "text-center py-3 bg-slate-800 border-2 border-slate-700 rounded-xl text-white font-bold #{picked} transition-all" %>
+
+<%# Grid size: 3×3 (1–9) to 5×5 (1–25) %>
+<div class="space-y-4 bg-slate-900/50 p-6 rounded-2xl border border-slate-700">
+  <label class="block text-xs font-bold text-slate-400 mb-3 tracking-widest"><%= t(".grid") %></label>
+  <div class="grid grid-cols-3 gap-3">
+    <% grid = (state["grid_size"] || count_up::DEFAULT_GRID).to_i %>
+    <% count_up::GRID_SIZES.each do |n| %>
+      <label class="relative cursor-pointer">
+        <input type="radio" name="room[game_state][grid_size]" value="<%= n %>" class="peer hidden" <%= "checked" if grid == n %>>
+        <div class="<%= option %>">
+          <%= "#{n}×#{n}" %>
+          <span class="block text-xs font-semibold text-slate-400"><%= t(".numbers", count: n * n) %></span>
+        </div>
+      </label>
+    <% end %>
+  </div>
+</div>
+
+<%# Rounds: a new grid each one %>
+<div class="space-y-4 bg-slate-900/50 p-6 rounded-2xl border border-slate-700 mt-2">
+  <label class="block text-xs font-bold text-slate-400 mb-3 tracking-widest"><%= t(".rounds") %></label>
+  <div class="grid grid-cols-3 gap-3">
+    <% rounds = (state["total_rounds"] || count_up::DEFAULT_ROUNDS).to_i %>
+    <% count_up::ROUND_CHOICES.each do |n| %>
+      <label class="relative cursor-pointer">
+        <input type="radio" name="room[game_state][total_rounds]" value="<%= n %>" class="peer hidden" <%= "checked" if rounds == n %>>
+        <div class="<%= option %>"><%= t(".rounds_option", count: n) %></div>
+      </label>
+    <% end %>
+  </div>
+</div>
+
+<%# Hard: the numbers you found aren't marked %>
+<div class="space-y-4 bg-slate-900/50 p-6 rounded-2xl border border-slate-700 mt-2">
+  <label class="block text-xs font-bold text-slate-400 mb-3 tracking-widest"><%= t(".level") %></label>
+  <div class="grid grid-cols-2 gap-3">
+    <% hard = [ true, "1", "true" ].include?(state["hard"]) %>
+    <% [ [ "0", :normal, !hard ], [ "1", :hard, hard ] ].each do |value, level, checked| %>
+      <label class="relative cursor-pointer">
+        <input type="radio" name="room[game_state][hard]" value="<%= value %>" class="peer hidden" <%= "checked" if checked %>>
+        <div class="<%= option %> px-3">
+          <%= t(".#{level}") %>
+          <span class="block text-xs font-semibold text-slate-400 text-balance"><%= t(".#{level}_hint") %></span>
+        </div>
+      </label>
+    <% end %>
+  </div>
+</div>

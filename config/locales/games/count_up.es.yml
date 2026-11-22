@@ -1,0 +1,38 @@
+# Count Up: pantallas del juego, configuración y su JS.
+es:
+  rooms:
+    games:
+      count_up:
+        edit:
+          grid: "CUADRÍCULA"
+          numbers:
+            one: "%{count} número"
+            other: "Del 1 al %{count}"
+          rounds: "RONDAS"
+          rounds_option:
+            one: "%{count} ronda"
+            other: "%{count} rondas"
+          level: "NIVEL"
+          normal: "Normal"
+          normal_hint: "Los números encontrados se apagan"
+          hard: "Difícil"
+          hard_hint: "Los encontrados no cambian: recuerda dónde vas"
+        index:
+          title: "Count Up"
+          get_ready: "¡Prepárate!"
+          look_tv: "Mira la tele"
+          next: "Sigue"
+          frozen: "¡Esa no!"
+  js:
+    count_up:
+      get_ready: "¡Prepárate!"
+      look_tv: "Mira la tele"
+      race: "¡Encuentra del 1 al %{cells} en orden!"
+      finished_count: "%{done} de %{total} terminaron"
+      round_results: "Resultados de la ronda %{round}"
+      seconds: "%{seconds} s"
+      finished: "¡Terminaste!"
+      wait_others: "Esperando a los demás…"
+      your_place: "#%{place} en %{seconds} s"
+      not_finished: "Encontraste %{found} de %{cells}"
+      error: "Algo salió mal. Empieza un juego nuevo."

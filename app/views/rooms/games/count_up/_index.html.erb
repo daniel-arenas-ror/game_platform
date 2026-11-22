@@ -1,0 +1,98 @@
+<% is_host = session[:player_id].blank? %>
+
+<% if is_host %>
+  <%# ================================================================= %>
+  <%# HOST VIEW — TV: the race, one lane per player                     %>
+  <%# ================================================================= %>
+  <div data-controller="count-up-host"
+       data-count-up-host-room-code-value="<%= @room.code %>"
+       class="flex flex-col h-dvh bg-slate-950 text-white overflow-hidden">
+
+    <%# Header (right side kept short: the ⋯ menu sits in that corner) %>
+    <div class="flex items-center justify-between gap-6 px-6 pt-5 pb-3 pr-20">
+      <h1 class="text-2xl font-black tracking-widest uppercase text-teal-400"><%= t(".title") %></h1>
+      <p data-count-up-host-target="roundLabel" class="text-slate-300 font-bold text-lg"></p>
+      <div class="flex items-center gap-5">
+        <p data-count-up-host-target="countdown" class="font-mono font-black text-4xl tabular-nums"></p>
+        <p class="text-slate-500 text-xs font-mono tracking-widest">
+          <%= t("rooms.games.shared.room") %> <span class="text-white font-bold"><%= @room.code %></span>
+        </p>
+      </div>
+    </div>
+
+    <p data-count-up-host-target="status" class="px-6 font-black text-3xl text-balance"><%= t(".get_ready") %></p>
+
+    <%# The lanes; the bottom margin keeps them clear of the Players button %>
+    <div data-count-up-host-target="lanes" class="flex-1 min-h-0 flex flex-col justify-center gap-2 px-6 pt-4 pb-16"></div>
+
+    <%# A round's results %>
+    <div data-count-up-host-target="results"
+         class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center gap-6 bg-slate-950/95 px-8">
+      <h2 data-count-up-host-target="resultsTitle" class="text-5xl font-black text-teal-300"></h2>
+      <div data-count-up-host-target="resultsBoard" class="flex flex-col gap-2 w-full max-w-2xl"></div>
+    </div>
+
+    <%# Game over %>
+    <div data-count-up-host-target="phaseGameOver"
+         class="hidden absolute inset-0 z-30 overflow-y-auto bg-slate-950 px-8 py-10">
+      <div class="flex flex-col items-center text-center">
+        <p class="text-7xl mb-3">🏆</p>
+        <h2 class="text-5xl font-black tracking-wide"><%= t("rooms.games.shared.game_over") %></h2>
+        <div data-count-up-host-target="finalBoard" class="flex flex-col gap-2 w-full max-w-xl mt-6 text-left"></div>
+        <div class="flex flex-col items-center mt-6">
+          <button data-action="count-up-host#restart"
+                  class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-black px-10 py-3 rounded-xl uppercase tracking-widest text-lg transition-colors cursor-pointer">
+            <%= t("rooms.games.shared.play_again") %>
+          </button>
+          <%= render partial: "rooms/games/change_game", locals: { room: @room, games: @games } %>
+        </div>
+        <%= game_over_ad %>
+      </div>
+    </div>
+  </div>
+
+<% else %>
+  <%# ================================================================= %>
+  <%# PLAYER VIEW — phone: the grid, tap 1, 2, 3… in order               %>
+  <%# ================================================================= %>
+  <% current_player %>
+  <div data-controller="count-up-player"
+       data-count-up-player-room-code-value="<%= @room.code %>"
+       data-count-up-player-player-id-value="<%= session[:player_id] %>"
+       class="fixed inset-0 bg-slate-950 text-white overflow-hidden select-none touch-manipulation">
+
+    <%# Waiting, finished, a round's result %>
+    <div data-count-up-player-target="phaseMessage"
+         class="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+      <p data-count-up-player-target="messageTitle" class="font-black text-4xl text-balance"><%= t(".get_ready") %></p>
+      <p data-count-up-player-target="messageHint" class="text-slate-300 text-lg text-balance"><%= t(".look_tv") %></p>
+      <p data-count-up-player-target="messagePoints" class="mt-4 font-black text-2xl tabular-nums"></p>
+    </div>
+
+    <%# The grid. Bottom margin: the reactions button sits in the bottom-right corner. %>
+    <div data-count-up-player-target="phaseGrid" class="hidden absolute inset-0 flex flex-col items-center gap-3 px-3 pt-4 pb-20">
+      <div class="flex w-full max-w-md items-center justify-between font-black tabular-nums">
+        <p class="text-lg"><span class="text-slate-400 text-sm uppercase tracking-widest"><%= t(".next") %></span>
+          <span data-count-up-player-target="next" class="ml-1 text-4xl text-teal-300"></span></p>
+        <p data-count-up-player-target="found" class="text-slate-300"></p>
+        <p data-count-up-player-target="countdown" class="font-mono text-2xl"></p>
+      </div>
+      <div class="relative w-full max-w-md">
+        <div data-count-up-player-target="grid" class="grid gap-1.5 w-full aspect-square"></div>
+        <%# A wrong tap: the grid freezes for a moment %>
+        <div data-count-up-player-target="freeze"
+             class="hidden absolute inset-0 rounded-2xl bg-red-500/25 flex items-center justify-center pointer-events-none">
+          <span class="rounded-2xl bg-slate-950 px-5 py-2 font-black text-2xl text-red-300">❄ <%= t(".frozen") %></span>
+        </div>
+      </div>
+    </div>
+
+    <%# Game over %>
+    <div data-count-up-player-target="phaseGameOver"
+         class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950 text-center px-6">
+      <p data-count-up-player-target="gameOverTitle" class="font-black text-4xl tracking-wide text-balance"></p>
+      <p data-count-up-player-target="gameOverPoints" class="text-slate-300 font-bold text-xl tabular-nums"></p>
+      <p class="text-slate-600 text-xs mt-6 font-mono"><%= t("rooms.games.shared.waiting_restart") %></p>
+    </div>
+  </div>
+<% end %>
