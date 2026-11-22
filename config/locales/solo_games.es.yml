@@ -1,0 +1,59 @@
+# Las páginas públicas de juego en solitario: /es/solo-games y la tabla de cada reto.
+es:
+  solo_games:
+    points: "%{points} pts"
+    rounds:
+      one: "%{count} ronda"
+      other: "%{count} rondas"
+    index:
+      title: "Juegos de memoria en solitario y el reto semanal"
+      description: "Juegos de memoria gratis para jugar solo en tu celular: repite la secuencia, supera tu récord y sube en la tabla semanal. Sin app ni registro."
+      eyebrow: "Juega solo"
+      heading: "Juegos de memoria para uno, con tabla semanal"
+      intro: "¿No hay grupo cerca? Juega solo en tu celular. Repite la secuencia mientras crece, ronda tras ronda, y mira hasta dónde llega tu memoria. Cada semana todos juegan la misma secuencia para la tabla."
+      this_week: "Los retos de esta semana"
+      rules_sequence_memory: "Se iluminan casillas en una cuadrícula de 4×4. Tócalas en el mismo orden."
+      rules_color_chain: "Cuatro colores destellan en cadena. Repítelos en el mismo orden."
+      no_entries: "Nadie lo ha jugado todavía. ¡Sé el primero!"
+      no_challenge: "Esta semana no hay reto. Igual puedes practicar y superar tu propio récord."
+      full_leaderboard: "Tabla completa →"
+      play: "Jugar %{game}"
+      how_title: "Cómo funciona"
+      how:
+        one_screen:
+          title: "Una sola pantalla"
+          text: "Tu celular muestra la secuencia y luego recibe tus toques. Sin TV, sin código de sala, nada que instalar."
+        score:
+          title: "Rondas y velocidad"
+          text: "Cada ronda suma un paso. Una ronda vale 10 puntos por su número, más hasta lo mismo otra vez por velocidad. Un toque equivocado o quedarte sin tiempo termina el juego."
+        challenge:
+          title: "El reto semanal"
+          text: "Cada semana todos reciben la misma secuencia. Juega las veces que quieras: tu mejor partida es la que entra en la tabla."
+      past: "Retos anteriores"
+      nobody_played: "Nadie jugó este."
+      faq_title: "Preguntas"
+      faq:
+        free:
+          q: "¿Es gratis? ¿Necesito una cuenta?"
+          a: "Es gratis y no hay cuenta. Para la tabla solo escribes un apodo."
+        saved:
+          q: "¿Dónde se guardan mis resultados?"
+          a: "Tus 10 mejores resultados quedan en el navegador de tu celular. Si borras los datos del navegador, o usas una ventana privada, la lista empieza de nuevo."
+        fair:
+          q: "¿El reto es igual para todos?"
+          a: "Sí. Durante la semana todos tienen la misma secuencia, así que la tabla compara memoria y velocidad, no suerte."
+        group:
+          q: "¿También puedo jugarlos con amigos?"
+          a: "Sí. Abre el juego en una TV o portátil y todos se unen desde su celular con un código QR, para competir con la misma secuencia."
+      all_games: "Ver todos los juegos en grupo →"
+    challenge:
+      title: "%{name}: tabla de %{game}"
+      description: "La tabla del reto semanal de %{game} en Grouparty."
+      back: "← Juegos en solitario"
+      upcoming: "Empieza pronto"
+      finished: "Terminado"
+      players:
+        one: "%{count} jugador"
+        other: "%{count} jugadores"
+      play: "Jugar este reto"
+      no_entries: "Nadie lo ha jugado todavía."

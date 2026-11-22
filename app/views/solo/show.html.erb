@@ -1,0 +1,110 @@
+<%# A game played alone on one screen (SoloController): start, play and game-over screens, all run by
+    solo_game_controller. With a live weekly challenge, every run is on its sequence and goes to its leaderboard. %>
+<% content_for :title, t(".title", game: @game.name) %>
+<% color_chain = @game.code == "color_chain" %>
+<% block_colors = { "blue" => "bg-blue-500", "green" => "bg-green-500", "yellow" => "bg-yellow-400", "red" => "bg-red-500" } %>
+<% card = "rounded-3xl border border-slate-700 bg-slate-800 p-5" %>
+
+<div data-controller="solo-game"
+     data-solo-game-game-value="<%= @game.code %>"
+     data-solo-game-rules-value="<%= SoloGames.rules(@game.code).to_json %>"
+     data-solo-game-entries-url-value="<%= @challenge && challenge_entries_path(@challenge.code, locale: nil) %>"
+     <% if @challenge %>data-solo-game-challenge-value="<%= { code: @challenge.code, name: @challenge.name, seed: @challenge.seed, ends_at: @challenge.ends_at.iso8601 }.to_json %>"<% end %>
+     class="fixed inset-0 overflow-y-auto bg-slate-950 text-white select-none touch-manipulation">
+  <div class="mx-auto flex min-h-full max-w-md flex-col px-4 py-5">
+
+    <%# ── Start ─────────────────────────────────────────────────────── %>
+    <section data-solo-game-target="startScreen" class="flex flex-col gap-5">
+      <%= link_to t(".back"), solo_games_path, class: "text-sm font-semibold text-slate-400 hover:text-white" %>
+      <div>
+        <p class="eyebrow text-amber-400"><%= t(".eyebrow") %></p>
+        <h1 class="text-display text-4xl"><%= @game.name %></h1>
+        <p class="mt-2 text-slate-300 text-pretty"><%= t(".rules_#{@game.code}") %></p>
+      </div>
+
+      <% if @challenge %>
+        <div class="<%= card %> border-amber-400/40">
+          <p class="font-black text-amber-300">🏆 <%= t(".challenge") %></p>
+          <p class="mt-1 text-xl font-extrabold"><%= @challenge.name %></p>
+          <p class="mt-1 text-sm text-slate-400"><span data-solo-game-target="timeLeft"></span></p>
+          <label for="solo-nickname" class="mt-4 block eyebrow text-slate-400"><%= t(".nickname") %></label>
+          <input id="solo-nickname" type="text" maxlength="<%= ChallengeEntry::NICKNAME_MAX %>" autocomplete="nickname" enterkeyhint="go"
+                 placeholder="<%= t(".nickname_placeholder") %>" data-solo-game-target="nickname" data-action="keydown.enter->solo-game#play"
+                 class="mt-2 w-full h-14 rounded-2xl border-[3px] border-slate-700 bg-slate-950 px-4 text-center font-display text-xl font-extrabold text-white placeholder:text-slate-500 placeholder:text-base placeholder:font-semibold focus:border-amber-400 focus:outline-none select-text">
+          <p data-solo-game-target="nicknameError" role="alert" class="hidden mt-2 text-sm font-semibold text-red-300"><%= t(".nickname_needed") %></p>
+          <p class="mt-3 text-xs text-slate-500"><%= t(".challenge_note") %></p>
+          <%= link_to t(".leaderboard"), solo_challenge_path(@challenge.code), class: "mt-3 inline-block text-sm font-semibold text-amber-300 hover:text-amber-200" %>
+        </div>
+      <% else %>
+        <p class="<%= card %> text-slate-300"><%= t(".practice") %></p>
+      <% end %>
+
+      <button type="button" data-action="solo-game#play" class="btn btn-lg btn-go w-full uppercase tracking-widest"><%= t(".play") %></button>
+
+      <div class="<%= card %>">
+        <h2 class="font-extrabold"><%= t(".best") %></h2>
+        <ol data-solo-game-target="bestList" class="mt-3 flex flex-col gap-1.5 text-sm tabular-nums"></ol>
+      </div>
+
+      <%= link_to t(".with_friends"), game_path(@game.slug), class: "text-center font-semibold text-amber-300 hover:text-amber-200" %>
+    </section>
+
+    <%# ── Playing ───────────────────────────────────────────────────── %>
+    <section data-solo-game-target="playScreen" class="hidden flex-1 flex flex-col gap-4">
+      <div class="flex items-center justify-between font-black text-lg tabular-nums">
+        <span data-solo-game-target="round"></span>
+        <span data-solo-game-target="score"></span>
+      </div>
+      <div class="relative h-12 flex items-center justify-center">
+        <p data-solo-game-target="status" class="font-black text-3xl text-center"></p>
+        <p data-solo-game-target="gain" class="hidden absolute font-black text-4xl text-green-400 tabular-nums"></p>
+      </div>
+      <div class="h-2 rounded-full bg-slate-800 overflow-hidden">
+        <div data-solo-game-target="timeBar" class="h-full w-full rounded-full bg-amber-400"></div>
+      </div>
+
+      <% if color_chain %>
+        <div data-solo-game-target="board" class="mt-2 grid grid-cols-2 gap-2 w-full aspect-square">
+          <% GameServices::ColorChain::COLORS.each_with_index do |color, i| %>
+            <button type="button" data-solo-game-target="cell" data-action="solo-game#tap" data-index="<%= i %>" data-color="<%= color %>"
+                    aria-label="<%= t("rooms.games.color_chain.index.color_#{color}") %>"
+                    class="rounded-3xl opacity-25 transition-[opacity,scale] duration-100 cursor-pointer <%= block_colors[color] %>"></button>
+          <% end %>
+        </div>
+      <% else %>
+        <div data-solo-game-target="board" class="mt-2 grid grid-cols-4 gap-2 w-full aspect-square">
+          <% SoloGames::GAMES["sequence_memory"][:symbols].times do |i| %>
+            <button type="button" data-solo-game-target="cell" data-action="solo-game#tap" data-index="<%= i %>"
+                    aria-label="<%= i + 1 %>"
+                    class="rounded-xl bg-[#1e3a5f] shadow-inner transition-[background-color,scale] duration-100 cursor-pointer"></button>
+          <% end %>
+        </div>
+      <% end %>
+    </section>
+
+    <%# ── Game over ─────────────────────────────────────────────────── %>
+    <section data-solo-game-target="overScreen" class="hidden flex flex-col gap-5 text-center">
+      <div class="mt-4">
+        <p data-solo-game-target="overReason" class="font-bold text-slate-400"></p>
+        <h2 data-solo-game-target="overTitle" class="mt-1 text-display text-4xl"></h2>
+        <p data-solo-game-target="overScore" class="mt-3 font-black text-6xl tabular-nums text-amber-300"></p>
+        <p data-solo-game-target="overStats" class="mt-2 font-semibold text-slate-300 tabular-nums"></p>
+      </div>
+      <p data-solo-game-target="challengeResult" class="hidden <%= card %> border-amber-400/40 font-semibold text-amber-100 text-pretty"></p>
+      <%= link_to t(".leaderboard"), solo_challenge_path(@challenge.code), class: "text-sm font-semibold text-amber-300 hover:text-amber-200" if @challenge %>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" data-action="solo-game#play" class="btn btn-go uppercase tracking-widest"><%= t(".play_again") %></button>
+        <button type="button" data-action="solo-game#menu" class="btn btn-secondary uppercase tracking-widest"><%= t(".menu") %></button>
+      </div>
+
+      <div class="<%= card %> text-left">
+        <h2 class="font-extrabold"><%= t(".best") %></h2>
+        <ol data-solo-game-target="bestList" class="mt-3 flex flex-col gap-1.5 text-sm tabular-nums"></ol>
+      </div>
+
+      <%= link_to t(".with_friends"), game_path(@game.slug), class: "font-semibold text-amber-300 hover:text-amber-200" %>
+    </section>
+  </div>
+</div>
+<%= render "shared/sound_chip" %>

@@ -31,7 +31,8 @@ class ChallengeEntriesController < ApplicationController
       retry
     end
 
-    render json: { score:, rounds: times.size, best:, best_score: entry.score, rank: entry.rank }, status: :created
+    render json: { score:, rounds: times.size, best:, best_score: entry.score, rank: entry.rank,
+                   players: challenge.entries.count }, status: :created
   rescue Mongoid::Errors::Validations
     render json: { error: "invalid", fields: entry.errors.attribute_names }, status: :unprocessable_entity
   end

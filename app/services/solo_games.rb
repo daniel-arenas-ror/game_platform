@@ -24,6 +24,12 @@ module SoloGames
     GAMES.key?(code.to_s)
   end
 
+  # What the solo page's JS needs (controllers/solo/rules.js), so the numbers live only here.
+  def rules(code)
+    GAMES.fetch(code).merge(max_rounds: MAX_ROUNDS, points_per_round: POINTS_PER_ROUND,
+                            base_ms: BASE_MS, ms_per_step: MS_PER_STEP)
+  end
+
   # The sequence length in a round (1-based).
   def length(code, round)
     GAMES.fetch(code)[:start_length] + round - 1

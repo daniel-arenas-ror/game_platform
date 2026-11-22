@@ -24,7 +24,7 @@ class ChallengeEntriesTest < ActionDispatch::IntegrationTest
 
     assert_response :created
     expected = SoloGames.score("color_chain", [ 2_000, 3_000 ])
-    assert_equal({ "score" => expected, "rounds" => 2, "best" => true, "best_score" => expected, "rank" => 1 }, response.parsed_body)
+    assert_equal({ "score" => expected, "rounds" => 2, "best" => true, "best_score" => expected, "rank" => 1, "players" => 1 }, response.parsed_body)
     entry = @challenge.entries.first
     assert_equal [ "Ana", expected, 2, 5_000, 1 ], [ entry.nickname, entry.score, entry.rounds, entry.time_ms, entry.attempts ]
   end

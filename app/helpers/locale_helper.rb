@@ -13,6 +13,7 @@ module LocaleHelper
     strings = I18n.t("js", default: {})
     current = @room&.game&.code&.to_sym
     strings = strings.reject { |key, _| Room::GAME_STREAM_PREFIXES.key?(key.to_s) && key != current }
+    strings = strings.except(:solo) unless controller_name.in?(%w[solo solo_games])
     tag.script(strings.to_json.html_safe, type: "application/json", id: "i18n-strings")
   end
 end

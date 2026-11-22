@@ -70,8 +70,8 @@
       <%= yield %>
     </main>
     <%# Room screens (lobby, join page, game) fill the display and keep everyone in the room:
-        no footer links to tap away %>
-    <%= render "shared/footer" unless controller_name == "rooms" && action_name.in?(%w[playing join show]) %>
+        no footer links to tap away. Nor does a solo game (solo/show). %>
+    <%= render "shared/footer" unless (controller_name == "rooms" && action_name.in?(%w[playing join show])) || controller_name == "solo" %>
     <%= queued_analytics_events_tag %>
   </body>
 </html>

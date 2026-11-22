@@ -1,0 +1,16 @@
+<%# A challenge's leaderboard: place, avatar + nickname, score, rounds. Locals: entries, empty (text). %>
+<% if entries.empty? %>
+  <p class="rounded-2xl border border-dashed border-slate-700 px-4 py-6 text-center text-slate-400"><%= empty %></p>
+<% else %>
+  <ol class="flex flex-col gap-1.5 tabular-nums">
+    <% entries.each.with_index(1) do |entry, place| %>
+      <li class="flex items-center gap-3 rounded-xl px-3 py-2 <%= place == 1 ? "bg-amber-400/15" : "bg-slate-900/60" %>">
+        <span class="w-7 shrink-0 text-center font-black <%= place <= 3 ? "text-amber-300" : "text-slate-400" %>"><%= place <= 3 ? %w[🥇 🥈 🥉][place - 1] : place %></span>
+        <%= player_avatar(entry.nickname, "size-8") %>
+        <span class="min-w-0 flex-1 truncate font-bold text-white"><%= entry.nickname %></span>
+        <span class="text-sm text-slate-400"><%= t("solo_games.rounds", count: entry.rounds) %></span>
+        <span class="w-20 text-right font-black text-white"><%= t("solo_games.points", points: number_with_delimiter(entry.score)) %></span>
+      </li>
+    <% end %>
+  </ol>
+<% end %>

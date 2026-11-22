@@ -55,6 +55,7 @@ es:
       join: "Unirse"
     footer:
       christmas: "Juegos de Navidad"
+      solo_games: "Juegos en solitario"
       tagline: "Juegos de fiesta gratis"
       nav: "Pie de página"
       about: "Acerca de"
@@ -236,6 +237,8 @@ es:
       start_game: "Empezar juego"
       how_to_play_link: "Cómo se juega ↓"
       free_note: "Gratis y sin registro. Ábrelo en una TV o portátil y todos se unen desde su celular."
+      solo_note: "¿Estás solo?"
+      play_solo: "Juégalo en solitario en tu celular →"
       image_alt: "%{game} — cómo se juega, ilustrado"
       the_idea: "La idea"
       what_is: "¿Qué es %{game}?"

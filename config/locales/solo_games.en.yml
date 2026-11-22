@@ -1,0 +1,59 @@
+# The public solo pages: /solo-games (solo_games/index) and a challenge's leaderboard (solo_games/challenge).
+en:
+  solo_games:
+    points: "%{points} pts"
+    rounds:
+      one: "%{count} round"
+      other: "%{count} rounds"
+    index:
+      title: "Solo Memory Games and the Weekly Challenge"
+      description: "Free memory games you play alone on your phone: repeat the sequence, beat your best score and climb the weekly leaderboard. No app, no sign-up."
+      eyebrow: "Play solo"
+      heading: "Memory games for one, with a weekly leaderboard"
+      intro: "No group around? Play on your phone alone. Repeat the sequence as it grows, round after round, and see how far your memory goes. Every week everyone plays the same sequence for the leaderboard."
+      this_week: "This week's challenges"
+      rules_sequence_memory: "Squares light up on a 4×4 grid. Tap them in the same order."
+      rules_color_chain: "Four colours flash in a chain. Tap them back in the same order."
+      no_entries: "Nobody has played it yet. Be the first!"
+      no_challenge: "No challenge this week. You can still practise and beat your own record."
+      full_leaderboard: "Full leaderboard →"
+      play: "Play %{game}"
+      how_title: "How it works"
+      how:
+        one_screen:
+          title: "One screen"
+          text: "Your phone shows the sequence and then takes your taps. No TV, no room code, nothing to install."
+        score:
+          title: "Rounds and speed"
+          text: "Every round adds one step. A round is worth 10 points per round number, plus up to the same again for speed. One wrong tap or running out of time ends the game."
+        challenge:
+          title: "The weekly challenge"
+          text: "Each week everyone gets the same sequence. Play as often as you like: your best run is the one on the leaderboard."
+      past: "Past challenges"
+      nobody_played: "Nobody played this one."
+      faq_title: "Questions"
+      faq:
+        free:
+          q: "Is it free? Do I need an account?"
+          a: "It's free and there's no account. For the leaderboard you just type a nickname."
+        saved:
+          q: "Where are my results saved?"
+          a: "Your 10 best results stay in your phone's browser. Clearing the browser's data, or a private window, starts the list again."
+        fair:
+          q: "Is the challenge the same for everyone?"
+          a: "Yes. Everyone gets the same sequence during the week, so the leaderboard compares memory and speed, not luck."
+        group:
+          q: "Can I play these games with friends too?"
+          a: "Yes. Open the game on a TV or laptop and everyone joins from their own phone with a QR code, to race each other on the same sequence."
+      all_games: "See all the group games →"
+    challenge:
+      title: "%{name}: %{game} leaderboard"
+      description: "The weekly %{game} challenge leaderboard on Grouparty."
+      back: "← Solo games"
+      upcoming: "Starts soon"
+      finished: "Finished"
+      players:
+        one: "%{count} player"
+        other: "%{count} players"
+      play: "Play this challenge"
+      no_entries: "Nobody has played it yet."

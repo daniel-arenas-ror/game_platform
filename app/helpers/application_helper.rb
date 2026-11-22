@@ -1,5 +1,5 @@
 module ApplicationHelper
-  SITE_HEADER_CONTROLLERS = %w[home games join pages].freeze
+  SITE_HEADER_CONTROLLERS = %w[home games join pages solo_games].freeze
 
   # The public site (home, games, join, info pages) gets the top navigation; rooms and games don't.
   def site_header?

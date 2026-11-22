@@ -57,6 +57,9 @@
             <a href="#how-to-play" class="text-center text-purple-300 hover:text-white font-semibold px-4 py-3 transition-colors <%= link_css %>"><%= t(".how_to_play_link") %></a>
           </div>
           <p class="mt-4 text-sm text-slate-400"><%= t(".free_note") %></p>
+          <% if SoloGames.game?(@game.code) %>
+            <p class="mt-2 text-sm text-slate-400"><%= t(".solo_note") %> <%= link_to t(".play_solo"), solo_game_path(@game.slug), class: "font-semibold text-amber-300 hover:text-amber-200" %></p>
+          <% end %>
         </div>
 
         <%# The game's art on a tilted block of its solid set colour %>

@@ -1,0 +1,26 @@
+<%# One weekly challenge's whole leaderboard (top 100). %>
+<% content_for :title, t(".title", name: @challenge.name, game: @game.name) %>
+<% content_for :description, t(".description", game: @game.name) %>
+
+<div class="min-h-screen py-12 px-4 sm:px-6">
+  <article class="max-w-2xl mx-auto space-y-6">
+    <%= link_to t(".back"), solo_games_path, class: "text-sm font-semibold text-purple-400 hover:text-purple-300" %>
+    <header>
+      <p class="eyebrow text-amber-400">🏆 <%= @game.name %></p>
+      <h1 class="text-display text-4xl text-white mt-2"><%= @challenge.name %></h1>
+      <p class="mt-2 text-slate-400">
+        <% if @challenge.live? %><span data-controller="time-left" data-time-left-ends-at-value="<%= @challenge.ends_at.iso8601 %>"></span>
+        <% elsif @challenge.status == "upcoming" %><%= t(".upcoming") %>
+        <% else %><%= t(".finished") %>
+        <% end %>
+        · <%= t(".players", count: @challenge.entries.count) %>
+      </p>
+    </header>
+
+    <% if @challenge.live? %>
+      <%= link_to t(".play"), solo_game_path(@game.slug), class: "btn btn-go w-full uppercase tracking-widest" %>
+    <% end %>
+
+    <%= render "solo_games/leaderboard", entries: @entries, empty: t(".no_entries") %>
+  </article>
+</div>

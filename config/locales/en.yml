@@ -61,6 +61,7 @@ en:
       join: "Join"
     footer:
       christmas: "Christmas games"
+      solo_games: "Solo games"
       tagline: "Free party games"
       nav: "Footer"
       about: "About"
@@ -244,6 +245,8 @@ en:
       start_game: "Start game"
       how_to_play_link: "How to play ↓"
       free_note: "Free, no sign-up. Open it on a TV or laptop and everyone joins from their phone."
+      solo_note: "On your own?"
+      play_solo: "Play it solo on your phone →"
       image_alt: "%{game} — how to play, illustrated"
       the_idea: "The idea"
       what_is: "What is %{game}?"
