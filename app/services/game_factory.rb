@@ -37,6 +37,8 @@ class GameFactory
       GameServices::LetterWheel.new(room)
     when "crowd_says"
       GameServices::CrowdSays.new(room)
+    when "count_up"
+      GameServices::CountUp.new(room)
     when 'impostor'
       ## TODO
     else
