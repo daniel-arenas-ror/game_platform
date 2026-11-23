@@ -13,6 +13,16 @@ a:
     clue: "Surname of the first person to walk on the Moon, in 1969"
   - answer: "aorta"
     clue: "The largest artery in the human body"
+  - answer: "Argentina"
+    clue: "Country where the tango was born"
+  - answer: "Antarctica"
+    clue: "The coldest continent, with no permanent population"
+  - answer: "algebra"
+    clue: "Branch of maths that uses letters for unknown numbers"
+  - answer: "Archimedes"
+    clue: "Ancient inventor said to have shouted \"Eureka!\" in his bath"
+  - answer: "Achilles"
+    clue: "Hero of the Trojan War whose only weak point was his heel"
 b:
   - answer: "Beethoven"
     clue: "German composer who kept writing music after he went deaf"
@@ -25,6 +35,19 @@ b:
     clue: "City divided by a wall from 1961 to 1989"
   - answer: "bronze"
     clue: "Alloy of copper and tin that gave its name to an age of history"
+  - answer: "Bach"
+    also: ["johann sebastian bach"]
+    clue: "German baroque composer of the Brandenburg Concertos"
+  - answer: "Buddha"
+    also: ["siddhartha gautama"]
+    clue: "Religious teacher whose title means \"the awakened one\""
+  - answer: "barometer"
+    clue: "Instrument that measures air pressure"
+  - answer: "Botticelli"
+    also: ["sandro botticelli"]
+    clue: "Italian painter of a goddess standing on a giant shell"
+  - answer: "Bolivia"
+    clue: "Landlocked country whose seat of government is La Paz"
 c:
   - answer: "Cleopatra"
     clue: "Last queen of the Ptolemaic dynasty, ally of Julius Caesar and Mark Antony"
@@ -38,6 +61,18 @@ c:
   - answer: "chlorophyll"
     also: ["chlorophyl"]
     clue: "Green pigment that lets plants capture sunlight"
+  - answer: "Curie"
+    also: ["marie curie"]
+    clue: "Surname of the woman who discovered polonium and radium"
+  - answer: "Cairo"
+    clue: "African capital across the river from Giza and the Great Sphinx"
+  - answer: "Confucius"
+    clue: "Chinese philosopher whose sayings are collected in the Analects"
+  - answer: "Cuba"
+    clue: "Caribbean island country whose capital is Havana"
+  - answer: "Chopin"
+    also: ["frederic chopin"]
+    clue: "Polish composer famous for his nocturnes for piano"
 d:
   - answer: "Darwin"
     also: ["charles darwin"]
@@ -51,6 +86,19 @@ d:
     clue: "Molecule shaped like a double helix that carries genetic instructions"
   - answer: "Danube"
     clue: "European river that flows through Vienna, Budapest and Belgrade"
+  - answer: "Dickens"
+    also: ["charles dickens"]
+    clue: "English author of Oliver Twist and A Christmas Carol"
+  - answer: "Dublin"
+    clue: "Capital city on the River Liffey"
+  - answer: "Dracula"
+    also: ["count dracula"]
+    clue: "Vampire count in a novel by Bram Stoker"
+  - answer: "Dali"
+    also: ["salvador dali"]
+    clue: "Spanish surrealist famous for his melting clocks"
+  - answer: "Denmark"
+    clue: "Country of Hans Christian Andersen and the Little Mermaid statue"
 e:
   - answer: "Einstein"
     also: ["albert einstein"]
@@ -64,6 +112,17 @@ e:
     clue: "Imaginary line that divides the Earth into the Northern and Southern hemispheres"
   - answer: "Egypt"
     clue: "Country of the pharaohs and the Sphinx"
+  - answer: "Edison"
+    also: ["thomas edison"]
+    clue: "American inventor of the phonograph, also known for his light bulb"
+  - answer: "eclipse"
+    clue: "When the Moon covers the Sun, or the Earth's shadow covers the Moon"
+  - answer: "Ethiopia"
+    clue: "African country whose capital is Addis Ababa"
+  - answer: "erosion"
+    clue: "Slow wearing away of land by wind and water"
+  - answer: "enzyme"
+    clue: "Protein that speeds up chemical reactions in living things"
 f:
   - answer: "fossil"
     clue: "Remains of an ancient animal or plant preserved in rock"
@@ -76,6 +135,19 @@ f:
     clue: "Country where a famous revolution began in 1789"
   - answer: "Florence"
     clue: "Italian city on the Arno, home of Michelangelo's David"
+  - answer: "Fleming"
+    also: ["alexander fleming"]
+    clue: "Scottish scientist who discovered penicillin"
+  - answer: "Freud"
+    also: ["sigmund freud"]
+    clue: "Austrian founder of psychoanalysis"
+  - answer: "Finland"
+    clue: "Nordic country known for its thousands of lakes and its saunas"
+  - answer: "Fibonacci"
+    clue: "Mathematician of the sequence 1, 1, 2, 3, 5, 8, 13…"
+  - answer: "Faraday"
+    also: ["michael faraday"]
+    clue: "English scientist who discovered electromagnetic induction in 1831"
 g:
   - answer: "Galileo"
     also: ["galileo galilei"]
@@ -88,6 +160,19 @@ g:
     clue: "Huge river of ice that moves slowly down a valley"
   - answer: "Greece"
     clue: "Country of the ancient philosophers Socrates, Plato and Aristotle"
+  - answer: "Gandhi"
+    also: ["mahatma gandhi"]
+    clue: "Leader who used peaceful protest against British rule, called Mahatma"
+  - answer: "Geneva"
+    clue: "Swiss city where the Red Cross was founded"
+  - answer: "gold"
+    clue: "Precious metal with symbol Au"
+  - answer: "Gaudi"
+    also: ["antoni gaudi"]
+    clue: "Architect who designed the Sagrada Familia"
+  - answer: "Goya"
+    also: ["francisco goya"]
+    clue: "Spanish painter of The Third of May 1808"
 h:
   - answer: "hydrogen"
     clue: "The lightest and most common element in the universe, symbol H"
@@ -100,6 +185,17 @@ h:
     clue: "US state made of volcanic islands in the Pacific Ocean"
   - answer: "Homer"
     clue: "Ancient Greek poet said to have written the Iliad and the Odyssey"
+  - answer: "Hercules"
+    also: ["heracles"]
+    clue: "Greek hero who completed twelve labours"
+  - answer: "Hippocrates"
+    clue: "Ancient physician whose oath doctors still take"
+  - answer: "haiku"
+    clue: "Short poem of 17 syllables"
+  - answer: "Haiti"
+    clue: "Country that shares a Caribbean island with the Dominican Republic"
+  - answer: "Hannibal"
+    clue: "General from Carthage who crossed the Alps with elephants"
 i:
   - answer: "iron"
     clue: "Metal with symbol Fe that rusts"
@@ -112,6 +208,16 @@ i:
     clue: "Huge block of floating ice; most of it is hidden underwater"
   - answer: "Istanbul"
     clue: "City on two continents that was once called Constantinople"
+  - answer: "Iceland"
+    clue: "Island country of geysers whose capital is Reykjavik"
+  - answer: "Ireland"
+    clue: "Island whose symbol is the shamrock"
+  - answer: "iris"
+    clue: "The coloured part of the eye"
+  - answer: "insulin"
+    clue: "Hormone that controls sugar in the blood"
+  - answer: "isotope"
+    clue: "Form of an element with a different number of particles in its nucleus"
 j:
   - answer: "Jupiter"
     clue: "The largest planet in the Solar System"
@@ -124,6 +230,17 @@ j:
     clue: "Unit of energy named after an English physicist"
   - answer: "Jerusalem"
     clue: "Ancient city holy to Jews, Christians and Muslims"
+  - answer: "Jamaica"
+    clue: "Caribbean island where reggae was born"
+  - answer: "Jakarta"
+    clue: "Largest city of Indonesia"
+  - answer: "jade"
+    clue: "Green gemstone prized in ancient China and by the Maya"
+  - answer: "jazz"
+    clue: "Music style born in New Orleans"
+  - answer: "Jenner"
+    also: ["edward jenner"]
+    clue: "English doctor who protected people from smallpox using cowpox, in 1796"
 k:
   - answer: "Kremlin"
     clue: "Fortress in Moscow, the seat of the government"
@@ -137,6 +254,18 @@ k:
   - answer: "Kafka"
     also: ["franz kafka"]
     clue: "Czech writer whose story begins with a man waking up as an insect"
+  - answer: "Kilimanjaro"
+    also: ["mount kilimanjaro"]
+    clue: "The highest mountain in Africa"
+  - answer: "Kabul"
+    clue: "Capital city of Afghanistan"
+  - answer: "Kant"
+    also: ["immanuel kant"]
+    clue: "German philosopher who wrote the Critique of Pure Reason"
+  - answer: "Kyoto"
+    clue: "City of temples that was the imperial capital for over a thousand years, and gave its name to a 1997 climate agreement"
+  - answer: "kidney"
+    clue: "Each of the two organs that filter your blood"
 l:
   - answer: "Lincoln"
     also: ["abraham lincoln"]
@@ -150,6 +279,17 @@ l:
   - answer: "larynx"
     also: ["voice box"]
     clue: "Organ in your throat that holds the vocal cords"
+  - answer: "lithium"
+    clue: "The lightest metal, used in phone batteries"
+  - answer: "Lima"
+    clue: "South American capital founded by Francisco Pizarro in 1535"
+  - answer: "latitude"
+    clue: "Distance north or south of 0°, measured in degrees"
+  - answer: "Luther"
+    also: ["martin luther"]
+    clue: "German monk whose 95 theses started the Reformation"
+  - answer: "liver"
+    clue: "The largest organ inside the body, which makes bile"
 m:
   - answer: "Mars"
     clue: "The red planet"
@@ -162,6 +302,18 @@ m:
     clue: "Austrian composer who wrote music as a small child"
   - answer: "Mexico"
     clue: "Country where the Aztecs had their capital, Tenochtitlan"
+  - answer: "Mandela"
+    also: ["nelson mandela"]
+    clue: "South African leader who spent 27 years in prison and became president"
+  - answer: "Madrid"
+    clue: "Capital city where the Prado museum stands"
+  - answer: "Mercury"
+    clue: "The planet closest to the Sun"
+  - answer: "Morocco"
+    clue: "North African country whose capital is Rabat"
+  - answer: "Monet"
+    also: ["claude monet"]
+    clue: "French impressionist who painted water lilies"
 n:
   - answer: "Napoleon"
     also: ["napoleon bonaparte", "bonaparte"]
@@ -175,6 +327,19 @@ n:
   - answer: "Newton"
     also: ["isaac newton"]
     clue: "English scientist who, legend says, was hit on the head by an apple"
+  - answer: "Nefertiti"
+    clue: "Queen famous for her painted bust, wife of Akhenaten"
+  - answer: "Nobel"
+    also: ["alfred nobel"]
+    clue: "Swedish inventor of dynamite who founded famous prizes"
+  - answer: "neon"
+    clue: "Noble gas with symbol Ne, used in glowing signs"
+  - answer: "Niagara"
+    also: ["niagara falls"]
+    clue: "Famous falls between Canada and the United States"
+  - answer: "Netherlands"
+    also: ["holland"]
+    clue: "Country of windmills and tulips whose capital is Amsterdam"
 o:
   - answer: "oxygen"
     clue: "Gas we need to breathe, symbol O"
@@ -188,6 +353,17 @@ o:
   - answer: "ozone"
     also: ["ozone layer"]
     clue: "Layer of gas high in the atmosphere that blocks ultraviolet rays"
+  - answer: "Ottawa"
+    clue: "Capital city of Canada"
+  - answer: "Orwell"
+    also: ["george orwell"]
+    clue: "English author of 1984 and Animal Farm"
+  - answer: "omnivore"
+    clue: "Animal that eats both plants and meat"
+  - answer: "Odin"
+    clue: "One-eyed father god of Norse mythology"
+  - answer: "obsidian"
+    clue: "Black volcanic glass that the Aztecs used for blades"
 p:
   - answer: "pyramid"
     clue: "Huge tomb built for the pharaohs"
@@ -201,6 +377,17 @@ p:
     clue: "Ancient city buried by Vesuvius in AD 79"
   - answer: "Pluto"
     clue: "Former ninth planet, called a dwarf planet since 2006"
+  - answer: "Pasteur"
+    also: ["louis pasteur"]
+    clue: "French scientist who gave his name to heating milk to kill germs"
+  - answer: "Peru"
+    clue: "Country of the Nazca Lines"
+  - answer: "photosynthesis"
+    clue: "Process by which plants make food from light"
+  - answer: "Poseidon"
+    clue: "Greek god of the sea, with a trident"
+  - answer: "Prague"
+    clue: "Capital city of the Czech Republic"
 q:
   - answer: "quartz"
     clue: "Common hard mineral used to keep time in watches"
@@ -212,6 +399,17 @@ q:
     clue: "A feather that people used as a pen"
   - answer: "quotient"
     clue: "The result of a division"
+  - answer: "Quito"
+    clue: "Andean capital almost on the middle of the world"
+  - answer: "Qatar"
+    clue: "Country that hosted the 2022 football World Cup"
+  - answer: "quark"
+    clue: "Tiny particle that protons are made of"
+  - answer: "Quixote"
+    also: ["don quixote"]
+    clue: "Knight of La Mancha who fought windmills"
+  - answer: "quinoa"
+    clue: "Edible seed grown in the Andes for thousands of years"
 r:
   - answer: "Rome"
     clue: "Capital of an ancient empire, home of the Colosseum"
@@ -224,6 +422,18 @@ r:
     clue: "Large animal with one or two horns on its nose"
   - answer: "Russia"
     clue: "The largest country in the world"
+  - answer: "Rembrandt"
+    clue: "Dutch painter of The Night Watch"
+  - answer: "Romania"
+    clue: "Country where Transylvania is"
+  - answer: "retina"
+    clue: "Layer at the back of the eye that detects light"
+  - answer: "Rosetta Stone"
+    also: ["rosetta"]
+    clue: "Slab that helped scholars read hieroglyphs"
+  - answer: "Rodin"
+    also: ["auguste rodin"]
+    clue: "French sculptor of The Thinker"
 s:
   - answer: "Saturn"
     clue: "Planet famous for its bright rings"
@@ -236,6 +446,17 @@ s:
     clue: "The largest hot desert in the world"
   - answer: "satellite"
     clue: "Body that orbits a planet, like the Moon"
+  - answer: "Stonehenge"
+    clue: "Prehistoric circle of huge stones in England"
+  - answer: "Sweden"
+    clue: "Country whose capital is Stockholm"
+  - answer: "Sydney"
+    clue: "City with a famous opera house shaped like sails"
+  - answer: "stethoscope"
+    clue: "Instrument doctors use to listen to your chest"
+  - answer: "Stradivarius"
+    also: ["stradivari", "antonio stradivari"]
+    clue: "Very valuable violin made in Cremona around 1700"
 t:
   - answer: "Tokyo"
     clue: "The most populous city in the world, capital of an island country in Asia"
@@ -247,6 +468,20 @@ t:
     clue: "River that flows through London"
   - answer: "tsunami"
     clue: "Giant sea wave caused by an earthquake"
+  - answer: "Tutankhamun"
+    also: ["tutankhamen", "tutankhamon", "king tut"]
+    clue: "Boy pharaoh whose treasure was found in 1922"
+  - answer: "Tolstoy"
+    also: ["leo tolstoy"]
+    clue: "Writer of War and Peace"
+  - answer: "Tchaikovsky"
+    also: ["chaikovsky"]
+    clue: "Composer of Swan Lake and The Nutcracker"
+  - answer: "Thor"
+    clue: "Norse god of thunder, with a hammer"
+  - answer: "tungsten"
+    also: ["wolfram"]
+    clue: "Metal with symbol W, once used inside light bulbs"
 u:
   - answer: "Uranus"
     clue: "Seventh planet from the Sun, which spins on its side"
@@ -259,6 +494,18 @@ u:
   - answer: "Uluru"
     also: ["ayers rock"]
     clue: "Huge red rock in the middle of Australia"
+  - answer: "Uganda"
+    clue: "African country whose capital is Kampala"
+  - answer: "Ulysses"
+    also: ["odysseus"]
+    clue: "Hero who took ten years to sail home to Ithaca"
+  - answer: "UNESCO"
+    clue: "United Nations organisation that names World Heritage Sites"
+  - answer: "Utah"
+    clue: "US state whose capital is Salt Lake City"
+  - answer: "Urals"
+    also: ["ural mountains", "the ural mountains"]
+    clue: "Mountains that separate Europe from Asia"
 v:
   - answer: "Venus"
     clue: "The hottest planet in the Solar System"
@@ -272,6 +519,20 @@ v:
   - answer: "Vatican"
     also: ["vatican city"]
     clue: "The smallest country in the world, home of the Pope"
+  - answer: "Van Gogh"
+    also: ["vincent van gogh"]
+    clue: "Painter of The Starry Night and Sunflowers"
+  - answer: "Verne"
+    also: ["jules verne"]
+    clue: "Author of Twenty Thousand Leagues Under the Seas"
+  - answer: "Vivaldi"
+    also: ["antonio vivaldi"]
+    clue: "Composer of The Four Seasons"
+  - answer: "Vietnam"
+    clue: "Country whose capital is Hanoi"
+  - answer: "Versailles"
+    also: ["palace of versailles"]
+    clue: "Palace of Louis XIV with a Hall of Mirrors"
 w:
   - answer: "Washington"
     also: ["george washington"]
@@ -285,6 +546,18 @@ w:
     clue: "Surname of the brothers who made the first powered aeroplane flight, in 1903"
   - answer: "Wellington"
     clue: "Capital city of New Zealand"
+  - answer: "Wimbledon"
+    clue: "The oldest tennis tournament, played on grass"
+  - answer: "Warsaw"
+    clue: "Capital city of Poland"
+  - answer: "Wagner"
+    also: ["richard wagner"]
+    clue: "German composer of The Ring of the Nibelung"
+  - answer: "Warhol"
+    also: ["andy warhol"]
+    clue: "Pop artist who painted soup cans"
+  - answer: "Wales"
+    clue: "Country with a red dragon on its flag"
 x:
   - answer: "x-ray"
     also: ["xray", "x ray"]
@@ -301,6 +574,19 @@ x:
     also: ["karl marx"]
     contains: true
     clue: "German philosopher who wrote Das Kapital"
+  - answer: "xenon"
+    clue: "Noble gas with symbol Xe, used in bright headlights"
+  - answer: "xenophobia"
+    clue: "Fear or hatred of foreigners"
+  - answer: "Oxford"
+    contains: true
+    clue: "The oldest university in England"
+  - answer: "hexagon"
+    contains: true
+    clue: "Shape with six sides"
+  - answer: "galaxy"
+    contains: true
+    clue: "Huge group of stars, like the Milky Way"
 y:
   - answer: "yen"
     clue: "Currency whose symbol is ¥"
@@ -313,6 +599,18 @@ y:
     clue: "Legendary snow monster said to live in the mountains of Nepal and Tibet"
   - answer: "Yellowstone"
     clue: "The world's first national park, in the USA"
+  - answer: "Yemen"
+    clue: "Country on the Arabian Peninsula whose capital is Sanaa"
+  - answer: "Yugoslavia"
+    clue: "Former country that included Serbia, Croatia and Slovenia"
+  - answer: "Yucatan"
+    also: ["yucatan peninsula"]
+    clue: "Peninsula where Chichen Itza and Cancun are"
+  - answer: "Yale"
+    clue: "American university in New Haven, Connecticut"
+  - answer: "yurt"
+    also: ["ger"]
+    clue: "Round tent of the nomads of Mongolia"
 z:
   - answer: "zinc"
     clue: "Metal with symbol Zn, used to coat steel"
@@ -324,3 +622,14 @@ z:
     clue: "African country that shares Victoria Falls with Zambia"
   - answer: "zoology"
     clue: "The science that studies animals"
+  - answer: "Zurich"
+    clue: "The largest city in Switzerland"
+  - answer: "Zagreb"
+    clue: "Capital city of Croatia"
+  - answer: "Zapata"
+    also: ["emiliano zapata"]
+    clue: "Moustached hero of the 1910 revolution who said the land belongs to those who work it"
+  - answer: "Zanzibar"
+    clue: "Island of spices off Tanzania"
+  - answer: "ziggurat"
+    clue: "Stepped temple of ancient Mesopotamia"

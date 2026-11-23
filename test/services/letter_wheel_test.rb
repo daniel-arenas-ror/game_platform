@@ -31,7 +31,7 @@ class LetterWheelTest < ActiveSupport::TestCase
       Wheel::WORDS[locale].each do |level, list|
         assert_equal alphabet.sort, list.keys.sort, "#{locale} #{level} letters"
         list.each do |letter, words|
-          minimum = level == "christmas" ? 3 : 5 # Christmas words are few for some letters
+          minimum = level == "christmas" ? 3 : 10 # Christmas words are few for some letters
           assert words.size >= minimum, "#{locale} #{level} #{letter}: at least #{minimum} clues, so games don't repeat"
           words.each do |w|
             assert w["clue"].present?, "#{locale} #{level} #{letter}: clue"

@@ -13,6 +13,16 @@ a:
   - answer: arcoíris
     also: [arco iris]
     clue: Aparece en el cielo con muchos colores cuando llueve y sale el sol
+  - answer: "ancla"
+    clue: "Pieza pesada de metal que sujeta un barco al fondo"
+  - answer: "astronauta"
+    clue: "Persona que viaja al espacio"
+  - answer: "ajedrez"
+    clue: "Juego de mesa con reyes, reinas, torres y peones"
+  - answer: "ambulancia"
+    clue: "Lleva a los enfermos al hospital con la sirena puesta"
+  - answer: "almohada"
+    clue: "En ella apoyas la cabeza para dormir"
 b:
   - answer: ballena
     clue: El animal más grande del mar
@@ -26,6 +36,17 @@ b:
   - answer: bombero
     also: [bombera]
     clue: Persona que apaga incendios
+  - answer: "botella"
+    clue: "Recipiente con tapón donde se guarda el agua"
+  - answer: "brújula"
+    clue: "Su aguja siempre apunta al norte"
+  - answer: "bandera"
+    clue: "Cada país tiene una y ondea en un mástil"
+  - answer: "burro"
+    also: ["asno"]
+    clue: "Animal parecido al caballo, con orejas largas, que rebuzna"
+  - answer: "biblioteca"
+    clue: "Lugar lleno de libros que puedes pedir prestados"
 c:
   - answer: cohete
     clue: Nave que despega hacia el espacio
@@ -37,6 +58,16 @@ c:
     clue: Animal del desierto con jorobas
   - answer: castillo
     clue: Edificio grande de piedra donde vivían los reyes
+  - answer: "cuchara"
+    clue: "Con ella se toma la sopa"
+  - answer: "conejo"
+    clue: "Animal de orejas largas que come zanahorias"
+  - answer: "canguro"
+    clue: "Animal australiano que salta y lleva a su cría en una bolsa"
+  - answer: "corazón"
+    clue: "Late dentro de tu pecho"
+  - answer: "cocodrilo"
+    clue: "Reptil grande de río con muchos dientes"
 d:
   - answer: delfín
     clue: Mamífero del mar muy listo que salta fuera del agua
@@ -48,6 +79,17 @@ d:
     clue: Cubo con puntos que se lanza en los juegos de mesa
   - answer: domingo
     clue: El día que va después del sábado
+  - answer: "ducha"
+    also: ["regadera"]
+    clue: "En ella te lavas de pie bajo el agua"
+  - answer: "desierto"
+    clue: "Lugar muy seco, con mucha arena"
+  - answer: "diente"
+    clue: "Lo cepillas y se te cae cuando eres pequeño"
+  - answer: "dedo"
+    clue: "Tienes cinco en cada mano"
+  - answer: "despertador"
+    clue: "Suena por la mañana para que te levantes"
 e:
   - answer: elefante
     clue: El animal terrestre más grande, con trompa
@@ -60,6 +102,17 @@ e:
   - answer: enfermero
     also: [enfermera]
     clue: Persona que cuida a los pacientes en el hospital
+  - answer: "escoba"
+    clue: "Con ella se barre, y las brujas vuelan en ella"
+  - answer: "erizo"
+    also: ["puercoespín"]
+    clue: "Animal pequeño con púas que se hace una bola"
+  - answer: "espada"
+    clue: "Arma larga de los caballeros y los piratas"
+  - answer: "esqueleto"
+    clue: "Todos los huesos de tu cuerpo juntos"
+  - answer: "estornudo"
+    clue: "Lo que haces al decir \"¡achís!\""
 f:
   - answer: fresa
     clue: Fruta roja y pequeña con semillas por fuera
@@ -71,6 +124,18 @@ f:
     clue: Tiene pétalos y las abejas se posan en ella
   - answer: fuego
     clue: Quema, da calor y luz
+  - answer: "faro"
+    clue: "Torre con una luz que guía a los barcos"
+  - answer: "flamenco"
+    clue: "Ave rosada que duerme sobre una pata"
+  - answer: "fútbol"
+    also: ["futbol"]
+    clue: "Deporte de once contra once con porterías"
+  - answer: "flecha"
+    clue: "Se dispara con un arco"
+  - answer: "farmacia"
+    also: ["droguería"]
+    clue: "Tienda donde se compran los medicamentos"
 g:
   - answer: girasol
     clue: Flor amarilla y grande que mira hacia el sol
@@ -83,6 +148,16 @@ g:
     clue: Las llevas sobre la nariz para ver mejor
   - answer: globo
     clue: Lo inflas en las fiestas y puede explotar
+  - answer: "gallina"
+    clue: "Ave de granja que pone huevos"
+  - answer: "gigante"
+    clue: "Persona enorme de los cuentos"
+  - answer: "granja"
+    clue: "Lugar con vacas, cerdos y tractores"
+  - answer: "gorila"
+    clue: "El simio más grande, que se golpea el pecho"
+  - answer: "guante"
+    clue: "Prenda para abrigar la mano"
 h:
   - answer: helado
     clue: Postre frío que se come en cono o en tarrina
@@ -94,6 +169,17 @@ h:
     clue: Animal enorme que pasa el día metido en el río
   - answer: hada
     clue: Personaje mágico y pequeño con alas y una varita
+  - answer: "helicóptero"
+    clue: "Vuela con una gran hélice encima y puede quedarse quieto en el aire"
+  - answer: "hueso"
+    clue: "Parte dura del cuerpo que al perro le encanta morder"
+  - answer: "hospital"
+    clue: "Edificio donde trabajan los médicos y hay pacientes"
+  - answer: "hamburguesa"
+    clue: "Carne redonda dentro de un pan redondo"
+  - answer: "hermano"
+    also: ["hermana"]
+    clue: "Otro hijo de tus padres"
 i:
   - answer: iglú
     clue: Casa hecha con bloques de hielo
@@ -105,6 +191,17 @@ i:
     clue: La estación más fría del año
   - answer: iguana
     clue: Reptil verde parecido a un lagarto
+  - answer: "insecto"
+    clue: "Animal pequeño de seis patas"
+  - answer: "incendio"
+    clue: "Fuego grande que apagan los bomberos"
+  - answer: "idioma"
+    also: ["lengua"]
+    clue: "El español, el inglés o el francés, por ejemplo"
+  - answer: "invisible"
+    clue: "Que no se puede ver"
+  - answer: "invitación"
+    clue: "Tarjeta que te pide que vengas a una fiesta"
 j:
   - answer: jirafa
     clue: El animal más alto, con un cuello muy largo
@@ -116,6 +213,17 @@ j:
     clue: El día que va después del miércoles
   - answer: juguete
     clue: Objeto con el que juegan los niños
+  - answer: "jarra"
+    clue: "Recipiente con asa para servir agua"
+  - answer: "jaula"
+    clue: "Donde vive un pájaro en casa, con barrotes"
+  - answer: "jinete"
+    clue: "Persona que monta a caballo"
+  - answer: "jungla"
+    clue: "Selva tropical llena de animales"
+  - answer: "juez"
+    also: ["jueza"]
+    clue: "Persona que manda en un tribunal"
 k:
   - answer: koala
     clue: Animal australiano que come hojas de eucalipto
@@ -130,6 +238,19 @@ k:
   - answer: kilo
     also: [kilogramo]
     clue: Mil gramos
+  - answer: "kayak"
+    clue: "Canoa estrecha en la que remas sentado"
+  - answer: "kimono"
+    also: ["quimono"]
+    clue: "Vestido tradicional de Japón"
+  - answer: "kebab"
+    clue: "Carne asada que gira, servida en pan de pita"
+  - answer: "karting"
+    also: ["karts", "kart"]
+    clue: "Carreras con coches muy pequeños y sin techo"
+  - answer: "kung fu"
+    also: ["kung-fu", "kungfu"]
+    clue: "Arte marcial de China"
 l:
   - answer: luna
     clue: Brilla de noche y cambia de forma durante el mes
@@ -141,6 +262,16 @@ l:
     clue: Agua que cae de las nubes
   - answer: libro
     clue: Tiene páginas y se lee
+  - answer: "lobo"
+    clue: "Animal salvaje parecido al perro que aúlla"
+  - answer: "lámpara"
+    clue: "La enciendes cuando está oscuro"
+  - answer: "leche"
+    clue: "Bebida blanca que dan las vacas"
+  - answer: "limón"
+    clue: "Fruta amarilla y muy ácida"
+  - answer: "lechuga"
+    clue: "Verdura de hojas verdes para la ensalada"
 m:
   - answer: mariposa
     clue: Insecto con alas de muchos colores
@@ -152,6 +283,17 @@ m:
     clue: Fruta roja o verde que crece en los árboles
   - answer: mar
     clue: Gran extensión de agua salada
+  - answer: "mariquita"
+    also: ["catarina", "vaquita de san antonio"]
+    clue: "Insecto pequeño, rojo con puntos negros"
+  - answer: "mesa"
+    clue: "Mueble donde se pone la comida"
+  - answer: "martillo"
+    clue: "Con él se clavan los clavos"
+  - answer: "mapa"
+    clue: "Dibujo que muestra países, calles o tesoros"
+  - answer: "murciélago"
+    clue: "Vuela de noche y duerme cabeza abajo"
 n:
   - answer: nube
     clue: Flota en el cielo, es blanca o gris y trae la lluvia
@@ -163,6 +305,17 @@ n:
     clue: Cae del cielo en invierno y es blanca y fría
   - answer: nido
     clue: Lo construyen los pájaros para poner sus huevos
+  - answer: "noche"
+    clue: "Cuando sale la luna y te vas a dormir"
+  - answer: "nuez"
+    clue: "Fruto seco de cáscara dura que parece un cerebro pequeño"
+  - answer: "nadar"
+    clue: "Moverse por el agua con los brazos y las piernas"
+  - answer: "nueve"
+    clue: "El número que va después del ocho"
+  - answer: "nevera"
+    also: ["refrigerador", "frigorífico"]
+    clue: "Aparato que mantiene fría la comida"
 ñ:
   - answer: araña
     contains: true
@@ -180,6 +333,22 @@ n:
   - answer: piñata
     contains: true
     clue: Se rompe en las fiestas y de ella caen caramelos
+  - answer: "baño"
+    contains: true
+    clue: "Cuarto de la casa donde está la ducha"
+  - answer: "muñeca"
+    contains: true
+    clue: "Juguete con forma de persona, y también parte del brazo"
+  - answer: "pestaña"
+    contains: true
+    clue: "Pelo del borde del ojo"
+  - answer: "piña"
+    contains: true
+    also: ["ananá", "ananás"]
+    clue: "Fruta tropical con una corona de hojas"
+  - answer: "cumpleaños"
+    contains: true
+    clue: "Día en el que soplas las velas de tu pastel"
 o:
   - answer: oso
     clue: Animal grande y peludo que duerme todo el invierno
@@ -191,6 +360,17 @@ o:
     clue: La forma el mar y los surfistas se suben a ella
   - answer: oro
     clue: Metal amarillo y muy valioso
+  - answer: "ordenador"
+    also: ["computadora", "computador"]
+    clue: "Máquina con pantalla y teclado"
+  - answer: "oreja"
+    clue: "Cada una de las dos que tienes a los lados de la cabeza"
+  - answer: "oruga"
+    clue: "Se convierte en mariposa"
+  - answer: "otoño"
+    clue: "Estación en la que caen las hojas"
+  - answer: "orquesta"
+    clue: "Grupo grande de músicos con un director"
 p:
   - answer: pingüino
     clue: Ave blanca y negra que nada pero no vuela
@@ -202,6 +382,18 @@ p:
     clue: Artista del circo con la nariz roja
   - answer: pájaro
     clue: Animal con plumas que vuela
+  - answer: "pelota"
+    also: ["balón"]
+    clue: "Objeto redondo que bota"
+  - answer: "pulpo"
+    clue: "Animal marino con ocho brazos"
+  - answer: "puente"
+    clue: "Sirve para cruzar un río sin mojarse"
+  - answer: "pizza"
+    clue: "Comida italiana redonda con queso y tomate"
+  - answer: "pijama"
+    also: ["piyama"]
+    clue: "Ropa para dormir"
 q:
   - answer: queso
     clue: Alimento hecho con leche que les encanta a los ratones
@@ -214,6 +406,19 @@ q:
     clue: Sala del hospital donde se hacen las operaciones
   - answer: quieto
     clue: Así estás cuando no te mueves nada
+  - answer: "quesadilla"
+    clue: "Tortilla mexicana doblada con queso fundido"
+  - answer: "quinientos"
+    clue: "El número cinco veces cien"
+  - answer: "quemadura"
+    clue: "Herida que te haces al tocar algo muy caliente"
+  - answer: "mosquito"
+    contains: true
+    also: ["zancudo"]
+    clue: "Insecto que pica y zumba por la noche"
+  - answer: "raqueta"
+    contains: true
+    clue: "Con ella se juega al tenis"
 r:
   - answer: robot
     clue: Máquina que se mueve y hace tareas ella sola
@@ -225,6 +430,17 @@ r:
     clue: Lleva corona y gobierna un reino
   - answer: ratón
     clue: Animal pequeño y gris que come queso
+  - answer: "rueda"
+    also: ["llanta"]
+    clue: "Una bicicleta tiene dos y un coche, cuatro"
+  - answer: "rosa"
+    clue: "Flor con espinas"
+  - answer: "relámpago"
+    clue: "Luz que se ve en el cielo durante una tormenta"
+  - answer: "río"
+    clue: "Corriente de agua dulce que llega al mar"
+  - answer: "regalo"
+    clue: "Lo abres en tu cumpleaños"
 s:
   - answer: sol
     clue: La estrella que nos da luz durante el día
@@ -236,6 +452,18 @@ s:
     clue: Fruta grande, verde por fuera y roja por dentro
   - answer: sirena
     clue: Mujer con cola de pez de los cuentos
+  - answer: "sombrero"
+    clue: "Se lleva en la cabeza para protegerse del calor"
+  - answer: "semáforo"
+    clue: "Sus luces son roja, amarilla y verde"
+  - answer: "saltamontes"
+    also: ["chapulín"]
+    clue: "Insecto verde que da grandes brincos"
+  - answer: "silbato"
+    also: ["pito"]
+    clue: "Lo usa el árbitro"
+  - answer: "sopa"
+    clue: "Comida líquida y caliente que se toma en plato hondo"
 t:
   - answer: tortuga
     clue: Animal muy lento con caparazón
@@ -247,6 +475,18 @@ t:
     clue: Fruto rojo con el que se hace el kétchup
   - answer: tiburón
     clue: Pez grande con dientes muy afilados
+  - answer: "tambor"
+    clue: "Instrumento que se toca con dos palos"
+  - answer: "tenedor"
+    clue: "Cubierto con puntas para pinchar la comida"
+  - answer: "teléfono"
+    also: ["móvil", "celular"]
+    clue: "Aparato para llamar a tus amigos"
+  - answer: "tijeras"
+    also: ["tijera"]
+    clue: "Con ellas se corta el papel"
+  - answer: "tractor"
+    clue: "Vehículo de granja con enormes ruedas traseras"
 u:
   - answer: unicornio
     clue: Caballo mágico con un cuerno en la frente
@@ -258,6 +498,18 @@ u:
     clue: "Todo lo que existe: estrellas, planetas y galaxias"
   - answer: uno
     clue: El primer número
+  - answer: "último"
+    clue: "El que llega después de todos los demás"
+  - answer: "universidad"
+    clue: "Donde se estudia después del instituto"
+  - answer: "urraca"
+    clue: "Ave blanca y negra con fama de robar cosas brillantes"
+  - answer: "urgencias"
+    also: ["urgencia"]
+    clue: "Parte del hospital a la que vas si te pones mal de repente"
+  - answer: "ukelele"
+    also: ["ukulele"]
+    clue: "Guitarra pequeña de cuatro cuerdas"
 v:
   - answer: volcán
     clue: Montaña que puede expulsar lava
@@ -269,6 +521,18 @@ v:
     clue: La estación más calurosa del año
   - answer: ventana
     clue: Abertura de cristal en la pared por donde entra la luz
+  - answer: "vampiro"
+    clue: "Monstruo que bebe sangre y teme al ajo"
+  - answer: "viento"
+    clue: "Aire que se mueve y hace volar las cometas"
+  - answer: "volante"
+    also: ["timón"]
+    clue: "El conductor lo gira para dirigir el coche"
+  - answer: "veterinario"
+    also: ["veterinaria"]
+    clue: "Médico de los animales"
+  - answer: "vaso"
+    clue: "En él se bebe agua"
 w:
   - answer: wifi
     clue: Conexión a internet sin cables
@@ -284,6 +548,18 @@ w:
   - answer: web
     also: [página web]
     clue: Página de internet
+  - answer: "waffle"
+    also: ["gofre", "wafle"]
+    clue: "Masa dulce y crujiente con forma de rejilla"
+  - answer: "western"
+    clue: "Película de vaqueros y del Lejano Oeste"
+  - answer: "walkie-talkie"
+    also: ["walkie talkie", "walkie", "walki talki"]
+    clue: "Aparato de radio para hablar a distancia por turnos"
+  - answer: "wok"
+    clue: "Sartén honda de la cocina china"
+  - answer: "Wendy"
+    clue: "La niña que viaja con Peter Pan"
 x:
   - answer: taxi
     contains: true
@@ -300,6 +576,25 @@ x:
   - answer: boxeo
     contains: true
     clue: Deporte en el que se pelea con guantes en un cuadrilátero
+  - answer: "extraterrestre"
+    contains: true
+    also: ["alienígena"]
+    clue: "Ser que viene de otro planeta"
+  - answer: "explorador"
+    contains: true
+    also: ["exploradora"]
+    clue: "Persona que viaja a lugares desconocidos"
+  - answer: "extintor"
+    contains: true
+    also: ["extinguidor"]
+    clue: "Aparato rojo que sirve para apagar fuegos"
+  - answer: "sexto"
+    contains: true
+    clue: "El que va después del quinto"
+  - answer: "tóxico"
+    contains: true
+    also: ["venenoso"]
+    clue: "Que puede envenenarte"
 y:
   - answer: yogur
     also: [yogurt]
@@ -313,6 +608,19 @@ y:
     clue: Juguete que sube y baja por un hilo
   - answer: yegua
     clue: La hembra del caballo
+  - answer: "yeso"
+    clue: "Pasta blanca con la que se cura un brazo roto"
+  - answer: "yoga"
+    clue: "Ejercicios de estiramiento y respiración sobre una colchoneta"
+  - answer: "rayo"
+    contains: true
+    clue: "Descarga eléctrica que cae en una tormenta"
+  - answer: "mayo"
+    contains: true
+    clue: "El quinto mes del año"
+  - answer: "desayuno"
+    contains: true
+    clue: "La primera comida del día"
 z:
   - answer: zapato
     clue: Lo llevas en el pie
@@ -326,3 +634,17 @@ z:
   - answer: zoológico
     also: [zoo, zoologico]
     clue: Lugar donde puedes ver leones, monos y jirafas
+  - answer: "zombi"
+    also: ["zombie"]
+    clue: "Muerto viviente que quiere comer cerebros"
+  - answer: "zurdo"
+    also: ["zurda"]
+    clue: "Persona que escribe con la mano izquierda"
+  - answer: "zapatilla"
+    also: ["tenis", "zapatillas"]
+    clue: "Calzado cómodo para hacer deporte"
+  - answer: "zumbido"
+    clue: "Ruido que hacen las abejas"
+  - answer: "buzón"
+    contains: true
+    clue: "Donde el cartero deja las cartas"

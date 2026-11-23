@@ -15,6 +15,16 @@ a:
     clue: A tiny insect that lives in a colony and carries crumbs
   - answer: arrow
     clue: You shoot it with a bow
+  - answer: "acorn"
+    clue: "The nut of an oak tree, which squirrels bury"
+  - answer: "airport"
+    clue: "The place where planes take off and land"
+  - answer: "avocado"
+    clue: "A green fruit with a big stone, mashed to make guacamole"
+  - answer: "ambulance"
+    clue: "It rushes sick people to hospital with its siren on"
+  - answer: "alphabet"
+    clue: "All the letters, in order"
 b:
   - answer: banana
     clue: A long yellow fruit that monkeys love
@@ -26,6 +36,18 @@ b:
     clue: You blow it up for a party, and it can pop
   - answer: bee
     clue: A buzzing insect that makes honey
+  - answer: "bicycle"
+    also: ["bike"]
+    clue: "It has two wheels, two pedals and no engine"
+  - answer: "broom"
+    clue: "You sweep the floor with it, and witches fly on it"
+  - answer: "bread"
+    clue: "A baker makes it from flour, and you use it for sandwiches"
+  - answer: "backpack"
+    also: ["rucksack"]
+    clue: "A bag you carry on your shoulders to school"
+  - answer: "beach"
+    clue: "A sandy place by the sea"
 c:
   - answer: carrot
     clue: An orange vegetable that rabbits love to eat
@@ -37,6 +59,16 @@ c:
     clue: A big stone building where kings and queens lived
   - answer: cheese
     clue: A food made from milk that mice love
+  - answer: "clock"
+    clue: "It hangs on the wall and tells the time"
+  - answer: "crocodile"
+    clue: "A big river reptile with a long snout and lots of teeth"
+  - answer: "crown"
+    clue: "A king wears it on his head"
+  - answer: "cloud"
+    clue: "It's white and fluffy and floats in the sky"
+  - answer: "circus"
+    clue: "A show with clowns and acrobats in a big tent"
 d:
   - answer: dolphin
     clue: A clever sea mammal that clicks and leaps out of the water
@@ -49,6 +81,17 @@ d:
     clue: Cubes with dots you roll in board games
   - answer: drum
     clue: An instrument you hit with sticks
+  - answer: "donkey"
+    clue: "An animal like a small horse with long ears that says \"hee-haw\""
+  - answer: "desert"
+    clue: "A very dry place with lots of sand"
+  - answer: "duck"
+    clue: "A bird that swims on ponds and quacks"
+  - answer: "door"
+    clue: "You open it to go into a room, and people knock on it"
+  - answer: "doughnut"
+    also: ["donut"]
+    clue: "A round, sweet, fried cake, often with a hole in the middle"
 e:
   - answer: elephant
     clue: The biggest animal on land, with a long trunk
@@ -60,6 +103,17 @@ e:
     clue: The planet we live on
   - answer: envelope
     clue: You put a letter inside it before you post it
+  - answer: "elbow"
+    clue: "The part of your arm that bends"
+  - answer: "eyebrow"
+    clue: "The line of hair above each eye"
+  - answer: "escalator"
+    clue: "Moving stairs in a shopping centre"
+  - answer: "eraser"
+    also: ["rubber"]
+    clue: "It rubs out pencil marks"
+  - answer: "echo"
+    clue: "Your voice coming back to you in a cave"
 f:
   - answer: feather
     clue: Birds are covered in these light, soft things
@@ -71,6 +125,17 @@ f:
     clue: You eat with it, and it has prongs
   - answer: flamingo
     clue: A pink bird that often stands on one leg
+  - answer: "firefighter"
+    also: ["fireman", "firewoman"]
+    clue: "A person who puts out burning buildings"
+  - answer: "flag"
+    clue: "Every country has one, and it waves on a pole"
+  - answer: "flute"
+    clue: "A long, thin instrument you blow across"
+  - answer: "farm"
+    clue: "A place with cows, tractors and barns"
+  - answer: "fairy"
+    clue: "A tiny magical person with wings and a wand"
 g:
   - answer: giraffe
     clue: The tallest animal, with a very long neck
@@ -83,6 +148,16 @@ g:
     clue: You wear them on your nose to see better
   - answer: grapes
     clue: Small round fruit that grows in bunches
+  - answer: "garden"
+    clue: "The place by a house where flowers and vegetables grow"
+  - answer: "goat"
+    clue: "A farm animal with horns and a little beard"
+  - answer: "gorilla"
+    clue: "The biggest ape, which beats its chest"
+  - answer: "glue"
+    clue: "Sticky stuff that holds paper together"
+  - answer: "goldfish"
+    clue: "A small orange pet that swims in a bowl"
 h:
   - answer: honey
     clue: Sweet golden food made by bees
@@ -95,6 +170,17 @@ h:
     clue: A tool for hitting nails
   - answer: horse
     clue: An animal you can ride that neighs
+  - answer: "hedgehog"
+    clue: "A small animal covered in spines that rolls into a ball"
+  - answer: "hat"
+    clue: "You wear it on top of your head"
+  - answer: "hospital"
+    clue: "The building where doctors and patients are"
+  - answer: "heart"
+    clue: "It beats inside your chest"
+  - answer: "hippopotamus"
+    also: ["hippo"]
+    clue: "A huge grey animal that spends the day in African rivers"
 i:
   - answer: igloo
     clue: A house made of blocks of snow
@@ -107,6 +193,17 @@ i:
     clue: A small creature with six legs, like a beetle
   - answer: invisible
     clue: Something you can't see at all is this
+  - answer: "iguana"
+    clue: "A big lizard from the Americas, sometimes kept as a pet"
+  - answer: "ink"
+    clue: "The coloured liquid inside a pen"
+  - answer: "ice"
+    clue: "Frozen water"
+  - answer: "invitation"
+    also: ["invite"]
+    clue: "A card that asks you to come to a party"
+  - answer: "inventor"
+    clue: "A person who creates new machines and gadgets"
 j:
   - answer: jellyfish
     clue: A see-through sea animal that can sting
@@ -119,6 +216,16 @@ j:
   - answer: jigsaw
     also: [jigsaw puzzle]
     clue: A puzzle with lots of pieces that fit together
+  - answer: "joke"
+    clue: "A short, funny story that makes people laugh"
+  - answer: "jam"
+    clue: "Sweet fruit spread for your toast"
+  - answer: "judge"
+    clue: "The person in charge of a court"
+  - answer: "juggler"
+    clue: "A person who keeps many balls in the air at once"
+  - answer: "jeans"
+    clue: "Blue trousers made of denim"
 k:
   - answer: kangaroo
     clue: An Australian animal that hops and carries its baby in a pouch
@@ -130,6 +237,16 @@ k:
     clue: A man who wears a crown and rules a country
   - answer: koala
     clue: A sleepy Australian animal that eats eucalyptus leaves
+  - answer: "kitten"
+    clue: "A baby cat"
+  - answer: "kettle"
+    clue: "You boil water in it to make tea"
+  - answer: "knee"
+    clue: "The middle of your leg, where it bends"
+  - answer: "knight"
+    clue: "A soldier in shining armour on a horse"
+  - answer: "knife"
+    clue: "You cut food with it"
 l:
   - answer: lemon
     clue: A sour yellow fruit
@@ -141,6 +258,18 @@ l:
     clue: You climb it to reach high places
   - answer: lighthouse
     clue: A tall tower by the sea whose lamp guides ships
+  - answer: "lamp"
+    clue: "You switch it on when it gets dark"
+  - answer: "leaf"
+    also: ["leaves"]
+    clue: "It grows on a branch and falls in autumn"
+  - answer: "lightning"
+    clue: "A bright flash in the sky during a storm"
+  - answer: "lobster"
+    clue: "A sea animal with a hard shell and two big claws"
+  - answer: "ladybug"
+    also: ["ladybird"]
+    clue: "A little red beetle with black spots"
 m:
   - answer: moon
     clue: It shines in the night sky and changes shape during the month
@@ -152,6 +281,16 @@ m:
     clue: Very high land, sometimes with snow on top
   - answer: map
     clue: A drawing that shows where places are
+  - answer: "mermaid"
+    clue: "Half woman, half fish"
+  - answer: "milk"
+    clue: "A white drink that comes from cows"
+  - answer: "magnet"
+    clue: "It pulls things made of iron and sticks to the fridge"
+  - answer: "mushroom"
+    clue: "It grows in the forest with a stem and a cap"
+  - answer: "museum"
+    clue: "A building where you can see dinosaur bones or famous paintings"
 n:
   - answer: nest
     clue: Birds build it to lay their eggs in
@@ -163,6 +302,17 @@ n:
     clue: A thin, sharp tool with a hole for thread
   - answer: nurse
     clue: A person who looks after patients in a hospital
+  - answer: "newspaper"
+    clue: "Pages printed every day that tell you what happened"
+  - answer: "neck"
+    clue: "It joins your head to your body"
+  - answer: "noodles"
+    also: ["noodle"]
+    clue: "Long, thin strips of pasta often eaten with chopsticks"
+  - answer: "necklace"
+    clue: "Jewellery you wear below your chin"
+  - answer: "ninja"
+    clue: "A secret warrior dressed in black"
 o:
   - answer: octopus
     clue: A sea animal with eight arms
@@ -174,6 +324,17 @@ o:
     clue: A huge body of salty water, like the Pacific
   - answer: onion
     clue: A vegetable that can make you cry when you cut it
+  - answer: "ostrich"
+    clue: "The biggest bird, which runs fast but can't fly"
+  - answer: "otter"
+    clue: "A playful river animal that floats on its back"
+  - answer: "omelette"
+    also: ["omelet"]
+    clue: "A dish of beaten eggs cooked in a pan"
+  - answer: "oyster"
+    clue: "A sea creature with a shell where a pearl can grow"
+  - answer: "orchestra"
+    clue: "A big group of musicians with a conductor"
 p:
   - answer: penguin
     clue: A black and white bird that swims but can't fly
@@ -185,6 +346,16 @@ p:
     clue: You write and draw with it, and rub it out with an eraser
   - answer: pumpkin
     clue: A big orange vegetable people carve at Halloween
+  - answer: "panda"
+    clue: "A black and white bear that eats bamboo"
+  - answer: "parrot"
+    clue: "A colourful bird that can copy what you say"
+  - answer: "pillow"
+    clue: "You rest your head on it in bed"
+  - answer: "potato"
+    clue: "The vegetable that chips and fries are made from"
+  - answer: "piano"
+    clue: "An instrument with black and white keys"
 q:
   - answer: queen
     clue: A woman who rules a country, wearing a crown
@@ -196,6 +367,17 @@ q:
     clue: One of four equal parts
   - answer: quilt
     clue: A warm bed cover made of patches sewn together
+  - answer: "quack"
+    clue: "The sound a duck makes"
+  - answer: "quiz"
+    clue: "A game where people answer lots of questions"
+  - answer: "quicksand"
+    clue: "Wet ground that people sink into in adventure films"
+  - answer: "quadruplets"
+    also: ["quads", "quadruplet"]
+    clue: "Four babies born at the same time to one mother"
+  - answer: "quick"
+    clue: "Another word for fast"
 r:
   - answer: rainbow
     clue: A curve of colours in the sky after the rain
@@ -208,6 +390,18 @@ r:
     clue: It blasts off into space
   - answer: river
     clue: Water that flows across the land to the sea
+  - answer: "ring"
+    clue: "You wear it on your finger"
+  - answer: "rose"
+    clue: "A flower with thorns, often red"
+  - answer: "ruler"
+    clue: "You measure and draw straight lines with it"
+  - answer: "raccoon"
+    also: ["racoon"]
+    clue: "A furry animal with a black mask that raids rubbish bins"
+  - answer: "rooster"
+    also: ["cockerel", "cock"]
+    clue: "It crows at sunrise on the farm"
 s:
   - answer: snake
     clue: A long animal with no legs that hisses
@@ -219,6 +413,17 @@ s:
     clue: The star that gives us daylight
   - answer: shark
     clue: A big fish with sharp teeth and a fin on its back
+  - answer: "spoon"
+    clue: "You eat soup with it"
+  - answer: "scissors"
+    also: ["scissor"]
+    clue: "You cut paper with them"
+  - answer: "strawberry"
+    clue: "A red fruit with tiny seeds on the outside"
+  - answer: "squirrel"
+    clue: "A small animal with a bushy tail that stores nuts"
+  - answer: "skeleton"
+    clue: "All the bones of your body together"
 t:
   - answer: tiger
     clue: A big orange cat with black stripes
@@ -231,6 +436,17 @@ t:
     clue: A slow animal that carries a shell
   - answer: train
     clue: It runs on rails and pulls carriages
+  - answer: "tent"
+    clue: "You sleep in it when you go camping"
+  - answer: "telephone"
+    also: ["phone"]
+    clue: "You use it to call your friends"
+  - answer: "toothbrush"
+    clue: "You clean your mouth with it twice a day"
+  - answer: "thunder"
+    clue: "The loud boom you hear in a storm"
+  - answer: "tractor"
+    clue: "A farm vehicle with huge back wheels"
 u:
   - answer: umbrella
     clue: You open it to stay dry in the rain
@@ -242,6 +458,16 @@ u:
     clue: "Everything that exists: all the stars and planets"
   - answer: up
     clue: The opposite of down
+  - answer: "uncle"
+    clue: "Your mum or dad's brother"
+  - answer: "ukulele"
+    clue: "A little guitar from Hawaii with four strings"
+  - answer: "upstairs"
+    clue: "Where the bedrooms are in a two-floor house"
+  - answer: "underwater"
+    clue: "Where fish live and submarines travel"
+  - answer: "ugly"
+    clue: "The opposite of beautiful, like the duckling in the story"
 v:
   - answer: volcano
     clue: A mountain that can explode with hot lava
@@ -254,6 +480,18 @@ v:
     clue: A spooky creature with fangs that sleeps in a coffin
   - answer: van
     clue: A vehicle bigger than a car, used to carry things
+  - answer: "vase"
+    clue: "You put flowers in it"
+  - answer: "vet"
+    also: ["veterinarian"]
+    clue: "A doctor for animals"
+  - answer: "village"
+    clue: "A place with houses, smaller than a town"
+  - answer: "vacuum cleaner"
+    also: ["vacuum"]
+    clue: "A machine that sucks dust off the floor"
+  - answer: "vanilla"
+    clue: "A very common white flavour for a cold dessert in a cone"
 w:
   - answer: whale
     clue: The biggest animal in the sea
@@ -265,6 +503,16 @@ w:
     clue: A man who does magic with a wand
   - answer: wheel
     clue: The round part that turns on a car or a bike
+  - answer: "wolf"
+    clue: "A wild animal like a dog that howls at night"
+  - answer: "worm"
+    clue: "A long, soft animal with no legs that lives in the soil"
+  - answer: "waterfall"
+    clue: "A river dropping over a cliff"
+  - answer: "wing"
+    clue: "A bird has two of them to fly"
+  - answer: "whistle"
+    clue: "The referee blows it"
 x:
   - answer: box
     contains: true
@@ -280,6 +528,24 @@ x:
     clue: A car you pay to take you somewhere
   - answer: xylophone
     clue: An instrument with bars you hit with small sticks
+  - answer: "axe"
+    contains: true
+    also: ["ax"]
+    clue: "A lumberjack chops wood with it"
+  - answer: "saxophone"
+    contains: true
+    also: ["sax"]
+    clue: "A shiny, curved instrument often played in jazz"
+  - answer: "boxing"
+    contains: true
+    also: ["boxer"]
+    clue: "A sport in which two people with big gloves fight in a ring"
+  - answer: "exam"
+    contains: true
+    clue: "An important test at school"
+  - answer: "wax"
+    contains: true
+    clue: "Candles are made of it"
 y:
   - answer: yogurt
     also: [yoghurt, yogourt]
@@ -293,6 +559,17 @@ y:
     clue: You do it with your mouth wide open when you're tired
   - answer: year
     clue: Twelve months
+  - answer: "yak"
+    clue: "A big, hairy animal from the mountains of Tibet"
+  - answer: "yolk"
+    also: ["egg yolk"]
+    clue: "The orange part in the middle of an egg"
+  - answer: "yacht"
+    clue: "A fancy boat for rich people"
+  - answer: "yoga"
+    clue: "Stretching and breathing exercises done on a mat"
+  - answer: "yesterday"
+    clue: "The day before today"
 z:
   - answer: zebra
     clue: A wild horse with black and white stripes
@@ -305,3 +582,15 @@ z:
     clue: It closes a jacket or a bag
   - answer: zigzag
     clue: A line that goes sharply one way, then the other
+  - answer: "zombie"
+    clue: "A walking monster that wants to eat brains"
+  - answer: "zucchini"
+    clue: "A long green vegetable, also called courgette"
+  - answer: "zookeeper"
+    clue: "A person whose job is to feed lions, monkeys and elephants"
+  - answer: "zip line"
+    also: ["zipline", "zip wire"]
+    clue: "You hang from a cable and slide down it over the trees"
+  - answer: "lizard"
+    contains: true
+    clue: "A small reptile that can lose its tail and grow it again"

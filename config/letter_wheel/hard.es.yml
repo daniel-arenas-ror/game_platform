@@ -12,6 +12,16 @@ a:
     clue: "Apellido del primer hombre que pisó la Luna, en 1969"
   - answer: "aorta"
     clue: "La arteria más grande del cuerpo humano"
+  - answer: "Argentina"
+    clue: "País donde nació el tango"
+  - answer: "Antártida"
+    clue: "El continente más frío, sin población permanente"
+  - answer: "álgebra"
+    clue: "Rama de las matemáticas que usa letras para números desconocidos"
+  - answer: "Arquímedes"
+    clue: "Inventor de la Antigüedad que, según se cuenta, gritó \"¡Eureka!\" en la bañera"
+  - answer: "Aquiles"
+    clue: "Héroe de la guerra de Troya cuyo único punto débil era el talón"
 b:
   - answer: "Beethoven"
     clue: "Compositor alemán que siguió componiendo tras quedarse sordo"
@@ -23,6 +33,19 @@ b:
     clue: "Ciudad dividida por un muro entre 1961 y 1989"
   - answer: "bronce"
     clue: "Aleación de cobre y estaño que da nombre a una edad de la historia"
+  - answer: "Bach"
+    also: ["johann sebastian bach"]
+    clue: "Compositor barroco alemán de los Conciertos de Brandeburgo"
+  - answer: "Buda"
+    also: ["siddhartha gautama"]
+    clue: "Maestro religioso cuyo título significa \"el despierto\""
+  - answer: "barómetro"
+    clue: "Instrumento que mide la presión del aire"
+  - answer: "Botticelli"
+    also: ["sandro botticelli"]
+    clue: "Pintor italiano de una diosa de pie sobre una concha"
+  - answer: "Bolivia"
+    clue: "País sin mar cuya sede de gobierno es La Paz"
 c:
   - answer: "Cleopatra"
     clue: "Última reina de la dinastía ptolemaica, aliada de Julio César y Marco Antonio"
@@ -36,6 +59,18 @@ c:
   - answer: "Cervantes"
     also: ["miguel de cervantes"]
     clue: "Autor del libro más famoso en lengua castellana, publicado en 1605"
+  - answer: "Curie"
+    also: ["marie curie"]
+    clue: "Apellido de la científica que descubrió el polonio en 1898"
+  - answer: "Confucio"
+    clue: "Filósofo chino cuyas enseñanzas reúnen las Analectas"
+  - answer: "Cuba"
+    clue: "País insular del Caribe cuya capital es La Habana"
+  - answer: "Chopin"
+    also: ["frederic chopin"]
+    clue: "Compositor polaco famoso por sus nocturnos para piano"
+  - answer: "clorofila"
+    clue: "Pigmento verde de las plantas que captura la luz"
 d:
   - answer: "Darwin"
     also: ["charles darwin"]
@@ -49,6 +84,18 @@ d:
     clue: "Río europeo que pasa por Viena, Budapest y Belgrado"
   - answer: "dinosaurio"
     clue: "Reptil gigante que se extinguió hace 66 millones de años"
+  - answer: "Dickens"
+    also: ["charles dickens"]
+    clue: "Autor inglés de Oliver Twist y Cuento de Navidad"
+  - answer: "Dublín"
+    clue: "Capital situada a orillas del río Liffey"
+  - answer: "Drácula"
+    also: ["conde drácula"]
+    clue: "Conde vampiro de una novela de Bram Stoker"
+  - answer: "Dinamarca"
+    clue: "País de Andersen y de la estatua de la Sirenita"
+  - answer: "democracia"
+    clue: "Forma de gobierno en la que el pueblo elige con su voto"
 e:
   - answer: "Einstein"
     also: ["albert einstein"]
@@ -62,6 +109,17 @@ e:
     clue: "Línea imaginaria que divide la Tierra en los hemisferios norte y sur"
   - answer: "Egipto"
     clue: "País de los faraones y la Esfinge"
+  - answer: "Edison"
+    also: ["thomas edison"]
+    clue: "Inventor estadounidense del fonógrafo, conocido también por su bombilla"
+  - answer: "eclipse"
+    clue: "Cuando la Luna tapa al Sol"
+  - answer: "Etiopía"
+    clue: "País africano cuya capital es Adís Abeba"
+  - answer: "erosión"
+    clue: "Desgaste lento del terreno por el viento y el agua"
+  - answer: "Escocia"
+    clue: "País de las gaitas, el kilt y el lago Ness"
 f:
   - answer: "fósil"
     clue: "Resto de un animal o planta antiguo conservado en la roca"
@@ -75,6 +133,18 @@ f:
     clue: "País donde empezó una famosa revolución en 1789"
   - answer: "Florencia"
     clue: "Ciudad italiana a orillas del Arno, hogar del David de Miguel Ángel"
+  - answer: "Fleming"
+    also: ["alexander fleming"]
+    clue: "Científico escocés que descubrió la penicilina"
+  - answer: "Freud"
+    also: ["sigmund freud"]
+    clue: "Austriaco fundador del psicoanálisis"
+  - answer: "Finlandia"
+    clue: "País nórdico famoso por sus miles de lagos y sus saunas"
+  - answer: "Fibonacci"
+    clue: "Matemático de la sucesión 1, 1, 2, 3, 5, 8, 13…"
+  - answer: "fotosíntesis"
+    clue: "Proceso con el que las plantas fabrican su alimento gracias a la luz"
 g:
   - answer: "Galileo"
     also: ["galileo galilei"]
@@ -88,6 +158,20 @@ g:
     clue: "Enorme río de hielo que avanza despacio por un valle"
   - answer: "Grecia"
     clue: "País de los filósofos Sócrates, Platón y Aristóteles"
+  - answer: "Gandhi"
+    also: ["mahatma gandhi"]
+    clue: "Líder de la protesta pacífica contra el dominio británico, llamado Mahatma"
+  - answer: "Ginebra"
+    clue: "Ciudad suiza donde se fundó la Cruz Roja"
+  - answer: "Gaudí"
+    also: ["antoni gaudí"]
+    clue: "Arquitecto que diseñó la Sagrada Familia"
+  - answer: "Goya"
+    also: ["francisco de goya", "francisco goya"]
+    clue: "Pintor de Los fusilamientos del 3 de mayo"
+  - answer: "García Márquez"
+    also: ["gabriel garcía márquez", "gabo"]
+    clue: "Escritor colombiano de Cien años de soledad"
 h:
   - answer: "hidrógeno"
     clue: "El elemento más ligero y abundante del universo, símbolo H"
@@ -100,6 +184,18 @@ h:
     clue: "Estado de EE. UU. formado por islas volcánicas en el Pacífico"
   - answer: "Homero"
     clue: "Poeta de la antigua Grecia al que se atribuyen la Ilíada y la Odisea"
+  - answer: "Hércules"
+    also: ["heracles"]
+    clue: "Héroe griego que completó doce trabajos"
+  - answer: "Hipócrates"
+    clue: "Médico de la Antigüedad que da nombre a un juramento"
+  - answer: "haiku"
+    also: ["haikú"]
+    clue: "Poema breve de 17 sílabas"
+  - answer: "Haití"
+    clue: "País que comparte isla con la República Dominicana"
+  - answer: "Hungría"
+    clue: "País del cubo de Rubik, cuya capital es Budapest"
 i:
   - answer: "incas"
     also: ["inca", "imperio inca"]
@@ -113,6 +209,16 @@ i:
     clue: "Isla chilena famosa por sus estatuas gigantes de piedra, los moáis"
   - answer: "imprenta"
     clue: "Máquina que permitió hacer muchas copias de un libro, inventada hacia 1450"
+  - answer: "Islandia"
+    clue: "País insular de géiseres cuya capital es Reikiavik"
+  - answer: "Irlanda"
+    clue: "Isla cuyo símbolo es el trébol"
+  - answer: "iris"
+    clue: "La parte de color del ojo"
+  - answer: "insulina"
+    clue: "Hormona que controla el azúcar en la sangre"
+  - answer: "isótopo"
+    clue: "Forma de un elemento con distinto número de partículas en su núcleo"
 j:
   - answer: "Júpiter"
     clue: "El planeta más grande del sistema solar"
@@ -125,6 +231,17 @@ j:
   - answer: "Juana de Arco"
     also: ["juana"]
     clue: "Heroína francesa que dirigió un ejército siendo adolescente"
+  - answer: "Jamaica"
+    clue: "Isla del Caribe donde nació el reggae"
+  - answer: "jade"
+    clue: "Piedra verde muy apreciada por los mayas y en la antigua China"
+  - answer: "jazz"
+    clue: "Estilo de música nacido en Nueva Orleans"
+  - answer: "Julio Verne"
+    also: ["verne"]
+    clue: "Autor de Veinte mil leguas de viaje submarino"
+  - answer: "Jordania"
+    clue: "País donde está la ciudad de Petra, tallada en la roca"
 k:
   - answer: "Kremlin"
     clue: "Fortaleza de Moscú, sede del gobierno"
@@ -139,6 +256,20 @@ k:
   - answer: "Kafka"
     also: ["franz kafka"]
     clue: "Escritor checo cuya novela empieza con un hombre convertido en insecto"
+  - answer: "Kilimanjaro"
+    also: ["monte kilimanjaro"]
+    clue: "La montaña más alta de África"
+  - answer: "Kabul"
+    clue: "Capital de Afganistán"
+  - answer: "Kant"
+    also: ["immanuel kant"]
+    clue: "Filósofo alemán, autor de la Crítica de la razón pura"
+  - answer: "Kazajistán"
+    also: ["kazajstán", "kazakhstan"]
+    clue: "El país sin salida al océano más extenso, cuya capital es Astaná"
+  - answer: "Kioto"
+    also: ["kyoto"]
+    clue: "Ciudad de templos que da nombre a un acuerdo sobre el clima de 1997"
 l:
   - answer: "Lincoln"
     also: ["abraham lincoln"]
@@ -152,6 +283,18 @@ l:
     clue: "Capital de Portugal"
   - answer: "laringe"
     clue: "Órgano de la garganta donde están las cuerdas vocales"
+  - answer: "litio"
+    clue: "El metal más ligero, usado en las baterías de los móviles"
+  - answer: "Lima"
+    clue: "Capital sudamericana fundada por Francisco Pizarro en 1535"
+  - answer: "latitud"
+    clue: "Distancia hacia el norte o el sur desde 0°, medida en grados"
+  - answer: "Lorca"
+    also: ["garcía lorca", "federico garcía lorca"]
+    clue: "Poeta granadino, autor de Bodas de sangre"
+  - answer: "Lutero"
+    also: ["martín lutero"]
+    clue: "Monje alemán cuyas 95 tesis iniciaron la Reforma"
 m:
   - answer: "Marte"
     clue: "El planeta rojo"
@@ -165,6 +308,18 @@ m:
   - answer: "México"
     also: ["mejico"]
     clue: "País donde los aztecas tuvieron su capital, Tenochtitlan"
+  - answer: "Mandela"
+    also: ["nelson mandela"]
+    clue: "Líder sudafricano que pasó 27 años en la cárcel y llegó a presidente"
+  - answer: "Madrid"
+    clue: "Ciudad de la Puerta del Sol y el parque del Retiro"
+  - answer: "Mercurio"
+    clue: "El planeta más cercano al Sol"
+  - answer: "Marruecos"
+    clue: "País del norte de África cuya capital es Rabat"
+  - answer: "Monet"
+    also: ["claude monet"]
+    clue: "Impresionista francés que pintó nenúfares"
 n:
   - answer: "Napoleón"
     also: ["napoleon bonaparte", "bonaparte"]
@@ -178,6 +333,19 @@ n:
   - answer: "Newton"
     also: ["isaac newton"]
     clue: "Científico inglés al que, según la leyenda, le cayó una manzana en la cabeza"
+  - answer: "Nefertiti"
+    clue: "Reina esposa de Akenatón, famosa por su busto pintado"
+  - answer: "Nobel"
+    also: ["alfred nobel"]
+    clue: "Inventor sueco de la dinamita que fundó unos premios famosos"
+  - answer: "neón"
+    clue: "Gas noble de símbolo Ne, usado en letreros luminosos"
+  - answer: "Niágara"
+    also: ["cataratas del niágara"]
+    clue: "Cataratas entre Canadá y Estados Unidos"
+  - answer: "Neruda"
+    also: ["pablo neruda"]
+    clue: "Poeta chileno de Veinte poemas de amor y una canción desesperada"
 ñ:
   - answer: "España"
     contains: true
@@ -194,6 +362,22 @@ n:
     also: ["año-luz"]
     contains: true
     clue: "Distancia que recorre la luz en doce meses"
+  - answer: "ñu"
+    clue: "Antílope africano que migra en enormes manadas por el Serengueti"
+  - answer: "Doñana"
+    contains: true
+    also: ["parque de doñana"]
+    clue: "Parque nacional andaluz, refugio del lince ibérico"
+  - answer: "Viña del Mar"
+    contains: true
+    clue: "Ciudad chilena famosa por su festival de la canción"
+  - answer: "Buñuel"
+    contains: true
+    also: ["luis buñuel"]
+    clue: "Director de cine aragonés de Un perro andaluz"
+  - answer: "El Señor de los Anillos"
+    contains: true
+    clue: "Obra de Tolkien con Frodo y Gandalf"
 o:
   - answer: "oxígeno"
     clue: "Gas que necesitamos para respirar, símbolo O"
@@ -207,6 +391,18 @@ o:
   - answer: "ozono"
     also: ["capa de ozono"]
     clue: "Capa de gas que nos protege de los rayos ultravioleta"
+  - answer: "Ottawa"
+    also: ["otawa"]
+    clue: "Capital de Canadá"
+  - answer: "Orwell"
+    also: ["george orwell"]
+    clue: "Autor inglés de 1984 y Rebelión en la granja"
+  - answer: "omnívoro"
+    clue: "Animal que come plantas y carne"
+  - answer: "Odín"
+    clue: "Dios principal de la mitología nórdica, al que le falta un ojo"
+  - answer: "obsidiana"
+    clue: "Vidrio volcánico negro que los aztecas usaban como cuchillo"
 p:
   - answer: "pirámide"
     clue: "Enorme tumba construida para los faraones"
@@ -220,6 +416,17 @@ p:
     clue: "Ciudad antigua sepultada por el Vesubio en el año 79"
   - answer: "Plutón"
     clue: "Antiguo noveno planeta, considerado planeta enano desde 2006"
+  - answer: "Pasteur"
+    also: ["louis pasteur"]
+    clue: "Científico francés que da nombre a calentar la leche para matar gérmenes"
+  - answer: "Perú"
+    clue: "País de las líneas de Nazca"
+  - answer: "Poseidón"
+    clue: "Dios griego del mar, con un tridente"
+  - answer: "Praga"
+    clue: "Capital de la República Checa"
+  - answer: "páncreas"
+    clue: "Glándula situada detrás del estómago que ayuda a la digestión"
 q:
   - answer: "Quebec"
     clue: "Provincia de Canadá donde se habla francés"
@@ -232,6 +439,17 @@ q:
   - answer: "Quijote"
     also: ["don quijote"]
     clue: "Caballero de La Mancha que luchaba contra molinos de viento"
+  - answer: "quechua"
+    clue: "Lengua indígena más hablada de los Andes"
+  - answer: "Quevedo"
+    also: ["francisco de quevedo"]
+    clue: "Escritor del Siglo de Oro, rival de Góngora"
+  - answer: "queratina"
+    clue: "Proteína del pelo y de las uñas"
+  - answer: "quark"
+    clue: "Partícula diminuta que forma los protones"
+  - answer: "quimera"
+    clue: "Monstruo mitológico con partes de león, cabra y serpiente"
 r:
   - answer: "Roma"
     clue: "Capital de un antiguo imperio, hogar del Coliseo"
@@ -243,6 +461,19 @@ r:
     clue: "Gran animal con uno o dos cuernos en la nariz"
   - answer: "Rusia"
     clue: "El país más grande del mundo"
+  - answer: "Rembrandt"
+    clue: "Pintor holandés de La ronda de noche"
+  - answer: "Rumania"
+    also: ["rumanía"]
+    clue: "País donde está Transilvania"
+  - answer: "retina"
+    clue: "Capa del fondo del ojo que capta la luz"
+  - answer: "Rodin"
+    also: ["auguste rodin"]
+    clue: "Escultor francés de El pensador"
+  - answer: "Ramsés"
+    also: ["ramsés ii"]
+    clue: "Nombre de once faraones; el segundo mandó construir Abu Simbel"
 s:
   - answer: "Saturno"
     clue: "Planeta famoso por sus anillos brillantes"
@@ -256,6 +487,19 @@ s:
     clue: "El desierto cálido más grande del mundo"
   - answer: "satélite"
     clue: "Cuerpo que gira alrededor de un planeta, como la Luna"
+  - answer: "Stonehenge"
+    clue: "Círculo prehistórico de piedras enormes en Inglaterra"
+  - answer: "Suecia"
+    clue: "País cuya capital es Estocolmo"
+  - answer: "Sídney"
+    also: ["sydney"]
+    clue: "Ciudad con una ópera famosa en forma de velas"
+  - answer: "Stradivarius"
+    also: ["stradivari"]
+    clue: "Violín muy valioso hecho en Cremona hacia 1700"
+  - answer: "Simón Bolívar"
+    also: ["bolívar"]
+    clue: "El Libertador, nacido en Caracas"
 t:
   - answer: "Tokio"
     also: ["tokyo"]
@@ -269,6 +513,19 @@ t:
   - answer: "tsunami"
     also: ["maremoto"]
     clue: "Ola gigante provocada por un terremoto"
+  - answer: "Tutankamón"
+    also: ["tutankamon", "tutankhamon"]
+    clue: "Faraón niño cuyo tesoro se halló en 1922"
+  - answer: "Tolstói"
+    also: ["tolstoi", "león tolstói", "tolstoy"]
+    clue: "Autor de Guerra y paz"
+  - answer: "Tchaikovski"
+    also: ["chaikovski", "tchaikovsky"]
+    clue: "Compositor de El lago de los cisnes y El cascanueces"
+  - answer: "Thor"
+    clue: "Dios nórdico del trueno, con un martillo"
+  - answer: "tundra"
+    clue: "Paisaje frío sin árboles, con musgos y el suelo helado"
 u:
   - answer: "Urano"
     clue: "Séptimo planeta desde el Sol, que gira de lado"
@@ -280,6 +537,18 @@ u:
     clue: "País que organizó y ganó el primer Mundial de fútbol, en 1930"
   - answer: "Uluru"
     clue: "Enorme roca roja en el centro de Australia"
+  - answer: "Uganda"
+    clue: "País africano cuya capital es Kampala"
+  - answer: "Ulises"
+    also: ["odiseo"]
+    clue: "Héroe que tardó diez años en volver a Ítaca"
+  - answer: "Unesco"
+    clue: "Organización que nombra el Patrimonio de la Humanidad"
+  - answer: "Urales"
+    also: ["montes urales"]
+    clue: "Montes que separan Europa de Asia"
+  - answer: "Uzbekistán"
+    clue: "País de la Ruta de la Seda donde está Samarcanda"
 v:
   - answer: "Venus"
     clue: "El planeta más caliente del sistema solar"
@@ -293,6 +562,20 @@ v:
   - answer: "Vaticano"
     also: ["ciudad del vaticano"]
     clue: "El país más pequeño del mundo, donde vive el Papa"
+  - answer: "Van Gogh"
+    also: ["vincent van gogh"]
+    clue: "Pintor de La noche estrellada y Los girasoles"
+  - answer: "Velázquez"
+    also: ["diego velázquez"]
+    clue: "Pintor de Las meninas"
+  - answer: "Vivaldi"
+    also: ["antonio vivaldi"]
+    clue: "Compositor de Las cuatro estaciones"
+  - answer: "Vietnam"
+    clue: "País cuya capital es Hanói"
+  - answer: "Versalles"
+    also: ["palacio de versalles"]
+    clue: "Palacio de Luis XIV con un Salón de los Espejos"
 w:
   - answer: "Washington"
     also: ["george washington"]
@@ -306,6 +589,20 @@ w:
     clue: "Apellido de los hermanos que hicieron el primer vuelo en avión a motor, en 1903"
   - answer: "Wall Street"
     clue: "Calle de Nueva York famosa por su bolsa de valores"
+  - answer: "Wagner"
+    also: ["richard wagner"]
+    clue: "Compositor alemán de El anillo del nibelungo"
+  - answer: "Warhol"
+    also: ["andy warhol"]
+    clue: "Artista pop que pintó latas de sopa"
+  - answer: "Wimbledon"
+    clue: "El torneo de tenis más antiguo, que se juega sobre hierba"
+  - answer: "wolframio"
+    also: ["tungsteno", "wolfram"]
+    clue: "Metal de símbolo W, usado en el filamento de las bombillas"
+  - answer: "Watt"
+    also: ["james watt"]
+    clue: "Inventor escocés que mejoró la máquina de vapor"
 x:
   - answer: "rayos X"
     also: ["radiografia"]
@@ -325,6 +622,20 @@ x:
     also: ["karl marx"]
     contains: true
     clue: "Filósofo alemán que escribió El capital"
+  - answer: "xenofobia"
+    clue: "Miedo u odio a los extranjeros"
+  - answer: "Oxford"
+    contains: true
+    clue: "La universidad más antigua de Inglaterra"
+  - answer: "hexágono"
+    contains: true
+    clue: "Figura de seis lados"
+  - answer: "galaxia"
+    contains: true
+    clue: "Enorme grupo de estrellas, como la Vía Láctea"
+  - answer: "Oaxaca"
+    contains: true
+    clue: "Ciudad y estado del mezcal, el mole negro y la zona arqueológica de Monte Albán"
 y:
   - answer: "yen"
     clue: "Moneda cuyo símbolo es ¥"
@@ -337,6 +648,17 @@ y:
     clue: "Península mexicana donde está Chichén Itzá"
   - answer: "yacimiento"
     clue: "Lugar donde los arqueólogos excavan restos antiguos"
+  - answer: "Yemen"
+    clue: "País de la península arábiga cuya capital es Saná"
+  - answer: "yodo"
+    clue: "Elemento de símbolo I, usado para desinfectar heridas"
+  - answer: "Yakarta"
+    also: ["jakarta"]
+    clue: "La mayor ciudad de Indonesia"
+  - answer: "Yugoslavia"
+    clue: "Antiguo país que incluía Serbia, Croacia y Eslovenia"
+  - answer: "Yellowstone"
+    clue: "El primer parque nacional del mundo, en Estados Unidos"
 z:
   - answer: "zinc"
     clue: "Metal de símbolo Zn usado para recubrir el acero"
@@ -349,3 +671,15 @@ z:
     clue: "País africano que comparte las cataratas Victoria con Zambia"
   - answer: "zigurat"
     clue: "Templo escalonado de la antigua Mesopotamia"
+  - answer: "Zúrich"
+    also: ["zurich"]
+    clue: "La ciudad más grande de Suiza"
+  - answer: "Zagreb"
+    clue: "Capital de Croacia"
+  - answer: "Zapata"
+    also: ["emiliano zapata"]
+    clue: "Héroe de la Revolución de 1910 cuyo lema fue \"Tierra y libertad\""
+  - answer: "zafiro"
+    clue: "Piedra preciosa de color azul"
+  - answer: "Zaragoza"
+    clue: "Ciudad de la basílica del Pilar, a orillas del Ebro"
