@@ -89,3 +89,93 @@
     - { text: "Dante Alighieri", correct: true }
     - { text: "Giovanni Boccaccio" }
     - { text: "Virgil" }
+
+- text: "Which puppet's nose grows when he tells a lie?"
+  topic: "Literature"
+  points: 100
+  answers:
+    - { text: "Tom Thumb" }
+    - { text: "Pinocchio", correct: true }
+    - { text: "Puss in Boots" }
+    - { text: "Peter Pan" }
+
+- text: "Who falls down a rabbit hole into Wonderland?"
+  topic: "Literature"
+  points: 200
+  answers:
+    - { text: "Alice", correct: true }
+    - { text: "Heidi" }
+    - { text: "Wendy" }
+    - { text: "Dorothy" }
+
+- text: "Who wrote the fairy tale 'The Little Mermaid'?"
+  topic: "Literature"
+  points: 300
+  answers:
+    - { text: "Lewis Carroll" }
+    - { text: "Hans Christian Andersen", correct: true }
+    - { text: "Charles Perrault" }
+    - { text: "Oscar Wilde" }
+
+- text: "Who wrote 'The Little Prince'?"
+  topic: "Literature"
+  points: 400
+  answers:
+    - { text: "Victor Hugo" }
+    - { text: "Alexandre Dumas" }
+    - { text: "Jules Verne" }
+    - { text: "Antoine de Saint-Exupéry", correct: true }
+
+- text: "Who wrote 'Dracula'?"
+  topic: "Literature"
+  points: 500
+  answers:
+    - { text: "Robert Louis Stevenson" }
+    - { text: "Mary Shelley" }
+    - { text: "Edgar Allan Poe" }
+    - { text: "Bram Stoker", correct: true }
+
+- text: "Who wrote 'Frankenstein'?"
+  topic: "Literature"
+  points: 600
+  answers:
+    - { text: "Mary Shelley", correct: true }
+    - { text: "Emily Brontë" }
+    - { text: "Virginia Woolf" }
+    - { text: "Jane Austen" }
+
+- text: "Who wrote '1984'?"
+  topic: "Literature"
+  points: 700
+  answers:
+    - { text: "Ray Bradbury" }
+    - { text: "H. G. Wells" }
+    - { text: "George Orwell", correct: true }
+    - { text: "Aldous Huxley" }
+
+- text: "Who wrote 'War and Peace'?"
+  topic: "Literature"
+  points: 800
+  answers:
+    - { text: "Nikolai Gogol" }
+    - { text: "Anton Chekhov" }
+    - { text: "Fyodor Dostoevsky" }
+    - { text: "Leo Tolstoy", correct: true }
+
+- text: "Who wrote 'Les Misérables'?"
+  topic: "Literature"
+  points: 900
+  answers:
+    - { text: "Honoré de Balzac" }
+    - { text: "Émile Zola" }
+    - { text: "Victor Hugo", correct: true }
+    - { text: "Gustave Flaubert" }
+
+- text: "Who wrote 'The Canterbury Tales'?"
+  topic: "Literature"
+  points: 1000
+  answers:
+    - { text: "Giovanni Boccaccio" }
+    - { text: "Geoffrey Chaucer", correct: true }
+    - { text: "Edmund Spenser" }
+    - { text: "John Milton" }

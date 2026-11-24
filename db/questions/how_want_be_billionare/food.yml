@@ -89,3 +89,93 @@
     - { text: "Mozzarella" }
     - { text: "Halloumi" }
     - { text: "Feta", correct: true }
+
+- text: "Which fruit is dried to make raisins?"
+  topic: "Food"
+  points: 100
+  answers:
+    - { text: "Figs" }
+    - { text: "Plums" }
+    - { text: "Grapes", correct: true }
+    - { text: "Apricots" }
+
+- text: "What is tofu made from?"
+  topic: "Food"
+  points: 200
+  answers:
+    - { text: "Milk" }
+    - { text: "Wheat" }
+    - { text: "Rice" }
+    - { text: "Soybeans", correct: true }
+
+- text: "What are French fries made from?"
+  topic: "Food"
+  points: 300
+  answers:
+    - { text: "Potatoes", correct: true }
+    - { text: "Carrots" }
+    - { text: "Corn" }
+    - { text: "Pumpkin" }
+
+- text: "Chocolate is made from the seeds of which plant?"
+  topic: "Food"
+  points: 400
+  answers:
+    - { text: "Cacao", correct: true }
+    - { text: "Vanilla" }
+    - { text: "Coffee" }
+    - { text: "Carob" }
+
+- text: "Kimchi is a traditional dish from which country?"
+  topic: "Food"
+  points: 500
+  answers:
+    - { text: "Thailand" }
+    - { text: "Japan" }
+    - { text: "Korea", correct: true }
+    - { text: "Vietnam" }
+
+- text: "Which nut is used to make traditional marzipan?"
+  topic: "Food"
+  points: 600
+  answers:
+    - { text: "Almond", correct: true }
+    - { text: "Cashew" }
+    - { text: "Hazelnut" }
+    - { text: "Walnut" }
+
+- text: "Which country does Gouda cheese come from?"
+  topic: "Food"
+  points: 700
+  answers:
+    - { text: "Netherlands", correct: true }
+    - { text: "France" }
+    - { text: "Denmark" }
+    - { text: "Switzerland" }
+
+- text: "What gives turmeric its yellow colour?"
+  topic: "Food"
+  points: 800
+  answers:
+    - { text: "Curcumin", correct: true }
+    - { text: "Saffron" }
+    - { text: "Chlorophyll" }
+    - { text: "Carotene" }
+
+- text: "Ceviche is usually 'cooked' with which ingredient?"
+  topic: "Food"
+  points: 900
+  answers:
+    - { text: "Lime or lemon juice", correct: true }
+    - { text: "Vinegar" }
+    - { text: "Soy sauce" }
+    - { text: "Boiling oil" }
+
+- text: "In which region of Italy is the city of Bologna, home of ragù alla bolognese?"
+  topic: "Food"
+  points: 1000
+  answers:
+    - { text: "Emilia-Romagna", correct: true }
+    - { text: "Tuscany" }
+    - { text: "Sicily" }
+    - { text: "Lombardy" }

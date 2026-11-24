@@ -89,3 +89,93 @@
     - { text: "Caspian Sea" }
     - { text: "Lake Tanganyika" }
     - { text: "Lake Baikal", correct: true }
+
+- text: "What is the capital of France?"
+  topic: "Geography"
+  points: 100
+  answers:
+    - { text: "Marseille" }
+    - { text: "Lyon" }
+    - { text: "Nice" }
+    - { text: "Paris", correct: true }
+
+- text: "Which is the largest ocean?"
+  topic: "Geography"
+  points: 200
+  answers:
+    - { text: "Pacific", correct: true }
+    - { text: "Indian" }
+    - { text: "Atlantic" }
+    - { text: "Arctic" }
+
+- text: "Which country is shaped like a boot?"
+  topic: "Geography"
+  points: 300
+  answers:
+    - { text: "Greece" }
+    - { text: "Norway" }
+    - { text: "Portugal" }
+    - { text: "Italy", correct: true }
+
+- text: "What is the largest country in the world by area?"
+  topic: "Geography"
+  points: 400
+  answers:
+    - { text: "China" }
+    - { text: "Canada" }
+    - { text: "United States" }
+    - { text: "Russia", correct: true }
+
+- text: "What is the capital of Australia?"
+  topic: "Geography"
+  points: 500
+  answers:
+    - { text: "Sydney" }
+    - { text: "Melbourne" }
+    - { text: "Perth" }
+    - { text: "Canberra", correct: true }
+
+- text: "Which river flows through Budapest?"
+  topic: "Geography"
+  points: 600
+  answers:
+    - { text: "Rhine" }
+    - { text: "Seine" }
+    - { text: "Danube", correct: true }
+    - { text: "Elbe" }
+
+- text: "In which country is the Angkor Wat temple?"
+  topic: "Geography"
+  points: 700
+  answers:
+    - { text: "Cambodia", correct: true }
+    - { text: "Thailand" }
+    - { text: "Myanmar" }
+    - { text: "Laos" }
+
+- text: "What is the capital of Turkey?"
+  topic: "Geography"
+  points: 800
+  answers:
+    - { text: "Izmir" }
+    - { text: "Ankara", correct: true }
+    - { text: "Istanbul" }
+    - { text: "Antalya" }
+
+- text: "Which strait separates Spain from Morocco?"
+  topic: "Geography"
+  points: 900
+  answers:
+    - { text: "Hormuz" }
+    - { text: "Gibraltar", correct: true }
+    - { text: "Bosphorus" }
+    - { text: "Magellan" }
+
+- text: "What is the highest mountain in South America?"
+  topic: "Geography"
+  points: 1000
+  answers:
+    - { text: "Huascarán" }
+    - { text: "Cotopaxi" }
+    - { text: "Chimborazo" }
+    - { text: "Aconcagua", correct: true }

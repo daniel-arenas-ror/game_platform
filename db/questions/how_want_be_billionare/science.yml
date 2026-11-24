@@ -89,3 +89,93 @@
     - { text: "1.60 × 10⁻¹⁹" }
     - { text: "6.022 × 10²³", correct: true }
     - { text: "9.81 × 10²" }
+
+- text: "Which planet is known as the Red Planet?"
+  topic: "Astronomy"
+  points: 100
+  answers:
+    - { text: "Saturn" }
+    - { text: "Mars", correct: true }
+    - { text: "Jupiter" }
+    - { text: "Venus" }
+
+- text: "At what temperature does water freeze, in degrees Celsius?"
+  topic: "Chemistry"
+  points: 200
+  answers:
+    - { text: "10" }
+    - { text: "32" }
+    - { text: "0", correct: true }
+    - { text: "-10" }
+
+- text: "Which planet is the closest to the Sun?"
+  topic: "Astronomy"
+  points: 300
+  answers:
+    - { text: "Venus" }
+    - { text: "Earth" }
+    - { text: "Mercury", correct: true }
+    - { text: "Mars" }
+
+- text: "What is the chemical symbol for gold?"
+  topic: "Chemistry"
+  points: 400
+  answers:
+    - { text: "Go" }
+    - { text: "Au", correct: true }
+    - { text: "Ag" }
+    - { text: "Fe" }
+
+- text: "What instrument measures temperature?"
+  topic: "Physics"
+  points: 500
+  answers:
+    - { text: "Speedometer" }
+    - { text: "Hygrometer" }
+    - { text: "Thermometer", correct: true }
+    - { text: "Barometer" }
+
+- text: "What is the most abundant element in the universe?"
+  topic: "Chemistry"
+  points: 600
+  answers:
+    - { text: "Helium" }
+    - { text: "Hydrogen", correct: true }
+    - { text: "Oxygen" }
+    - { text: "Carbon" }
+
+- text: "Who developed the theory of relativity?"
+  topic: "Physics"
+  points: 700
+  answers:
+    - { text: "Max Planck" }
+    - { text: "Galileo Galilei" }
+    - { text: "Niels Bohr" }
+    - { text: "Albert Einstein", correct: true }
+
+- text: "What is table salt made of?"
+  topic: "Chemistry"
+  points: 800
+  answers:
+    - { text: "Calcium and oxygen" }
+    - { text: "Sodium and carbon" }
+    - { text: "Potassium and iodine" }
+    - { text: "Sodium and chlorine", correct: true }
+
+- text: "Which is the largest moon in the Solar System?"
+  topic: "Astronomy"
+  points: 900
+  answers:
+    - { text: "Titan" }
+    - { text: "Europa" }
+    - { text: "The Moon" }
+    - { text: "Ganymede", correct: true }
+
+- text: "Which subatomic particle was discovered by James Chadwick in 1932?"
+  topic: "Physics"
+  points: 1000
+  answers:
+    - { text: "Proton" }
+    - { text: "Photon" }
+    - { text: "Electron" }
+    - { text: "Neutron", correct: true }

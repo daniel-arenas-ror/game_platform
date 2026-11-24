@@ -89,3 +89,93 @@
     - { text: "5" }
     - { text: "3" }
     - { text: "7" }
+
+- text: "How many players does a basketball team have on the court?"
+  topic: "Sports"
+  points: 100
+  answers:
+    - { text: "6" }
+    - { text: "11" }
+    - { text: "7" }
+    - { text: "5", correct: true }
+
+- text: "In which sport do players use a racket and a shuttlecock?"
+  topic: "Sports"
+  points: 200
+  answers:
+    - { text: "Badminton", correct: true }
+    - { text: "Squash" }
+    - { text: "Tennis" }
+    - { text: "Table tennis" }
+
+- text: "How many rings are there in the Olympic symbol?"
+  topic: "Sports"
+  points: 300
+  answers:
+    - { text: "7" }
+    - { text: "6" }
+    - { text: "4" }
+    - { text: "5", correct: true }
+
+- text: "In which country did judo begin?"
+  topic: "Sports"
+  points: 400
+  answers:
+    - { text: "China" }
+    - { text: "Brazil" }
+    - { text: "Japan", correct: true }
+    - { text: "South Korea" }
+
+- text: "How long is a regulation soccer match, without extra time?"
+  topic: "Sports"
+  points: 500
+  answers:
+    - { text: "100 minutes" }
+    - { text: "60 minutes" }
+    - { text: "80 minutes" }
+    - { text: "90 minutes", correct: true }
+
+- text: "What colour jersey does the leader of the Tour de France wear?"
+  topic: "Sports"
+  points: 600
+  answers:
+    - { text: "Yellow", correct: true }
+    - { text: "Pink" }
+    - { text: "Green" }
+    - { text: "White" }
+
+- text: "Which country won the 2022 FIFA World Cup?"
+  topic: "Sports"
+  points: 700
+  answers:
+    - { text: "Brazil" }
+    - { text: "Argentina", correct: true }
+    - { text: "Croatia" }
+    - { text: "France" }
+
+- text: "How many players does a volleyball team have on the court?"
+  topic: "Sports"
+  points: 800
+  answers:
+    - { text: "7" }
+    - { text: "5" }
+    - { text: "8" }
+    - { text: "6", correct: true }
+
+- text: "In bowling, what is the maximum score in a game?"
+  topic: "Sports"
+  points: 900
+  answers:
+    - { text: "250" }
+    - { text: "200" }
+    - { text: "300", correct: true }
+    - { text: "400" }
+
+- text: "In athletics, how many events are there in a decathlon?"
+  topic: "Sports"
+  points: 1000
+  answers:
+    - { text: "7" }
+    - { text: "10", correct: true }
+    - { text: "12" }
+    - { text: "8" }

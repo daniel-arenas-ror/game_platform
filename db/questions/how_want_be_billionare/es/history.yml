@@ -89,3 +89,93 @@
     - { text: "Paz de Westfalia", correct: true }
     - { text: "Tratado de Utrecht" }
     - { text: "Tratado de Tordesillas" }
+
+- text: "¿Quién fue el primer presidente de Estados Unidos?"
+  topic: "Historia"
+  points: 100
+  answers:
+    - { text: "George Washington", correct: true }
+    - { text: "Abraham Lincoln" }
+    - { text: "John Adams" }
+    - { text: "Thomas Jefferson" }
+
+- text: "¿Qué pueblo antiguo construyó las pirámides de Guiza?"
+  topic: "Historia"
+  points: 200
+  answers:
+    - { text: "Persas" }
+    - { text: "Egipcios", correct: true }
+    - { text: "Romanos" }
+    - { text: "Griegos" }
+
+- text: "¿En qué año llegó Cristóbal Colón a América por primera vez?"
+  topic: "Historia"
+  points: 300
+  answers:
+    - { text: "1453" }
+    - { text: "1492", correct: true }
+    - { text: "1512" }
+    - { text: "1588" }
+
+- text: "¿Qué volcán destruyó Pompeya?"
+  topic: "Historia"
+  points: 400
+  answers:
+    - { text: "Stromboli" }
+    - { text: "Vesubio", correct: true }
+    - { text: "Etna" }
+    - { text: "Santorini" }
+
+- text: "¿En qué año empezó la Primera Guerra Mundial?"
+  topic: "Historia"
+  points: 500
+  answers:
+    - { text: "1918" }
+    - { text: "1916" }
+    - { text: "1912" }
+    - { text: "1914", correct: true }
+
+- text: "¿Qué reina de Egipto fue aliada de Marco Antonio?"
+  topic: "Historia"
+  points: 600
+  answers:
+    - { text: "Nefertari" }
+    - { text: "Cleopatra", correct: true }
+    - { text: "Hatshepsut" }
+    - { text: "Nefertiti" }
+
+- text: "¿Cuál era la capital del Imperio azteca?"
+  topic: "Historia"
+  points: 700
+  answers:
+    - { text: "Chichén Itzá" }
+    - { text: "Teotihuacán" }
+    - { text: "Cuzco" }
+    - { text: "Tenochtitlan", correct: true }
+
+- text: "¿Qué rey inglés selló la Carta Magna en 1215?"
+  topic: "Historia"
+  points: 800
+  answers:
+    - { text: "Ricardo I" }
+    - { text: "Eduardo I" }
+    - { text: "Juan", correct: true }
+    - { text: "Enrique VIII" }
+
+- text: "¿Quién comandó la expedición que dio la primera vuelta al mundo, pero murió antes del final?"
+  topic: "Historia"
+  points: 900
+  answers:
+    - { text: "James Cook" }
+    - { text: "Vasco da Gama" }
+    - { text: "Francis Drake" }
+    - { text: "Fernando de Magallanes", correct: true }
+
+- text: "¿En qué año cayó Constantinopla ante los otomanos?"
+  topic: "Historia"
+  points: 1000
+  answers:
+    - { text: "1204" }
+    - { text: "1453", correct: true }
+    - { text: "1529" }
+    - { text: "1492" }

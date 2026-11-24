@@ -89,3 +89,93 @@
     - { text: "Lineal B" }
     - { text: "Glifos mayas" }
     - { text: "Cuneiforme" }
+
+- text: "¿Qué criatura es un caballo con un cuerno en la frente?"
+  topic: "Mitología"
+  points: 100
+  answers:
+    - { text: "Unicornio", correct: true }
+    - { text: "Minotauro" }
+    - { text: "Pegaso" }
+    - { text: "Centauro" }
+
+- text: "¿Qué significa la palabra francesa 'bonjour'?"
+  topic: "Lenguaje"
+  points: 200
+  answers:
+    - { text: "Adiós" }
+    - { text: "Por favor" }
+    - { text: "Buenos días", correct: true }
+    - { text: "Gracias" }
+
+- text: "¿Quién es el dios griego del mar?"
+  topic: "Mitología"
+  points: 300
+  answers:
+    - { text: "Apolo" }
+    - { text: "Hades" }
+    - { text: "Poseidón", correct: true }
+    - { text: "Hermes" }
+
+- text: "¿Cuál es el idioma principal de Brasil?"
+  topic: "Lenguaje"
+  points: 400
+  answers:
+    - { text: "Portugués", correct: true }
+    - { text: "Español" }
+    - { text: "Italiano" }
+    - { text: "Francés" }
+
+- text: "¿Qué monstruo tenía serpientes en lugar de pelo?"
+  topic: "Mitología"
+  points: 500
+  answers:
+    - { text: "Medusa", correct: true }
+    - { text: "Escila" }
+    - { text: "La Esfinge" }
+    - { text: "La Hidra" }
+
+- text: "¿Qué criatura vivía en el laberinto de Creta?"
+  topic: "Mitología"
+  points: 600
+  answers:
+    - { text: "El minotauro", correct: true }
+    - { text: "Cerbero" }
+    - { text: "El cíclope" }
+    - { text: "La quimera" }
+
+- text: "¿Quién es la diosa romana del amor?"
+  topic: "Mitología"
+  points: 700
+  answers:
+    - { text: "Minerva" }
+    - { text: "Diana" }
+    - { text: "Venus", correct: true }
+    - { text: "Juno" }
+
+- text: "¿Cuál es la primera letra del alfabeto griego?"
+  topic: "Lenguaje"
+  points: 800
+  answers:
+    - { text: "Beta" }
+    - { text: "Alfa", correct: true }
+    - { text: "Gamma" }
+    - { text: "Omega" }
+
+- text: "En la mitología nórdica, ¿cómo se llama el salón donde los guerreros caídos festejan con Odín?"
+  topic: "Mitología"
+  points: 900
+  answers:
+    - { text: "Valhalla", correct: true }
+    - { text: "Midgard" }
+    - { text: "Helheim" }
+    - { text: "Asgard" }
+
+- text: "¿Cuál de estos idiomas no es indoeuropeo?"
+  topic: "Lenguaje"
+  points: 1000
+  answers:
+    - { text: "Polaco" }
+    - { text: "Húngaro", correct: true }
+    - { text: "Persa" }
+    - { text: "Griego" }

@@ -89,3 +89,93 @@
     - { text: "Mozzarella" }
     - { text: "Halloumi" }
     - { text: "Feta", correct: true }
+
+- text: "¿Qué fruta se seca para hacer pasas?"
+  topic: "Comida"
+  points: 100
+  answers:
+    - { text: "Higos" }
+    - { text: "Ciruelas" }
+    - { text: "Uvas", correct: true }
+    - { text: "Albaricoques" }
+
+- text: "¿De qué está hecho el tofu?"
+  topic: "Comida"
+  points: 200
+  answers:
+    - { text: "Leche" }
+    - { text: "Trigo" }
+    - { text: "Arroz" }
+    - { text: "Soja", correct: true }
+
+- text: "¿Con qué se hacen las papas fritas a la francesa?"
+  topic: "Comida"
+  points: 300
+  answers:
+    - { text: "Papas (patatas)", correct: true }
+    - { text: "Zanahorias" }
+    - { text: "Maíz" }
+    - { text: "Calabaza" }
+
+- text: "¿De las semillas de qué planta se hace el chocolate?"
+  topic: "Comida"
+  points: 400
+  answers:
+    - { text: "Cacao", correct: true }
+    - { text: "Vainilla" }
+    - { text: "Café" }
+    - { text: "Algarrobo" }
+
+- text: "¿De qué país es tradicional el kimchi?"
+  topic: "Comida"
+  points: 500
+  answers:
+    - { text: "Tailandia" }
+    - { text: "Japón" }
+    - { text: "Corea", correct: true }
+    - { text: "Vietnam" }
+
+- text: "¿Con qué fruto seco se hace el mazapán tradicional?"
+  topic: "Comida"
+  points: 600
+  answers:
+    - { text: "Almendra", correct: true }
+    - { text: "Anacardo" }
+    - { text: "Avellana" }
+    - { text: "Nuez" }
+
+- text: "¿De qué país es el queso Gouda?"
+  topic: "Comida"
+  points: 700
+  answers:
+    - { text: "Países Bajos", correct: true }
+    - { text: "Francia" }
+    - { text: "Dinamarca" }
+    - { text: "Suiza" }
+
+- text: "¿Qué sustancia da a la cúrcuma su color amarillo?"
+  topic: "Comida"
+  points: 800
+  answers:
+    - { text: "Curcumina", correct: true }
+    - { text: "Azafrán" }
+    - { text: "Clorofila" }
+    - { text: "Caroteno" }
+
+- text: "¿Con qué ingrediente se 'cocina' normalmente el ceviche?"
+  topic: "Comida"
+  points: 900
+  answers:
+    - { text: "Jugo de limón", correct: true }
+    - { text: "Vinagre" }
+    - { text: "Salsa de soja" }
+    - { text: "Aceite hirviendo" }
+
+- text: "¿En qué región de Italia está Bolonia, la ciudad del ragú a la boloñesa?"
+  topic: "Comida"
+  points: 1000
+  answers:
+    - { text: "Emilia-Romaña", correct: true }
+    - { text: "Toscana" }
+    - { text: "Sicilia" }
+    - { text: "Lombardía" }

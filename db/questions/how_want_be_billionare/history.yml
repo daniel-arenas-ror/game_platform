@@ -89,3 +89,93 @@
     - { text: "Peace of Westphalia", correct: true }
     - { text: "Treaty of Utrecht" }
     - { text: "Treaty of Tordesillas" }
+
+- text: "Who was the first president of the United States?"
+  topic: "History"
+  points: 100
+  answers:
+    - { text: "George Washington", correct: true }
+    - { text: "Abraham Lincoln" }
+    - { text: "John Adams" }
+    - { text: "Thomas Jefferson" }
+
+- text: "Which ancient people built the pyramids of Giza?"
+  topic: "History"
+  points: 200
+  answers:
+    - { text: "Persians" }
+    - { text: "Egyptians", correct: true }
+    - { text: "Romans" }
+    - { text: "Greeks" }
+
+- text: "In which year did Christopher Columbus first reach the Americas?"
+  topic: "History"
+  points: 300
+  answers:
+    - { text: "1453" }
+    - { text: "1492", correct: true }
+    - { text: "1512" }
+    - { text: "1588" }
+
+- text: "Which volcano destroyed Pompeii?"
+  topic: "History"
+  points: 400
+  answers:
+    - { text: "Stromboli" }
+    - { text: "Vesuvius", correct: true }
+    - { text: "Etna" }
+    - { text: "Santorini" }
+
+- text: "In which year did World War I begin?"
+  topic: "History"
+  points: 500
+  answers:
+    - { text: "1918" }
+    - { text: "1916" }
+    - { text: "1912" }
+    - { text: "1914", correct: true }
+
+- text: "Who was the queen of Egypt allied with Mark Antony?"
+  topic: "History"
+  points: 600
+  answers:
+    - { text: "Nefertari" }
+    - { text: "Cleopatra", correct: true }
+    - { text: "Hatshepsut" }
+    - { text: "Nefertiti" }
+
+- text: "What was the capital of the Aztec Empire?"
+  topic: "History"
+  points: 700
+  answers:
+    - { text: "Chichén Itzá" }
+    - { text: "Teotihuacan" }
+    - { text: "Cusco" }
+    - { text: "Tenochtitlan", correct: true }
+
+- text: "Which English king sealed the Magna Carta in 1215?"
+  topic: "History"
+  points: 800
+  answers:
+    - { text: "Richard I" }
+    - { text: "Edward I" }
+    - { text: "John", correct: true }
+    - { text: "Henry VIII" }
+
+- text: "Who led the first expedition to sail around the world but died before the end?"
+  topic: "History"
+  points: 900
+  answers:
+    - { text: "James Cook" }
+    - { text: "Vasco da Gama" }
+    - { text: "Francis Drake" }
+    - { text: "Ferdinand Magellan", correct: true }
+
+- text: "In which year did Constantinople fall to the Ottomans?"
+  topic: "History"
+  points: 1000
+  answers:
+    - { text: "1204" }
+    - { text: "1453", correct: true }
+    - { text: "1529" }
+    - { text: "1492" }

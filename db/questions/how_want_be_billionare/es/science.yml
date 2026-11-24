@@ -89,3 +89,93 @@
     - { text: "1,60 × 10⁻¹⁹" }
     - { text: "6,022 × 10²³", correct: true }
     - { text: "9,81 × 10²" }
+
+- text: "¿Qué planeta se conoce como el planeta rojo?"
+  topic: "Astronomía"
+  points: 100
+  answers:
+    - { text: "Saturno" }
+    - { text: "Marte", correct: true }
+    - { text: "Júpiter" }
+    - { text: "Venus" }
+
+- text: "¿A cuántos grados Celsius se congela el agua?"
+  topic: "Química"
+  points: 200
+  answers:
+    - { text: "10" }
+    - { text: "32" }
+    - { text: "0", correct: true }
+    - { text: "-10" }
+
+- text: "¿Qué planeta está más cerca del Sol?"
+  topic: "Astronomía"
+  points: 300
+  answers:
+    - { text: "Venus" }
+    - { text: "Tierra" }
+    - { text: "Mercurio", correct: true }
+    - { text: "Marte" }
+
+- text: "¿Cuál es el símbolo químico del oro?"
+  topic: "Química"
+  points: 400
+  answers:
+    - { text: "Or" }
+    - { text: "Au", correct: true }
+    - { text: "Ag" }
+    - { text: "Fe" }
+
+- text: "¿Qué instrumento mide la temperatura?"
+  topic: "Física"
+  points: 500
+  answers:
+    - { text: "Velocímetro" }
+    - { text: "Higrómetro" }
+    - { text: "Termómetro", correct: true }
+    - { text: "Barómetro" }
+
+- text: "¿Cuál es el elemento más abundante del universo?"
+  topic: "Química"
+  points: 600
+  answers:
+    - { text: "Helio" }
+    - { text: "Hidrógeno", correct: true }
+    - { text: "Oxígeno" }
+    - { text: "Carbono" }
+
+- text: "¿Quién desarrolló la teoría de la relatividad?"
+  topic: "Física"
+  points: 700
+  answers:
+    - { text: "Max Planck" }
+    - { text: "Galileo Galilei" }
+    - { text: "Niels Bohr" }
+    - { text: "Albert Einstein", correct: true }
+
+- text: "¿De qué está compuesta la sal de mesa?"
+  topic: "Química"
+  points: 800
+  answers:
+    - { text: "Calcio y oxígeno" }
+    - { text: "Sodio y carbono" }
+    - { text: "Potasio y yodo" }
+    - { text: "Sodio y cloro", correct: true }
+
+- text: "¿Cuál es la luna más grande del sistema solar?"
+  topic: "Astronomía"
+  points: 900
+  answers:
+    - { text: "Titán" }
+    - { text: "Europa" }
+    - { text: "La Luna" }
+    - { text: "Ganímedes", correct: true }
+
+- text: "¿Qué partícula subatómica descubrió James Chadwick en 1932?"
+  topic: "Física"
+  points: 1000
+  answers:
+    - { text: "Protón" }
+    - { text: "Fotón" }
+    - { text: "Electrón" }
+    - { text: "Neutrón", correct: true }

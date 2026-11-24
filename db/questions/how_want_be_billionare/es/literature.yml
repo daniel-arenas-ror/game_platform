@@ -89,3 +89,93 @@
     - { text: "Dante Alighieri", correct: true }
     - { text: "Giovanni Boccaccio" }
     - { text: "Virgilio" }
+
+- text: "¿A qué muñeco le crece la nariz cuando miente?"
+  topic: "Literatura"
+  points: 100
+  answers:
+    - { text: "Pulgarcito" }
+    - { text: "Pinocho", correct: true }
+    - { text: "El gato con botas" }
+    - { text: "Peter Pan" }
+
+- text: "¿Quién cae por una madriguera al País de las Maravillas?"
+  topic: "Literatura"
+  points: 200
+  answers:
+    - { text: "Alicia", correct: true }
+    - { text: "Heidi" }
+    - { text: "Wendy" }
+    - { text: "Dorothy" }
+
+- text: "¿Quién escribió el cuento 'La sirenita'?"
+  topic: "Literatura"
+  points: 300
+  answers:
+    - { text: "Lewis Carroll" }
+    - { text: "Hans Christian Andersen", correct: true }
+    - { text: "Charles Perrault" }
+    - { text: "Oscar Wilde" }
+
+- text: "¿Quién escribió 'El principito'?"
+  topic: "Literatura"
+  points: 400
+  answers:
+    - { text: "Victor Hugo" }
+    - { text: "Alexandre Dumas" }
+    - { text: "Julio Verne" }
+    - { text: "Antoine de Saint-Exupéry", correct: true }
+
+- text: "¿Quién escribió 'Drácula'?"
+  topic: "Literatura"
+  points: 500
+  answers:
+    - { text: "Robert Louis Stevenson" }
+    - { text: "Mary Shelley" }
+    - { text: "Edgar Allan Poe" }
+    - { text: "Bram Stoker", correct: true }
+
+- text: "¿Quién escribió 'Frankenstein'?"
+  topic: "Literatura"
+  points: 600
+  answers:
+    - { text: "Mary Shelley", correct: true }
+    - { text: "Emily Brontë" }
+    - { text: "Virginia Woolf" }
+    - { text: "Jane Austen" }
+
+- text: "¿Quién escribió '1984'?"
+  topic: "Literatura"
+  points: 700
+  answers:
+    - { text: "Ray Bradbury" }
+    - { text: "H. G. Wells" }
+    - { text: "George Orwell", correct: true }
+    - { text: "Aldous Huxley" }
+
+- text: "¿Quién escribió 'Guerra y paz'?"
+  topic: "Literatura"
+  points: 800
+  answers:
+    - { text: "Nikolái Gógol" }
+    - { text: "Antón Chéjov" }
+    - { text: "Fiódor Dostoyevski" }
+    - { text: "León Tolstói", correct: true }
+
+- text: "¿Quién escribió 'Los miserables'?"
+  topic: "Literatura"
+  points: 900
+  answers:
+    - { text: "Honoré de Balzac" }
+    - { text: "Émile Zola" }
+    - { text: "Victor Hugo", correct: true }
+    - { text: "Gustave Flaubert" }
+
+- text: "¿Quién escribió 'Los cuentos de Canterbury'?"
+  topic: "Literatura"
+  points: 1000
+  answers:
+    - { text: "Giovanni Boccaccio" }
+    - { text: "Geoffrey Chaucer", correct: true }
+    - { text: "Edmund Spenser" }
+    - { text: "John Milton" }

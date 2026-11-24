@@ -89,3 +89,93 @@
     - { text: "James Watson" }
     - { text: "Gregor Mendel", correct: true }
     - { text: "Louis Pasteur" }
+
+- text: "How many legs does an insect have?"
+  topic: "Biology"
+  points: 100
+  answers:
+    - { text: "8" }
+    - { text: "6", correct: true }
+    - { text: "4" }
+    - { text: "10" }
+
+- text: "What is a baby frog called?"
+  topic: "Biology"
+  points: 200
+  answers:
+    - { text: "Chick" }
+    - { text: "Larva" }
+    - { text: "Tadpole", correct: true }
+    - { text: "Caterpillar" }
+
+- text: "Which is the tallest living land animal?"
+  topic: "Biology"
+  points: 300
+  answers:
+    - { text: "African elephant" }
+    - { text: "Giraffe", correct: true }
+    - { text: "Camel" }
+    - { text: "Ostrich" }
+
+- text: "How many hearts does an octopus have?"
+  topic: "Biology"
+  points: 400
+  answers:
+    - { text: "3", correct: true }
+    - { text: "8" }
+    - { text: "1" }
+    - { text: "2" }
+
+- text: "What is the largest organ of the human body?"
+  topic: "Biology"
+  points: 500
+  answers:
+    - { text: "The brain" }
+    - { text: "The liver" }
+    - { text: "The skin", correct: true }
+    - { text: "The lungs" }
+
+- text: "Which part of the blood carries oxygen?"
+  topic: "Biology"
+  points: 600
+  answers:
+    - { text: "Platelets" }
+    - { text: "Antibodies" }
+    - { text: "White blood cells" }
+    - { text: "Red blood cells", correct: true }
+
+- text: "Which of these mammals lays eggs?"
+  topic: "Biology"
+  points: 700
+  answers:
+    - { text: "Dolphin" }
+    - { text: "Kangaroo" }
+    - { text: "Bat" }
+    - { text: "Platypus", correct: true }
+
+- text: "How many chromosomes does a typical human body cell have?"
+  topic: "Biology"
+  points: 800
+  answers:
+    - { text: "48" }
+    - { text: "44" }
+    - { text: "46", correct: true }
+    - { text: "23" }
+
+- text: "Where in the human body is the smallest bone, the stapes?"
+  topic: "Biology"
+  points: 900
+  answers:
+    - { text: "The foot" }
+    - { text: "The nose" }
+    - { text: "The hand" }
+    - { text: "The ear", correct: true }
+
+- text: "Which organ produces insulin?"
+  topic: "Biology"
+  points: 1000
+  answers:
+    - { text: "Kidney" }
+    - { text: "Liver" }
+    - { text: "Pancreas", correct: true }
+    - { text: "Spleen" }

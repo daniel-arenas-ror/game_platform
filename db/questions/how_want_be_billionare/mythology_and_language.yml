@@ -89,3 +89,93 @@
     - { text: "Linear B" }
     - { text: "Maya glyphs" }
     - { text: "Cuneiform" }
+
+- text: "Which creature is a horse with a horn on its forehead?"
+  topic: "Mythology"
+  points: 100
+  answers:
+    - { text: "Unicorn", correct: true }
+    - { text: "Minotaur" }
+    - { text: "Pegasus" }
+    - { text: "Centaur" }
+
+- text: "What does the French word 'bonjour' mean?"
+  topic: "Language"
+  points: 200
+  answers:
+    - { text: "Goodbye" }
+    - { text: "Please" }
+    - { text: "Good day", correct: true }
+    - { text: "Thank you" }
+
+- text: "Who is the Greek god of the sea?"
+  topic: "Mythology"
+  points: 300
+  answers:
+    - { text: "Apollo" }
+    - { text: "Hades" }
+    - { text: "Poseidon", correct: true }
+    - { text: "Hermes" }
+
+- text: "Which is the main language spoken in Brazil?"
+  topic: "Language"
+  points: 400
+  answers:
+    - { text: "Portuguese", correct: true }
+    - { text: "Spanish" }
+    - { text: "Italian" }
+    - { text: "French" }
+
+- text: "Which monster had snakes for hair?"
+  topic: "Mythology"
+  points: 500
+  answers:
+    - { text: "Medusa", correct: true }
+    - { text: "Scylla" }
+    - { text: "The Sphinx" }
+    - { text: "The Hydra" }
+
+- text: "Which creature lived in the labyrinth of Crete?"
+  topic: "Mythology"
+  points: 600
+  answers:
+    - { text: "The Minotaur", correct: true }
+    - { text: "Cerberus" }
+    - { text: "The Cyclops" }
+    - { text: "The Chimera" }
+
+- text: "Who is the Roman goddess of love?"
+  topic: "Mythology"
+  points: 700
+  answers:
+    - { text: "Minerva" }
+    - { text: "Diana" }
+    - { text: "Venus", correct: true }
+    - { text: "Juno" }
+
+- text: "What is the first letter of the Greek alphabet?"
+  topic: "Language"
+  points: 800
+  answers:
+    - { text: "Beta" }
+    - { text: "Alpha", correct: true }
+    - { text: "Gamma" }
+    - { text: "Omega" }
+
+- text: "In Norse mythology, what is the hall where fallen warriors feast with Odin?"
+  topic: "Mythology"
+  points: 900
+  answers:
+    - { text: "Valhalla", correct: true }
+    - { text: "Midgard" }
+    - { text: "Helheim" }
+    - { text: "Asgard" }
+
+- text: "Which of these languages is not Indo-European?"
+  topic: "Language"
+  points: 1000
+  answers:
+    - { text: "Polish" }
+    - { text: "Hungarian", correct: true }
+    - { text: "Persian" }
+    - { text: "Greek" }

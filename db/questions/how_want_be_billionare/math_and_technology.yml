@@ -89,3 +89,93 @@
     - { text: "18" }
     - { text: "26" }
     - { text: "20" }
+
+- text: "How many sides does a triangle have?"
+  topic: "Math"
+  points: 100
+  answers:
+    - { text: "4" }
+    - { text: "5" }
+    - { text: "3", correct: true }
+    - { text: "6" }
+
+- text: "What is half of 90?"
+  topic: "Math"
+  points: 200
+  answers:
+    - { text: "50" }
+    - { text: "45", correct: true }
+    - { text: "40" }
+    - { text: "55" }
+
+- text: "How many minutes are there in two and a half hours?"
+  topic: "Math"
+  points: 300
+  answers:
+    - { text: "140" }
+    - { text: "180" }
+    - { text: "120" }
+    - { text: "150", correct: true }
+
+- text: "What does 'www' stand for in a web address?"
+  topic: "Technology"
+  points: 400
+  answers:
+    - { text: "Wide World Wire" }
+    - { text: "World Wide Web", correct: true }
+    - { text: "World Web Window" }
+    - { text: "Web Without Wires" }
+
+- text: "What is 25% of 200?"
+  topic: "Math"
+  points: 500
+  answers:
+    - { text: "50", correct: true }
+    - { text: "75" }
+    - { text: "40" }
+    - { text: "25" }
+
+- text: "Who invented the World Wide Web in 1989?"
+  topic: "Technology"
+  points: 600
+  answers:
+    - { text: "Tim Berners-Lee", correct: true }
+    - { text: "Bill Gates" }
+    - { text: "Steve Jobs" }
+    - { text: "Alan Turing" }
+
+- text: "What is 2 to the power of 8?"
+  topic: "Math"
+  points: 700
+  answers:
+    - { text: "64" }
+    - { text: "128" }
+    - { text: "512" }
+    - { text: "256", correct: true }
+
+- text: "How many degrees do the interior angles of a pentagon add up to?"
+  topic: "Math"
+  points: 800
+  answers:
+    - { text: "450" }
+    - { text: "540", correct: true }
+    - { text: "360" }
+    - { text: "720" }
+
+- text: "How many bits are there in one byte?"
+  topic: "Technology"
+  points: 900
+  answers:
+    - { text: "8", correct: true }
+    - { text: "10" }
+    - { text: "16" }
+    - { text: "4" }
+
+- text: "What is the sum of all the whole numbers from 1 to 100?"
+  topic: "Math"
+  points: 1000
+  answers:
+    - { text: "4,950" }
+    - { text: "5,000" }
+    - { text: "10,100" }
+    - { text: "5,050", correct: true }

@@ -89,3 +89,93 @@
     - { text: "7" }
     - { text: "12" }
     - { text: "5" }
+
+- text: "How many strings does a standard violin have?"
+  topic: "Music"
+  points: 100
+  answers:
+    - { text: "6" }
+    - { text: "5" }
+    - { text: "4", correct: true }
+    - { text: "8" }
+
+- text: "In which city is the Louvre Museum?"
+  topic: "Art History"
+  points: 200
+  answers:
+    - { text: "Madrid" }
+    - { text: "Rome" }
+    - { text: "Paris", correct: true }
+    - { text: "London" }
+
+- text: "Which band recorded 'Hey Jude' and 'Yesterday'?"
+  topic: "Music"
+  points: 300
+  answers:
+    - { text: "ABBA" }
+    - { text: "The Rolling Stones" }
+    - { text: "The Beatles", correct: true }
+    - { text: "Queen" }
+
+- text: "Which artist is famous for painting water lilies?"
+  topic: "Art History"
+  points: 400
+  answers:
+    - { text: "Edgar Degas" }
+    - { text: "Claude Monet", correct: true }
+    - { text: "Henri Matisse" }
+    - { text: "Paul Gauguin" }
+
+- text: "Who composed 'The Four Seasons'?"
+  topic: "Music"
+  points: 500
+  answers:
+    - { text: "Johann Sebastian Bach" }
+    - { text: "George Frideric Handel" }
+    - { text: "Joseph Haydn" }
+    - { text: "Antonio Vivaldi", correct: true }
+
+- text: "Who painted the ceiling of the Sistine Chapel?"
+  topic: "Art History"
+  points: 600
+  answers:
+    - { text: "Raphael" }
+    - { text: "Leonardo da Vinci" }
+    - { text: "Titian" }
+    - { text: "Michelangelo", correct: true }
+
+- text: "In music, what does 'allegro' mean?"
+  topic: "Music"
+  points: 700
+  answers:
+    - { text: "Slow" }
+    - { text: "Fast and lively", correct: true }
+    - { text: "Very soft" }
+    - { text: "Gradually louder" }
+
+- text: "Who painted 'Las Meninas'?"
+  topic: "Art History"
+  points: 800
+  answers:
+    - { text: "Francisco Goya" }
+    - { text: "El Greco" }
+    - { text: "Diego Velázquez", correct: true }
+    - { text: "Joan Miró" }
+
+- text: "Who composed the opera 'The Magic Flute'?"
+  topic: "Music"
+  points: 900
+  answers:
+    - { text: "Giacomo Puccini" }
+    - { text: "Wolfgang Amadeus Mozart", correct: true }
+    - { text: "Giuseppe Verdi" }
+    - { text: "Richard Wagner" }
+
+- text: "Who painted 'The Garden of Earthly Delights'?"
+  topic: "Art History"
+  points: 1000
+  answers:
+    - { text: "Albrecht Dürer" }
+    - { text: "Jan van Eyck" }
+    - { text: "Pieter Bruegel the Elder" }
+    - { text: "Hieronymus Bosch", correct: true }

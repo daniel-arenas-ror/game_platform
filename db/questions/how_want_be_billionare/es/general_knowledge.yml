@@ -38,3 +38,147 @@
     - { text: "1991" }
     - { text: "1985" }
     - { text: "1979" }
+
+- text: "¿Cuántos días tiene un año bisiesto?"
+  topic: "Cultura general"
+  points: 100
+  answers:
+    - { text: "365" }
+    - { text: "366", correct: true }
+    - { text: "367" }
+    - { text: "364" }
+
+- text: "¿Qué color se obtiene al mezclar pintura azul y amarilla?"
+  topic: "Cultura general"
+  points: 200
+  answers:
+    - { text: "Verde", correct: true }
+    - { text: "Morado" }
+    - { text: "Marrón" }
+    - { text: "Naranja" }
+
+- text: "¿Cuántas casillas tiene un tablero de ajedrez?"
+  topic: "Cultura general"
+  points: 300
+  answers:
+    - { text: "81" }
+    - { text: "100" }
+    - { text: "32" }
+    - { text: "64", correct: true }
+
+- text: "¿Cuál es la moneda de Japón?"
+  topic: "Cultura general"
+  points: 400
+  answers:
+    - { text: "Rupia" }
+    - { text: "Won" }
+    - { text: "Yuan" }
+    - { text: "Yen", correct: true }
+
+- text: "¿Cuántas estrellas tiene la bandera de Estados Unidos?"
+  topic: "Cultura general"
+  points: 500
+  answers:
+    - { text: "48" }
+    - { text: "52" }
+    - { text: "50", correct: true }
+    - { text: "13" }
+
+- text: "¿Cuántos colores se dice que tiene el arcoíris?"
+  topic: "Cultura general"
+  points: 500
+  answers:
+    - { text: "7", correct: true }
+    - { text: "6" }
+    - { text: "5" }
+    - { text: "9" }
+
+- text: "¿En qué país está el Taj Mahal?"
+  topic: "Cultura general"
+  points: 600
+  answers:
+    - { text: "Irán" }
+    - { text: "India", correct: true }
+    - { text: "Egipto" }
+    - { text: "Pakistán" }
+
+- text: "¿Qué estudia un entomólogo?"
+  topic: "Cultura general"
+  points: 600
+  answers:
+    - { text: "Rocas" }
+    - { text: "Plantas" }
+    - { text: "Insectos", correct: true }
+    - { text: "Aves" }
+
+- text: "¿Qué piedra preciosa es roja?"
+  topic: "Cultura general"
+  points: 700
+  answers:
+    - { text: "Zafiro" }
+    - { text: "Esmeralda" }
+    - { text: "Amatista" }
+    - { text: "Rubí", correct: true }
+
+- text: "¿Qué país regaló la Estatua de la Libertad a Estados Unidos?"
+  topic: "Cultura general"
+  points: 700
+  answers:
+    - { text: "Reino Unido" }
+    - { text: "Francia", correct: true }
+    - { text: "Italia" }
+    - { text: "España" }
+
+- text: "En números romanos, ¿qué número es la 'D'?"
+  topic: "Cultura general"
+  points: 800
+  answers:
+    - { text: "100" }
+    - { text: "1000" }
+    - { text: "50" }
+    - { text: "500", correct: true }
+
+- text: "¿Cómo se llama la ciencia que estudia los terremotos?"
+  topic: "Cultura general"
+  points: 800
+  answers:
+    - { text: "Geografía" }
+    - { text: "Meteorología" }
+    - { text: "Vulcanología" }
+    - { text: "Sismología", correct: true }
+
+- text: "¿En qué ciudad está la sede principal de la ONU?"
+  topic: "Cultura general"
+  points: 900
+  answers:
+    - { text: "Ginebra" }
+    - { text: "Nueva York", correct: true }
+    - { text: "París" }
+    - { text: "Bruselas" }
+
+- text: "¿Qué metal es líquido a temperatura ambiente?"
+  topic: "Cultura general"
+  points: 900
+  answers:
+    - { text: "Zinc" }
+    - { text: "Mercurio", correct: true }
+    - { text: "Estaño" }
+    - { text: "Plomo" }
+
+- text: "¿Quién descubrió la penicilina?"
+  topic: "Cultura general"
+  points: 1000
+  answers:
+    - { text: "Edward Jenner" }
+    - { text: "Louis Pasteur" }
+    - { text: "Robert Koch" }
+    - { text: "Alexander Fleming", correct: true }
+
+- text: "¿En qué año empezaron a circular los billetes y monedas de euro?"
+  topic: "Cultura general"
+  points: 1000
+  answers:
+    - { text: "1995" }
+    - { text: "2005" }
+    - { text: "1999" }
+    - { text: "2002", correct: true }

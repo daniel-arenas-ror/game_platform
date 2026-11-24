@@ -89,3 +89,93 @@
     - { text: "7" }
     - { text: "12" }
     - { text: "5" }
+
+- text: "¿Cuántas cuerdas tiene un violín?"
+  topic: "Música"
+  points: 100
+  answers:
+    - { text: "6" }
+    - { text: "5" }
+    - { text: "4", correct: true }
+    - { text: "8" }
+
+- text: "¿En qué ciudad está el Museo del Louvre?"
+  topic: "Historia del arte"
+  points: 200
+  answers:
+    - { text: "Madrid" }
+    - { text: "Roma" }
+    - { text: "París", correct: true }
+    - { text: "Londres" }
+
+- text: "¿Qué grupo grabó 'Hey Jude' y 'Yesterday'?"
+  topic: "Música"
+  points: 300
+  answers:
+    - { text: "ABBA" }
+    - { text: "The Rolling Stones" }
+    - { text: "The Beatles", correct: true }
+    - { text: "Queen" }
+
+- text: "¿Qué artista es famoso por pintar nenúfares?"
+  topic: "Historia del arte"
+  points: 400
+  answers:
+    - { text: "Edgar Degas" }
+    - { text: "Claude Monet", correct: true }
+    - { text: "Henri Matisse" }
+    - { text: "Paul Gauguin" }
+
+- text: "¿Quién compuso 'Las cuatro estaciones'?"
+  topic: "Música"
+  points: 500
+  answers:
+    - { text: "Johann Sebastian Bach" }
+    - { text: "Georg Friedrich Händel" }
+    - { text: "Joseph Haydn" }
+    - { text: "Antonio Vivaldi", correct: true }
+
+- text: "¿Quién pintó el techo de la Capilla Sixtina?"
+  topic: "Historia del arte"
+  points: 600
+  answers:
+    - { text: "Rafael" }
+    - { text: "Leonardo da Vinci" }
+    - { text: "Tiziano" }
+    - { text: "Miguel Ángel", correct: true }
+
+- text: "En música, ¿qué significa 'allegro'?"
+  topic: "Música"
+  points: 700
+  answers:
+    - { text: "Lento" }
+    - { text: "Rápido y animado", correct: true }
+    - { text: "Muy suave" }
+    - { text: "Cada vez más fuerte" }
+
+- text: "¿Quién pintó 'Las meninas'?"
+  topic: "Historia del arte"
+  points: 800
+  answers:
+    - { text: "Francisco de Goya" }
+    - { text: "El Greco" }
+    - { text: "Diego Velázquez", correct: true }
+    - { text: "Joan Miró" }
+
+- text: "¿Quién compuso la ópera 'La flauta mágica'?"
+  topic: "Música"
+  points: 900
+  answers:
+    - { text: "Giacomo Puccini" }
+    - { text: "Wolfgang Amadeus Mozart", correct: true }
+    - { text: "Giuseppe Verdi" }
+    - { text: "Richard Wagner" }
+
+- text: "¿Quién pintó 'El jardín de las delicias'?"
+  topic: "Historia del arte"
+  points: 1000
+  answers:
+    - { text: "Alberto Durero" }
+    - { text: "Jan van Eyck" }
+    - { text: "Pieter Brueghel el Viejo" }
+    - { text: "El Bosco", correct: true }

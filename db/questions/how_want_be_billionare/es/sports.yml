@@ -89,3 +89,93 @@
     - { text: "5" }
     - { text: "3" }
     - { text: "7" }
+
+- text: "¿Cuántos jugadores tiene un equipo de baloncesto en la cancha?"
+  topic: "Deportes"
+  points: 100
+  answers:
+    - { text: "6" }
+    - { text: "11" }
+    - { text: "7" }
+    - { text: "5", correct: true }
+
+- text: "¿En qué deporte se usan una raqueta y un volante (plumilla)?"
+  topic: "Deportes"
+  points: 200
+  answers:
+    - { text: "Bádminton", correct: true }
+    - { text: "Squash" }
+    - { text: "Tenis" }
+    - { text: "Tenis de mesa" }
+
+- text: "¿Cuántos anillos tiene el símbolo olímpico?"
+  topic: "Deportes"
+  points: 300
+  answers:
+    - { text: "7" }
+    - { text: "6" }
+    - { text: "4" }
+    - { text: "5", correct: true }
+
+- text: "¿En qué país nació el judo?"
+  topic: "Deportes"
+  points: 400
+  answers:
+    - { text: "China" }
+    - { text: "Brasil" }
+    - { text: "Japón", correct: true }
+    - { text: "Corea del Sur" }
+
+- text: "¿Cuánto dura un partido de fútbol, sin prórroga?"
+  topic: "Deportes"
+  points: 500
+  answers:
+    - { text: "100 minutos" }
+    - { text: "60 minutos" }
+    - { text: "80 minutos" }
+    - { text: "90 minutos", correct: true }
+
+- text: "¿De qué color es el maillot del líder del Tour de Francia?"
+  topic: "Deportes"
+  points: 600
+  answers:
+    - { text: "Amarillo", correct: true }
+    - { text: "Rosa" }
+    - { text: "Verde" }
+    - { text: "Blanco" }
+
+- text: "¿Qué país ganó la Copa Mundial de la FIFA 2022?"
+  topic: "Deportes"
+  points: 700
+  answers:
+    - { text: "Brasil" }
+    - { text: "Argentina", correct: true }
+    - { text: "Croacia" }
+    - { text: "Francia" }
+
+- text: "¿Cuántos jugadores tiene un equipo de voleibol en la cancha?"
+  topic: "Deportes"
+  points: 800
+  answers:
+    - { text: "7" }
+    - { text: "5" }
+    - { text: "8" }
+    - { text: "6", correct: true }
+
+- text: "En los bolos, ¿cuál es la puntuación máxima de una partida?"
+  topic: "Deportes"
+  points: 900
+  answers:
+    - { text: "250" }
+    - { text: "200" }
+    - { text: "300", correct: true }
+    - { text: "400" }
+
+- text: "En atletismo, ¿cuántas pruebas tiene un decatlón?"
+  topic: "Deportes"
+  points: 1000
+  answers:
+    - { text: "7" }
+    - { text: "10", correct: true }
+    - { text: "12" }
+    - { text: "8" }

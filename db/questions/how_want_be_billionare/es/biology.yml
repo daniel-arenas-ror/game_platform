@@ -89,3 +89,93 @@
     - { text: "James Watson" }
     - { text: "Gregor Mendel", correct: true }
     - { text: "Louis Pasteur" }
+
+- text: "¿Cuántas patas tiene un insecto?"
+  topic: "Biología"
+  points: 100
+  answers:
+    - { text: "8" }
+    - { text: "6", correct: true }
+    - { text: "4" }
+    - { text: "10" }
+
+- text: "¿Cómo se llama la cría de la rana?"
+  topic: "Biología"
+  points: 200
+  answers:
+    - { text: "Polluelo" }
+    - { text: "Alevín" }
+    - { text: "Renacuajo", correct: true }
+    - { text: "Oruga" }
+
+- text: "¿Cuál es el animal terrestre más alto?"
+  topic: "Biología"
+  points: 300
+  answers:
+    - { text: "Elefante africano" }
+    - { text: "Jirafa", correct: true }
+    - { text: "Camello" }
+    - { text: "Avestruz" }
+
+- text: "¿Cuántos corazones tiene un pulpo?"
+  topic: "Biología"
+  points: 400
+  answers:
+    - { text: "3", correct: true }
+    - { text: "8" }
+    - { text: "1" }
+    - { text: "2" }
+
+- text: "¿Cuál es el órgano más grande del cuerpo humano?"
+  topic: "Biología"
+  points: 500
+  answers:
+    - { text: "El cerebro" }
+    - { text: "El hígado" }
+    - { text: "La piel", correct: true }
+    - { text: "Los pulmones" }
+
+- text: "¿Qué parte de la sangre transporta el oxígeno?"
+  topic: "Biología"
+  points: 600
+  answers:
+    - { text: "Plaquetas" }
+    - { text: "Anticuerpos" }
+    - { text: "Glóbulos blancos" }
+    - { text: "Glóbulos rojos", correct: true }
+
+- text: "¿Cuál de estos mamíferos pone huevos?"
+  topic: "Biología"
+  points: 700
+  answers:
+    - { text: "Delfín" }
+    - { text: "Canguro" }
+    - { text: "Murciélago" }
+    - { text: "Ornitorrinco", correct: true }
+
+- text: "¿Cuántos cromosomas tiene normalmente una célula del cuerpo humano?"
+  topic: "Biología"
+  points: 800
+  answers:
+    - { text: "48" }
+    - { text: "44" }
+    - { text: "46", correct: true }
+    - { text: "23" }
+
+- text: "¿En qué parte del cuerpo humano está el hueso más pequeño, el estribo?"
+  topic: "Biología"
+  points: 900
+  answers:
+    - { text: "El pie" }
+    - { text: "La nariz" }
+    - { text: "La mano" }
+    - { text: "El oído", correct: true }
+
+- text: "¿Qué órgano produce la insulina?"
+  topic: "Biología"
+  points: 1000
+  answers:
+    - { text: "Riñón" }
+    - { text: "Hígado" }
+    - { text: "Páncreas", correct: true }
+    - { text: "Bazo" }

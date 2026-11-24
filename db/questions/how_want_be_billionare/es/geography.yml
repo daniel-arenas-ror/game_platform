@@ -89,3 +89,93 @@
     - { text: "Mar Caspio" }
     - { text: "Lago Tanganica" }
     - { text: "Lago Baikal", correct: true }
+
+- text: "¿Cuál es la capital de Francia?"
+  topic: "Geografía"
+  points: 100
+  answers:
+    - { text: "Marsella" }
+    - { text: "Lyon" }
+    - { text: "Niza" }
+    - { text: "París", correct: true }
+
+- text: "¿Cuál es el océano más grande?"
+  topic: "Geografía"
+  points: 200
+  answers:
+    - { text: "Pacífico", correct: true }
+    - { text: "Índico" }
+    - { text: "Atlántico" }
+    - { text: "Ártico" }
+
+- text: "¿Qué país tiene forma de bota?"
+  topic: "Geografía"
+  points: 300
+  answers:
+    - { text: "Grecia" }
+    - { text: "Noruega" }
+    - { text: "Portugal" }
+    - { text: "Italia", correct: true }
+
+- text: "¿Cuál es el país más grande del mundo por superficie?"
+  topic: "Geografía"
+  points: 400
+  answers:
+    - { text: "China" }
+    - { text: "Canadá" }
+    - { text: "Estados Unidos" }
+    - { text: "Rusia", correct: true }
+
+- text: "¿Cuál es la capital de Australia?"
+  topic: "Geografía"
+  points: 500
+  answers:
+    - { text: "Sídney" }
+    - { text: "Melbourne" }
+    - { text: "Perth" }
+    - { text: "Canberra", correct: true }
+
+- text: "¿Qué río pasa por Budapest?"
+  topic: "Geografía"
+  points: 600
+  answers:
+    - { text: "Rin" }
+    - { text: "Sena" }
+    - { text: "Danubio", correct: true }
+    - { text: "Elba" }
+
+- text: "¿En qué país está el templo de Angkor Wat?"
+  topic: "Geografía"
+  points: 700
+  answers:
+    - { text: "Camboya", correct: true }
+    - { text: "Tailandia" }
+    - { text: "Birmania" }
+    - { text: "Laos" }
+
+- text: "¿Cuál es la capital de Turquía?"
+  topic: "Geografía"
+  points: 800
+  answers:
+    - { text: "Esmirna" }
+    - { text: "Ankara", correct: true }
+    - { text: "Estambul" }
+    - { text: "Antalya" }
+
+- text: "¿Qué estrecho separa España de Marruecos?"
+  topic: "Geografía"
+  points: 900
+  answers:
+    - { text: "Ormuz" }
+    - { text: "Gibraltar", correct: true }
+    - { text: "Bósforo" }
+    - { text: "Magallanes" }
+
+- text: "¿Cuál es la montaña más alta de Sudamérica?"
+  topic: "Geografía"
+  points: 1000
+  answers:
+    - { text: "Huascarán" }
+    - { text: "Cotopaxi" }
+    - { text: "Chimborazo" }
+    - { text: "Aconcagua", correct: true }

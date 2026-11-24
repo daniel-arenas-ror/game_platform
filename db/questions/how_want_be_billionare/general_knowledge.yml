@@ -38,3 +38,147 @@
     - { text: "1991" }
     - { text: "1985" }
     - { text: "1979" }
+
+- text: "How many days are there in a leap year?"
+  topic: "General Knowledge"
+  points: 100
+  answers:
+    - { text: "365" }
+    - { text: "366", correct: true }
+    - { text: "367" }
+    - { text: "364" }
+
+- text: "Which colour do you get by mixing blue and yellow paint?"
+  topic: "General Knowledge"
+  points: 200
+  answers:
+    - { text: "Green", correct: true }
+    - { text: "Purple" }
+    - { text: "Brown" }
+    - { text: "Orange" }
+
+- text: "How many squares are there in the grid of a chessboard?"
+  topic: "General Knowledge"
+  points: 300
+  answers:
+    - { text: "81" }
+    - { text: "100" }
+    - { text: "32" }
+    - { text: "64", correct: true }
+
+- text: "What is the currency of Japan?"
+  topic: "General Knowledge"
+  points: 400
+  answers:
+    - { text: "Rupee" }
+    - { text: "Won" }
+    - { text: "Yuan" }
+    - { text: "Yen", correct: true }
+
+- text: "How many stars are on the flag of the United States?"
+  topic: "General Knowledge"
+  points: 500
+  answers:
+    - { text: "48" }
+    - { text: "52" }
+    - { text: "50", correct: true }
+    - { text: "13" }
+
+- text: "How many colours does a rainbow traditionally have?"
+  topic: "General Knowledge"
+  points: 500
+  answers:
+    - { text: "7", correct: true }
+    - { text: "6" }
+    - { text: "5" }
+    - { text: "9" }
+
+- text: "In which country is the Taj Mahal?"
+  topic: "General Knowledge"
+  points: 600
+  answers:
+    - { text: "Iran" }
+    - { text: "India", correct: true }
+    - { text: "Egypt" }
+    - { text: "Pakistan" }
+
+- text: "What does an entomologist study?"
+  topic: "General Knowledge"
+  points: 600
+  answers:
+    - { text: "Rocks" }
+    - { text: "Plants" }
+    - { text: "Insects", correct: true }
+    - { text: "Birds" }
+
+- text: "Which gemstone is red?"
+  topic: "General Knowledge"
+  points: 700
+  answers:
+    - { text: "Sapphire" }
+    - { text: "Emerald" }
+    - { text: "Amethyst" }
+    - { text: "Ruby", correct: true }
+
+- text: "Which country gave the Statue of Liberty to the United States?"
+  topic: "General Knowledge"
+  points: 700
+  answers:
+    - { text: "United Kingdom" }
+    - { text: "France", correct: true }
+    - { text: "Italy" }
+    - { text: "Spain" }
+
+- text: "In Roman numerals, which number is 'D'?"
+  topic: "General Knowledge"
+  points: 800
+  answers:
+    - { text: "100" }
+    - { text: "1000" }
+    - { text: "50" }
+    - { text: "500", correct: true }
+
+- text: "What is the study of earthquakes called?"
+  topic: "General Knowledge"
+  points: 800
+  answers:
+    - { text: "Geography" }
+    - { text: "Meteorology" }
+    - { text: "Volcanology" }
+    - { text: "Seismology", correct: true }
+
+- text: "In which city are the headquarters of the United Nations?"
+  topic: "General Knowledge"
+  points: 900
+  answers:
+    - { text: "Geneva" }
+    - { text: "New York", correct: true }
+    - { text: "Paris" }
+    - { text: "Brussels" }
+
+- text: "Which metal is liquid at room temperature?"
+  topic: "General Knowledge"
+  points: 900
+  answers:
+    - { text: "Zinc" }
+    - { text: "Mercury", correct: true }
+    - { text: "Tin" }
+    - { text: "Lead" }
+
+- text: "Who discovered penicillin?"
+  topic: "General Knowledge"
+  points: 1000
+  answers:
+    - { text: "Edward Jenner" }
+    - { text: "Louis Pasteur" }
+    - { text: "Robert Koch" }
+    - { text: "Alexander Fleming", correct: true }
+
+- text: "In which year was the euro introduced as cash?"
+  topic: "General Knowledge"
+  points: 1000
+  answers:
+    - { text: "1995" }
+    - { text: "2005" }
+    - { text: "1999" }
+    - { text: "2002", correct: true }

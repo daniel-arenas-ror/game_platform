@@ -89,3 +89,93 @@
     - { text: "18" }
     - { text: "26" }
     - { text: "20" }
+
+- text: "¿Cuántos lados tiene un triángulo?"
+  topic: "Matemáticas"
+  points: 100
+  answers:
+    - { text: "4" }
+    - { text: "5" }
+    - { text: "3", correct: true }
+    - { text: "6" }
+
+- text: "¿Cuál es la mitad de 90?"
+  topic: "Matemáticas"
+  points: 200
+  answers:
+    - { text: "50" }
+    - { text: "45", correct: true }
+    - { text: "40" }
+    - { text: "55" }
+
+- text: "¿Cuántos minutos hay en dos horas y media?"
+  topic: "Matemáticas"
+  points: 300
+  answers:
+    - { text: "140" }
+    - { text: "180" }
+    - { text: "120" }
+    - { text: "150", correct: true }
+
+- text: "¿Qué significa 'www' en una dirección web?"
+  topic: "Tecnología"
+  points: 400
+  answers:
+    - { text: "Wide World Wire" }
+    - { text: "World Wide Web", correct: true }
+    - { text: "World Web Window" }
+    - { text: "Web Without Wires" }
+
+- text: "¿Cuánto es el 25 % de 200?"
+  topic: "Matemáticas"
+  points: 500
+  answers:
+    - { text: "50", correct: true }
+    - { text: "75" }
+    - { text: "40" }
+    - { text: "25" }
+
+- text: "¿Quién inventó la World Wide Web en 1989?"
+  topic: "Tecnología"
+  points: 600
+  answers:
+    - { text: "Tim Berners-Lee", correct: true }
+    - { text: "Bill Gates" }
+    - { text: "Steve Jobs" }
+    - { text: "Alan Turing" }
+
+- text: "¿Cuánto es 2 elevado a 8?"
+  topic: "Matemáticas"
+  points: 700
+  answers:
+    - { text: "64" }
+    - { text: "128" }
+    - { text: "512" }
+    - { text: "256", correct: true }
+
+- text: "¿Cuántos grados suman los ángulos interiores de un pentágono?"
+  topic: "Matemáticas"
+  points: 800
+  answers:
+    - { text: "450" }
+    - { text: "540", correct: true }
+    - { text: "360" }
+    - { text: "720" }
+
+- text: "¿Cuántos bits tiene un byte?"
+  topic: "Tecnología"
+  points: 900
+  answers:
+    - { text: "8", correct: true }
+    - { text: "10" }
+    - { text: "16" }
+    - { text: "4" }
+
+- text: "¿Cuánto suman todos los números enteros del 1 al 100?"
+  topic: "Matemáticas"
+  points: 1000
+  answers:
+    - { text: "4950" }
+    - { text: "5000" }
+    - { text: "10100" }
+    - { text: "5050", correct: true }
