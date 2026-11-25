@@ -15,6 +15,7 @@ module GamePagesHelper
     "mind_match"             => { text: "text-violet-400",  soft: "text-violet-300",  tint: "bg-violet-500/10",  border: "border-violet-500/40",  dot: "bg-violet-400", solid: "bg-violet-600", ink: "text-white", var: "--color-violet-400", hex: "#c4b5fd" },
     "soup_of_numbers"        => { text: "text-emerald-400", soft: "text-emerald-300", tint: "bg-emerald-500/10", border: "border-emerald-500/40", dot: "bg-emerald-400", solid: "bg-emerald-500", ink: "text-slate-950", var: "--color-emerald-400", hex: "#6ee7b7" },
     "matching_pairs"         => { text: "text-rose-400",    soft: "text-rose-300",    tint: "bg-rose-500/10",    border: "border-rose-500/40",    dot: "bg-rose-400", solid: "bg-rose-500", ink: "text-white", var: "--color-rose-400", hex: "#fda4af" },
+    "draw_impostor"          => { text: "text-rose-400",    soft: "text-rose-300",    tint: "bg-rose-500/10",    border: "border-rose-500/40",    dot: "bg-rose-400", solid: "bg-rose-500", ink: "text-white", var: "--color-rose-400", hex: "#fda4af" },
     "doodle_dash"            => { text: "text-lime-400",    soft: "text-lime-300",    tint: "bg-lime-500/10",    border: "border-lime-500/40",    dot: "bg-lime-400", solid: "bg-lime-500", ink: "text-slate-950", var: "--color-lime-400", hex: "#bef264" },
     "haunted_house"          => { text: "text-orange-500",  soft: "text-orange-300",  tint: "bg-orange-600/10",  border: "border-orange-600/40",  dot: "bg-orange-500", solid: "bg-orange-600", ink: "text-white", var: "--color-orange-500", hex: "#fb923c" },
     "monster_mash"           => { text: "text-green-400",   soft: "text-green-300",   tint: "bg-green-500/10",   border: "border-green-500/40",   dot: "bg-green-400", solid: "bg-green-500", ink: "text-slate-950", var: "--color-green-400", hex: "#86efac" },
@@ -181,7 +182,7 @@ module GamePagesHelper
   TEXT_FREE_IMAGES = %w[
     battle_city character_hunt count_birds doodle_dash fisherman guess_the_color haunted_house
     how_want_be_billionare matching_pairs mind_match monster_mash sequence_memory soup_of_numbers
-    submarine_combat tug_of_war color_chain letter_wheel crowd_says count_up
+    submarine_combat tug_of_war color_chain letter_wheel crowd_says count_up draw_impostor
   ].freeze
 
   def game_image_text_free?(game)

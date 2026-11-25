@@ -1,0 +1,99 @@
+# Slug is a public URL (/games/draw-impostor) — never change it once live.
+# Hidden from the public site until it has been tried with real players.
+name: Draw Impostor
+slug: draw-impostor
+listed: false # only when the game is first created; after that the admin Games page decides
+description: Everyone draws the same secret sentence, except one impostor who only sees some of its
+  letters. Look at the drawings, talk it over and vote for the impostor before your chances run out.
+tagline: Everyone knows what to draw. Well, almost everyone.
+category: drawing
+min_players: 4
+max_players: 10
+players_note: >-
+  You need at least 4 players, and it's best with 5 or more: the more drawings there are, the easier it
+  is for the impostor to hide.
+duration_minutes: 8
+age: 8
+long_description: >-
+  Draw Impostor is a drawing game with a secret. One player is picked as the impostor and stays the
+  impostor for the whole game. Every round, all the phones get a short sentence to draw, like a cat on
+  the moon, but the impostor only sees a few of its letters. More appear as the time passes, never all
+  of them, so the impostor has to guess, bluff and draw something that could fit. Once in the whole
+  game, the impostor can peek at one player's drawing for four seconds. When the time is up, the big
+  screen shows every drawing, one after another, drawing itself again stroke by stroke. Then you talk
+  it over and vote on your phones. If the impostor gets the most votes, the players win. If you accuse
+  somebody else, or the vote is a tie, you lose a chance and a new round starts with a new sentence.
+  Run out of chances and the impostor wins.
+how_to_play:
+  - The host picks how many chances you have to catch the impostor (1, 2 or 3) and how long you have to draw.
+  - Hold the button on your phone to see your sentence. If you only see some of its letters, you're the impostor, so don't let anyone know.
+  - Draw it on your phone. The impostor gets more letters as the time passes, and can peek at one drawing, once in the whole game.
+  - The big screen shows every drawing. Talk it over, then vote on your phone for who you think the impostor is.
+  - The impostor caught means the players win. A wrong vote or a tie uses up a chance, and with none left the impostor wins.
+tips:
+  - "Don't draw too clearly: a perfect drawing helps an impostor who peeks at it."
+  - Add a small detail only someone who read the whole sentence would know.
+  - "If you're the impostor, wait for a few letters before you draw anything big."
+  - Save your peek for when the others have had time to draw. A blank page doesn't use it up.
+  - Watch how the drawings are replayed. Someone who changed their mind halfway may have been guessing.
+perfect_for: [party, family, classroom, work]
+faq:
+  - q: Does the impostor change every round?
+    a: No. The same player is the impostor for the whole game. The sentence changes every round, and Play Again picks a new impostor.
+  - q: Does the impostor ever see the whole sentence?
+    a: No. They start with about one letter in ten and get to six in ten at most, before the drawing time ends. The sentence is shown to everyone after the vote.
+  - q: How does the peek work?
+    a: Once in the whole game, the impostor picks a player and sees their drawing for four seconds. Everyone has the Peek button, so nobody's phone stands out, but the others only see their own drawing.
+  - q: What happens if the vote is a tie?
+    a: Nobody is accused and you lose a chance, the same as with a wrong vote.
+  - q: Is anybody eliminated?
+    a: No. A player who is wrongly accused keeps playing, so everyone draws and votes until the end.
+  - q: Do you need to be good at drawing?
+    a: Not at all. Bad drawings make it harder to tell who the impostor is, and a lot funnier.
+
+# Spanish. Same fields as above; anything missing falls back to English.
+translations:
+  es:
+    name: Dibujante Impostor
+    description: Todos dibujan la misma frase secreta, menos un impostor que solo ve algunas de sus
+      letras. Miren los dibujos, coméntenlos y voten por el impostor antes de quedarse sin oportunidades.
+    tagline: Todos saben qué dibujar. Bueno, casi todos.
+    players_note: >-
+      Se necesitan al menos 4 jugadores, y es mejor con 5 o más. Cuantos más dibujos hay, más fácil le
+      resulta al impostor esconderse.
+    long_description: >-
+      Dibujante Impostor es un juego de dibujo con un secreto. Un jugador es elegido como impostor y lo
+      será durante toda la partida. En cada ronda, todos los celulares reciben una frase corta para
+      dibujar, como un gato en la luna, pero el impostor solo ve unas pocas de sus letras. Con el tiempo
+      aparecen más, nunca todas, así que tiene que adivinar, disimular y dibujar algo que pueda encajar.
+      Una sola vez en toda la partida, el impostor puede espiar el dibujo de un jugador durante cuatro
+      segundos. Cuando se acaba el tiempo, la pantalla grande muestra todos los dibujos, uno por uno,
+      dibujándose otra vez trazo por trazo. Luego lo comentan y votan en sus celulares. Si el impostor
+      recibe más votos que nadie, ganan los jugadores. Si acusan a otra persona, o hay empate, pierden
+      una oportunidad y empieza otra ronda con una frase nueva. Si se quedan sin oportunidades, gana el
+      impostor.
+    how_to_play:
+      - El anfitrión elige cuántas oportunidades tienen para atrapar al impostor (1, 2 o 3) y cuánto tiempo hay para dibujar.
+      - Mantén pulsado el botón en tu celular para ver tu frase. Si solo ves algunas letras, eres el impostor, así que no dejes que nadie se entere.
+      - Dibújala en tu celular. El impostor recibe más letras con el tiempo y puede espiar un dibujo, una sola vez en toda la partida.
+      - La pantalla grande muestra todos los dibujos. Coméntenlos y luego voten en el celular por quien crean que es el impostor.
+      - Si atrapan al impostor, ganan los jugadores. Un voto equivocado o un empate gasta una oportunidad, y si se acaban, gana el impostor.
+    tips:
+      - "No dibujes demasiado claro: un dibujo perfecto ayuda al impostor que lo espía."
+      - Agrega un detalle pequeño que solo sabría alguien que leyó la frase completa.
+      - "Si eres el impostor, espera algunas letras antes de dibujar algo grande."
+      - Guarda tu oportunidad de espiar hasta que los demás hayan tenido tiempo de dibujar. Una hoja en blanco no la gasta.
+      - Fíjate en cómo se repiten los dibujos. Alguien que cambió de idea a la mitad quizá estaba adivinando.
+    faq:
+      - q: ¿El impostor cambia en cada ronda?
+        a: No. El mismo jugador es el impostor durante toda la partida. La frase cambia en cada ronda, y Jugar de nuevo elige otro impostor.
+      - q: ¿El impostor llega a ver la frase completa?
+        a: No. Empieza con más o menos una de cada diez letras y llega como máximo a seis de cada diez, antes de que termine el tiempo. La frase se muestra a todos después del voto.
+      - q: ¿Cómo funciona lo de espiar?
+        a: Una sola vez en toda la partida, el impostor elige a un jugador y ve su dibujo durante cuatro segundos. Todos tienen el botón Espiar, para que ningún celular llame la atención, pero los demás solo ven su propio dibujo.
+      - q: ¿Qué pasa si hay empate en el voto?
+        a: No se acusa a nadie y pierden una oportunidad, igual que con un voto equivocado.
+      - q: ¿Alguien queda eliminado?
+        a: No. Un jugador acusado por error sigue jugando, así que todos dibujan y votan hasta el final.
+      - q: ¿Hay que saber dibujar?
+        a: Para nada. Los dibujos malos hacen más difícil descubrir al impostor, y todo es mucho más divertido.
