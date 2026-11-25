@@ -2,6 +2,7 @@
 # Hidden from the public site until it has been tried with real players.
 name: Draw Impostor
 slug: draw-impostor
+video_url: https://youtu.be/CaEY2VNjviQ # muted loop in the game page header (768px+)
 listed: false # only when the game is first created; after that the admin Games page decides
 description: Everyone draws the same secret sentence, except one impostor who only sees some of its
   letters. Look at the drawings, talk it over and vote for the impostor before your chances run out.

@@ -2,6 +2,7 @@
 # Hidden from the public site until it has been tried with real players.
 name: Count Up
 slug: count-up
+video_url: https://youtu.be/8TgpTNDoMEI # muted loop in the game page header (768px+)
 listed: false # only when the game is first created; after that the admin Games page decides
 description: Everyone gets the same shuffled grid of numbers. Find 1, 2, 3… all the way to the end,
   in order, faster than everyone else, while the big screen shows the race.
