@@ -1,0 +1,160 @@
+<% is_host = session[:player_id].blank? %>
+
+<% if is_host %>
+  <%# ================================================================= %>
+  <%# HOST VIEW — TV: who's drawing, the drawings, the vote, the verdict %>
+  <%# ================================================================= %>
+  <div data-controller="draw-impostor-host"
+       data-draw-impostor-host-room-code-value="<%= @room.code %>"
+       class="flex flex-col h-dvh bg-slate-950 text-white overflow-hidden">
+
+    <%# Header (right side kept short: the ⋯ menu sits in that corner) %>
+    <div class="flex items-center justify-between gap-6 px-6 pt-5 pb-3 pr-20">
+      <h1 class="text-2xl font-black tracking-widest uppercase text-rose-400"><%= t(".title") %></h1>
+      <div class="flex items-center gap-6 font-bold text-lg text-slate-300">
+        <p data-draw-impostor-host-target="roundLabel"></p>
+        <p data-draw-impostor-host-target="chances"></p>
+      </div>
+      <div class="flex items-center gap-5">
+        <p data-draw-impostor-host-target="countdown" class="font-mono font-black text-4xl tabular-nums"></p>
+        <p class="text-slate-500 text-xs font-mono tracking-widest">
+          <%= t("rooms.games.shared.room") %> <span class="text-white font-bold"><%= @room.code %></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="px-6 text-center">
+      <p data-draw-impostor-host-target="headline" class="font-black text-4xl text-balance"><%= t(".get_ready") %></p>
+      <p data-draw-impostor-host-target="hint" class="text-slate-300 text-xl mt-1 text-balance"><%= t(".intro") %></p>
+    </div>
+
+    <%# The bottom margin keeps everything clear of the Players button %>
+    <div class="flex-1 min-h-0 px-6 pt-4 pb-16">
+      <%# Drawing: one tile per player, ticked when done %>
+      <div data-draw-impostor-host-target="tiles" class="hidden h-full flex flex-wrap content-center items-center justify-center gap-4"></div>
+
+      <%# The drawings: one at a time (gallery), then all of them (discussion, vote) %>
+      <div data-draw-impostor-host-target="drawings" class="hidden h-full flex flex-wrap content-center justify-center gap-3"></div>
+
+      <%# The verdict %>
+      <div data-draw-impostor-host-target="verdict" class="hidden h-full flex flex-col items-center justify-center gap-5 text-center">
+        <div data-draw-impostor-host-target="verdictAvatar"></div>
+        <p data-draw-impostor-host-target="verdictTitle" class="font-black text-6xl text-balance"></p>
+        <p data-draw-impostor-host-target="verdictHint" class="text-2xl text-slate-300 text-balance"></p>
+        <p class="rounded-2xl bg-slate-800 px-8 py-4 text-3xl"><span class="text-slate-400 text-xl"><%= t(".sentence_was") %></span>
+          <span data-draw-impostor-host-target="verdictSentence" class="block font-black text-rose-300"></span></p>
+        <div data-draw-impostor-host-target="verdictVotes" class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-lg"></div>
+      </div>
+    </div>
+
+    <button type="button" data-draw-impostor-host-target="skipButton" data-action="draw-impostor-host#skip"
+            class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 rounded-xl border border-slate-600 bg-slate-800 px-6 py-2 font-bold text-slate-200 hover:text-white cursor-pointer"></button>
+
+    <%# Game over %>
+    <div data-draw-impostor-host-target="phaseGameOver"
+         class="hidden absolute inset-0 z-30 overflow-y-auto bg-slate-950 px-8 py-10">
+      <div class="flex flex-col items-center text-center">
+        <div data-draw-impostor-host-target="finalAvatar" class="mb-3"></div>
+        <h2 data-draw-impostor-host-target="finalTitle" class="text-5xl font-black tracking-wide text-balance"></h2>
+        <p data-draw-impostor-host-target="finalHint" class="text-slate-300 text-2xl mt-2 text-balance"></p>
+        <p data-draw-impostor-host-target="finalPeek" class="text-slate-400 text-lg mt-2 text-balance"></p>
+        <div class="flex flex-col items-center mt-6">
+          <button data-action="draw-impostor-host#restart"
+                  class="bg-rose-500 hover:bg-rose-400 text-white font-black px-10 py-3 rounded-xl uppercase tracking-widest text-lg transition-colors cursor-pointer">
+            <%= t("rooms.games.shared.play_again") %>
+          </button>
+          <%= render partial: "rooms/games/change_game", locals: { room: @room, games: @games } %>
+        </div>
+        <%= game_over_ad %>
+      </div>
+    </div>
+  </div>
+
+<% else %>
+  <%# ================================================================= %>
+  <%# PLAYER VIEW — phone: draw, then vote. The same for everyone, so    %>
+  <%# the impostor's phone looks like the rest: the role and the         %>
+  <%# sentence only show while the button is held.                       %>
+  <%# ================================================================= %>
+  <% current_player %>
+  <div data-controller="draw-impostor-player"
+       data-draw-impostor-player-room-code-value="<%= @room.code %>"
+       data-draw-impostor-player-player-id-value="<%= session[:player_id] %>"
+       class="flex flex-col min-h-dvh bg-slate-950 text-white overflow-x-hidden select-none [-webkit-touch-callout:none]">
+
+    <div class="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
+      <p class="font-black text-lg leading-tight truncate"><%= session[:nickname] %></p>
+      <p data-draw-impostor-player-target="countdown" class="font-mono font-black text-2xl tabular-nums"></p>
+    </div>
+
+    <%# Hold to see the sentence (the impostor: their letters) %>
+    <div data-draw-impostor-player-target="secretBox" class="hidden px-4 pb-3">
+      <button type="button" data-draw-impostor-player-target="secretButton"
+              data-action="pointerdown->draw-impostor-player#showSecret pointerup->draw-impostor-player#hideSecret pointercancel->draw-impostor-player#hideSecret pointerleave->draw-impostor-player#hideSecret contextmenu->draw-impostor-player#block"
+              class="w-full h-22 overflow-hidden rounded-2xl border-2 border-slate-700 bg-slate-800 px-3 py-2 touch-none cursor-pointer">
+        <span data-draw-impostor-player-target="secretCover" class="font-bold text-slate-200">👁 <%= t(".hold_to_see") %></span>
+        <span data-draw-impostor-player-target="secret" class="hidden">
+          <span data-draw-impostor-player-target="role" class="block text-xs font-bold text-slate-400"></span>
+          <span data-draw-impostor-player-target="sentence" class="block font-black text-lg leading-tight text-balance"></span>
+        </span>
+      </button>
+    </div>
+
+    <%# Messages (get ready, done, look at the TV, the verdict) %>
+    <div data-draw-impostor-player-target="panelMessage" class="flex-1 flex flex-col items-center justify-center px-6 pb-20 text-center">
+      <p data-draw-impostor-player-target="messageTitle" class="font-black text-3xl text-balance"><%= t(".get_ready") %></p>
+      <p data-draw-impostor-player-target="messageHint" class="text-slate-300 mt-2 text-balance"><%= t(".look_tv") %></p>
+    </div>
+
+    <%# Drawing. The last row leaves the bottom-right corner to the reactions button. %>
+    <div data-draw-impostor-player-target="panelDraw" class="hidden flex-1 flex flex-col px-4 pb-4">
+      <div class="mx-auto w-[min(100%,calc((100dvh-26rem)*4/3))] min-w-64 rounded-2xl overflow-hidden bg-white" style="aspect-ratio: 4 / 3;">
+        <canvas data-draw-impostor-player-target="canvas"
+                data-action="pointerdown->draw-impostor-player#penDown pointermove->draw-impostor-player#penMove pointerup->draw-impostor-player#penUp pointercancel->draw-impostor-player#penUp"
+                class="block w-full h-full touch-none"></canvas>
+      </div>
+      <div data-draw-impostor-player-target="colors" class="flex flex-wrap justify-center gap-2 mt-3"></div>
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+        <div data-draw-impostor-player-target="sizes" class="flex gap-2"></div>
+        <button type="button" data-action="draw-impostor-player#undo"
+                class="h-11 px-3 rounded-xl bg-slate-800 border border-slate-700 font-bold text-sm cursor-pointer active:scale-95 transition-transform"><%= t(".undo") %></button>
+        <button type="button" data-action="draw-impostor-player#clear"
+                class="h-11 px-3 rounded-xl bg-slate-800 border border-slate-700 font-bold text-sm cursor-pointer active:scale-95 transition-transform"><%= t(".clear") %></button>
+      </div>
+      <div class="flex gap-3 mt-3 mr-16">
+        <button type="button" data-action="draw-impostor-player#openPeek"
+                class="flex-1 rounded-2xl bg-slate-800 border-2 border-slate-700 py-3 text-lg font-black cursor-pointer active:scale-95 transition-transform"><%= t(".peek") %></button>
+        <button type="button" data-action="draw-impostor-player#done" data-draw-impostor-player-target="doneButton"
+                class="flex-1 rounded-2xl bg-rose-500 hover:bg-rose-400 py-3 text-lg font-black cursor-pointer active:scale-95 transition-transform disabled:opacity-50"><%= t(".done") %></button>
+      </div>
+    </div>
+
+    <%# Vote %>
+    <div data-draw-impostor-player-target="panelVote" class="hidden flex-1 flex flex-col px-4 pb-20">
+      <p class="text-center font-black text-2xl mb-3"><%= t(".vote_title") %></p>
+      <div data-draw-impostor-player-target="voteGrid" class="grid grid-cols-2 gap-3"></div>
+      <button type="button" data-action="draw-impostor-player#vote" data-draw-impostor-player-target="voteButton" disabled
+              class="sticky bottom-20 mt-4 w-full rounded-2xl bg-rose-500 py-4 text-xl font-black cursor-pointer disabled:bg-slate-700 disabled:text-slate-400"><%= t(".vote") %></button>
+    </div>
+
+    <%# Peek: the player list, then the drawing for a few seconds %>
+    <div data-draw-impostor-player-target="peekSheet" class="hidden fixed inset-0 z-[60] flex flex-col gap-4 overflow-y-auto bg-slate-950 px-5 pt-6 pb-20">
+      <p data-draw-impostor-player-target="peekTitle" class="font-black text-2xl text-balance text-center"></p>
+      <p data-draw-impostor-player-target="peekHint" class="text-slate-300 text-center text-balance"></p>
+      <div data-draw-impostor-player-target="peekList" class="flex flex-col gap-2"></div>
+      <div data-draw-impostor-player-target="peekPaper" class="hidden mx-auto w-full max-w-lg rounded-2xl overflow-hidden bg-white" style="aspect-ratio: 4 / 3;">
+        <canvas data-draw-impostor-player-target="peekCanvas" class="block w-full h-full"></canvas>
+      </div>
+      <button type="button" data-action="draw-impostor-player#closePeek"
+              class="mt-auto w-full rounded-2xl bg-slate-800 border border-slate-700 py-3 font-black cursor-pointer"><%= t(".close") %></button>
+    </div>
+
+    <%# Game over %>
+    <div data-draw-impostor-player-target="phaseGameOver"
+         class="hidden fixed inset-0 z-30 flex flex-col items-center justify-center gap-2 bg-slate-950 text-center px-6">
+      <p data-draw-impostor-player-target="gameOverTitle" class="font-black text-4xl tracking-wide text-balance"></p>
+      <p data-draw-impostor-player-target="gameOverHint" class="text-slate-300 font-bold text-xl text-balance"></p>
+      <p class="text-slate-600 text-xs mt-6 font-mono"><%= t("rooms.games.shared.waiting_restart") %></p>
+    </div>
+  </div>
+<% end %>

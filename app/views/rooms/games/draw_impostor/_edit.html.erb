@@ -1,0 +1,32 @@
+<% game = GameServices::DrawImpostor %>
+<% state = @room.game_state %>
+<% option = "text-center py-3 bg-slate-800 border-2 border-slate-700 rounded-xl text-white font-bold peer-checked:border-rose-400 peer-checked:bg-rose-400/10 transition-all" %>
+
+<%# Chances: wrong votes before the impostor wins %>
+<div class="space-y-4 bg-slate-900/50 p-6 rounded-2xl border border-slate-700">
+  <label class="block text-xs font-bold text-slate-400 mb-3 tracking-widest"><%= t(".chances") %></label>
+  <div class="grid grid-cols-3 gap-3">
+    <% chances = game.pick(state["chances"], game::CHANCES, game::DEFAULT_CHANCES) %>
+    <% game::CHANCES.each do |n| %>
+      <label class="relative cursor-pointer">
+        <input type="radio" name="room[game_state][chances]" value="<%= n %>" class="peer hidden" <%= "checked" if chances == n %>>
+        <div class="<%= option %>"><%= t(".chances_option", count: n) %></div>
+      </label>
+    <% end %>
+  </div>
+  <p class="text-xs text-slate-400 text-balance"><%= t(".chances_hint") %></p>
+</div>
+
+<%# Drawing time per round %>
+<div class="space-y-4 bg-slate-900/50 p-6 rounded-2xl border border-slate-700 mt-2">
+  <label class="block text-xs font-bold text-slate-400 mb-3 tracking-widest"><%= t(".draw_time") %></label>
+  <div class="grid grid-cols-3 gap-3">
+    <% draw_time = game.pick(state["draw_time"], game::DRAW_TIMES, game::DEFAULT_DRAW_TIME) %>
+    <% game::DRAW_TIMES.each do |seconds| %>
+      <label class="relative cursor-pointer">
+        <input type="radio" name="room[game_state][draw_time]" value="<%= seconds %>" class="peer hidden" <%= "checked" if draw_time == seconds %>>
+        <div class="<%= option %>"><%= t(".draw_time_option", count: seconds) %></div>
+      </label>
+    <% end %>
+  </div>
+</div>

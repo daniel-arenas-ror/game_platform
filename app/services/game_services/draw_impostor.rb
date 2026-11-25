@@ -322,6 +322,7 @@ module GameServices
       shown["gallery"]      = state["gallery"].to_a if %w[discussion vote verdict game_over].include?(phase)
       shown["gallery_size"] = gallery_size
       shown["gallery_index"] = state["gallery_index"]
+      shown["on_show"]      = state["gallery"][state["gallery_index"]] if phase == "gallery" && state["gallery_index"]&.>=(0)
       shown["voted_ids"]    = state["votes"].to_h.keys if phase == "vote"
       if %w[verdict game_over].include?(phase)
         shown.merge!(state.slice("sentence", "verdict", "winner", "win_reason"))
