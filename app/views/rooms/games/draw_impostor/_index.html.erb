@@ -17,6 +17,10 @@
       </div>
       <div class="flex items-center gap-5">
         <p data-draw-impostor-host-target="countdown" class="font-mono font-black text-4xl tabular-nums"></p>
+        <button type="button" data-action="draw-impostor-host#toggleSound" data-draw-impostor-host-target="soundButton"
+                class="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-bold text-slate-300 hover:text-white cursor-pointer">
+          🔊 <%= t(".sound") %>
+        </button>
         <p class="text-slate-500 text-xs font-mono tracking-widest">
           <%= t("rooms.games.shared.room") %> <span class="text-white font-bold"><%= @room.code %></span>
         </p>
@@ -38,10 +42,10 @@
 
       <%# The verdict %>
       <div data-draw-impostor-host-target="verdict" class="hidden h-full flex flex-col items-center justify-center gap-5 text-center">
-        <div data-draw-impostor-host-target="verdictAvatar"></div>
+        <div data-draw-impostor-host-target="verdictAvatar" class="h-40"></div>
         <p data-draw-impostor-host-target="verdictTitle" class="font-black text-6xl text-balance"></p>
         <p data-draw-impostor-host-target="verdictHint" class="text-2xl text-slate-300 text-balance"></p>
-        <p class="rounded-2xl bg-slate-800 px-8 py-4 text-3xl"><span class="text-slate-400 text-xl"><%= t(".sentence_was") %></span>
+        <p data-draw-impostor-host-target="verdictSentenceBox" class="rounded-2xl bg-slate-800 px-8 py-4 text-3xl"><span class="text-slate-400 text-xl"><%= t(".sentence_was") %></span>
           <span data-draw-impostor-host-target="verdictSentence" class="block font-black text-rose-300"></span></p>
         <div data-draw-impostor-host-target="verdictVotes" class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-lg"></div>
       </div>
@@ -58,6 +62,7 @@
         <h2 data-draw-impostor-host-target="finalTitle" class="text-5xl font-black tracking-wide text-balance"></h2>
         <p data-draw-impostor-host-target="finalHint" class="text-slate-300 text-2xl mt-2 text-balance"></p>
         <p data-draw-impostor-host-target="finalPeek" class="text-slate-400 text-lg mt-2 text-balance"></p>
+        <div data-draw-impostor-host-target="finalDrawings" class="flex flex-wrap justify-center gap-4 mt-5 max-w-6xl"></div>
         <div class="flex flex-col items-center mt-6">
           <button data-action="draw-impostor-host#restart"
                   class="bg-rose-500 hover:bg-rose-400 text-white font-black px-10 py-3 rounded-xl uppercase tracking-widest text-lg transition-colors cursor-pointer">

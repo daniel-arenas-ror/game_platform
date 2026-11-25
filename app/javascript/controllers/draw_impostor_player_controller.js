@@ -2,10 +2,11 @@ import { Controller } from "@hotwired/stimulus"
 import consumer from "channels/consumer"
 import { t } from "controllers/shared/i18n"
 import { avatar } from "controllers/shared/avatar"
-import { celebrateWin } from "controllers/shared/celebration"
+import { celebrateWin, pop } from "controllers/shared/celebration"
 import { showGetReady, hideGetReady, secondsUntil } from "controllers/shared/get_ready"
 import { startCountdown, stopCountdown } from "controllers/haunted_house/common"
 import { PALETTE, ERASER, BRUSH_SIZES, fitCanvas, clearCanvas, createPen, redraw, ASPECT } from "controllers/doodle_dash/drawing"
+import { RESULT_MS } from "controllers/draw_impostor/verdict"
 
 const MIN_STEP     = 0.002 // canvas fractions: smaller moves are skipped
 const STROKE_LIMIT = 1000  // points per stroke (the server's max); longer lines continue as a new stroke
@@ -59,6 +60,7 @@ export default class extends Controller {
     stopCountdown(this.countdownTarget)
     hideGetReady()
     clearInterval(this.peekTimer)
+    clearTimeout(this.verdictTimer)
     this.wakeLock?.release().catch(() => {})
     this.channel?.unsubscribe()
   }
@@ -106,6 +108,15 @@ export default class extends Controller {
 
     if (state.phase === "game_over") stopCountdown(this.countdownTarget)
     else startCountdown(this.countdownTarget, state.seconds_left, (left) => { if (left <= 0) this.timeUp() })
+
+    // The result waits for the TV; a phone that loads during the verdict shows it at once.
+    if (state.phase === "verdict" && previous && previous.phase !== "verdict") {
+      this.suspense = true
+      this.verdictTimer = setTimeout(() => { this.suspense = false; this.render() }, RESULT_MS)
+    } else if (state.phase !== "verdict") {
+      clearTimeout(this.verdictTimer)
+      this.suspense = false
+    }
 
     this.render()
     if (state.phase === "game_over" && previous && previous.phase !== "game_over" && this.won()) celebrateWin(this.gameOverTitleTarget)
@@ -423,11 +434,13 @@ export default class extends Controller {
   }
 
   showVerdict() {
+    if (this.suspense) return this.message(t("draw_impostor.votes_in"), t("draw_impostor.look_tv"))
     const { verdict, sentence } = this.state
     const name = this.nicknames[verdict?.accused] || "?"
     const title = !verdict?.accused ? t(verdict?.tie ? "draw_impostor.tie" : "draw_impostor.no_votes")
       : t(verdict.caught ? "draw_impostor.was_impostor" : "draw_impostor.not_impostor", { name })
     this.message(title, t("draw_impostor.sentence_was", { sentence: sentence || "" }))
+    pop(this.messageTitleTarget)
   }
 
   won() {
