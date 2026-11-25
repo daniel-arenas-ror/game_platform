@@ -61,7 +61,8 @@ class Room
     "color_chain"            => "color_chain_room_",
     "letter_wheel"           => "letter_wheel_room_",
     "crowd_says"             => "crowd_says_room_",
-    "count_up"               => "count_up_room_"
+    "count_up"               => "count_up_room_",
+    "draw_impostor"          => "draw_impostor_room_"
   }.freeze
 
   def enough_players?
