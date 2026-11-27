@@ -127,8 +127,9 @@
                 class="h-11 px-3 rounded-xl bg-slate-800 border border-slate-700 font-bold text-sm cursor-pointer active:scale-95 transition-transform"><%= t(".clear") %></button>
       </div>
       <div class="flex gap-3 mt-3 mr-16">
-        <button type="button" data-action="draw-impostor-player#openPeek"
-                class="flex-1 rounded-2xl bg-slate-800 border-2 border-slate-700 py-3 text-lg font-black cursor-pointer active:scale-95 transition-transform"><%= t(".peek") %></button>
+        <%# Only the impostor's phone shows it %>
+        <button type="button" data-action="draw-impostor-player#openPeek" data-draw-impostor-player-target="peekButton"
+                class="hidden flex-1 rounded-2xl bg-slate-800 border-2 border-slate-700 py-3 text-lg font-black cursor-pointer active:scale-95 transition-transform"><%= t(".peek") %></button>
         <button type="button" data-action="draw-impostor-player#done" data-draw-impostor-player-target="doneButton"
                 class="flex-1 rounded-2xl bg-rose-500 hover:bg-rose-400 py-3 text-lg font-black cursor-pointer active:scale-95 transition-transform disabled:opacity-50"><%= t(".done") %></button>
       </div>

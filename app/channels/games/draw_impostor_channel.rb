@@ -6,7 +6,7 @@ class Games::DrawImpostorChannel < ApplicationCable::Channel
   # Seconds each phase lasts (drawing: a room setting). The host can skip a drawing on show and the
   # discussion; the vote ends once everyone has voted.
   GALLERY_EACH        = 6 # per drawing (the TV replays it in under 3)
-  DISCUSSION_DURATION = 30
+  DISCUSSION_DURATION = 10 # the drawings stay on the TV and the phones through the vote
   VOTE_DURATION       = 30
   VERDICT_DURATION    = 12 # the TV takes 6 to get to the result (draw_impostor/verdict.js)
   GRACE_PERIOD        = 1.5 # after the drawing or the vote runs out, for what's still on its way

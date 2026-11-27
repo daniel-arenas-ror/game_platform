@@ -1,6 +1,7 @@
 # Slug is a public URL (/games/battle-city) — never change it once live.
 name: Battle City
 slug: battle-city
+video_url: https://youtu.be/ayq7ZVhLGKQ # muted loop in the game page header (768px+)
 description: Multiplayer tank battle! Drive your tank from your phone and destroy the
   other tanks.
 tagline: Your phone is the joystick. The TV is the battlefield. Last tank wins!

@@ -99,10 +99,10 @@ class DrawImpostorTest < ActiveSupport::TestCase
     %w[get_ready drawing gallery discussion vote counting].each do |phase|
       set("phase" => phase, "votes" => { @artists.first.id.to_s => @impostor.id.to_s })
       tv = svc.host_state
-      assert_empty tv.keys & %w[impostor sentence votes peek letters verdict], phase
+      assert_empty tv.keys & %w[impostor sentence votes peeks letters verdict], phase
       refute_includes tv.to_json, state["sentence"]
       others = svc.player_state(@artists.first.id)
-      assert_empty others.keys & %w[impostor votes peek letters verdict], phase
+      assert_empty others.keys & %w[impostor votes peeks letters verdict], phase
       assert_equal false, others["is_impostor"]
     end
   end
@@ -152,19 +152,27 @@ class DrawImpostorTest < ActiveSupport::TestCase
 
   # ── Peek ──────────────────────────────────────────────────────────────────
 
-  test "the impostor peeks at one drawing, once in the whole game" do
+  test "the impostor peeks at one drawing, once per round" do
     target = @artists.first
     svc.save_stroke!(target.id, stroke)
     result, strokes = svc.peek!(@impostor.id, target.id)
     assert_equal :peek, result
     assert_equal [ 1 ], strokes.map { _1["id"] }
     assert_equal target.id.to_s, svc.player_state(@impostor.id).dig("peeking", "target"), "a reload carries on"
-
-    assert_nil svc.peek!(@impostor.id, target.id)
-    svc.start_round!
-    svc.save_stroke!(target.id, stroke)
-    assert_nil svc.peek!(@impostor.id, target.id)
+    assert_nil svc.peek!(@impostor.id, @artists[1].id), "one per round"
     assert_equal true, svc.player_state(@impostor.id)["peek_used"]
+
+    svc.start_round!
+    assert_equal false, svc.player_state(@impostor.id)["peek_used"], "a new round, a new peek"
+    assert_nil svc.player_state(@impostor.id)["peeking"]
+    svc.save_stroke!(target.id, stroke)
+    assert_equal :peek, svc.peek!(@impostor.id, target.id).first
+    assert_nil svc.peek!(@impostor.id, target.id)
+    assert_equal [ 1, 2 ], @room.reload.game_state["peeks"].map { _1["round"] }
+
+    game = svc.tap(&:finish_game!)
+    assert_equal [ { "round" => 1, "target" => target.id.to_s }, { "round" => 2, "target" => target.id.to_s } ],
+                 game.public_state["peeks"], "the TV lists every peek at game over"
   end
 
   test "a blank page doesn't spend the peek" do

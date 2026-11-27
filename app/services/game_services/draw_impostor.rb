@@ -1,7 +1,7 @@
 module GameServices
   # Draw Impostor: everyone draws the same secret sentence on their own phone, except one secret
   # impostor (the same one for the whole game) who only sees some of its letters, a few more as the
-  # time passes, and may peek at one player's drawing once in the game. The TV then shows every
+  # time passes, and may peek at one player's drawing once per round. The TV then shows every
   # drawing and everyone votes. The impostor caught = the players win; a wrong vote or a tie uses one
   # of the chances the host set, and with none left the impostor wins. A new sentence each round.
   #
@@ -59,7 +59,7 @@ module GameServices
           "sentence"      => nil,
           "used"          => state["used"].to_a, # sentences already played in this room
           "letters"       => [],
-          "peek"          => nil,
+          "peeks"         => [], # one per round: { round, target, ends_at }
           "done"          => {},
           "gallery"       => [],
           "gallery_index" => nil,
@@ -185,7 +185,7 @@ module GameServices
       (present_ids(state) - state["done"].to_h.keys).empty?
     end
 
-    # The impostor looks at `target_id`'s drawing, once in the whole game. Returns
+    # The impostor looks at `target_id`'s drawing, once per round. Returns
     #   [:peek, strokes] — go on, for PEEK_SECONDS
     #   [:blank, nil]    — nothing drawn there yet: the peek isn't spent
     #   nil              — not allowed
@@ -193,15 +193,15 @@ module GameServices
       pid    = player_id.to_s
       target = target_id.to_s
       state  = fresh_state
-      return nil unless state["phase"] == "drawing" && state["impostor"] == pid && state["peek"].nil?
+      return nil unless state["phase"] == "drawing" && state["impostor"] == pid && !peeked?(state)
       return nil unless target != pid && present_ids(state).include?(target)
 
       strokes = strokes_of(target, state)
       return [ :blank, nil ] if strokes.empty?
 
       peek = { "round" => state["round"], "target" => target, "ends_at" => Time.now.to_f + PEEK_SECONDS }
-      spent = apply(in_phase("drawing").merge("game_state.peek" => nil, "game_state.impostor" => pid),
-                    "$set" => { "game_state.peek" => peek })
+      spent = apply(in_phase("drawing").merge("game_state.peeks.round" => { "$ne" => state["round"] }, "game_state.impostor" => pid),
+                    "$push" => { "game_state.peeks" => peek })
       spent ? [ :peek, strokes ] : nil
     end
 
@@ -311,7 +311,7 @@ module GameServices
     # ── What each screen may see ─────────────────────────────────────────────
 
     # The TV and every phone. Listed one by one, so a secret never gets in by accident: the sentence
-    # shows once its vote is counted, the impostor and the peek at game over (or once caught).
+    # shows once its vote is counted, the impostor and the peeks at game over (or once caught).
     def public_state
       state  = @room.game_state
       phase  = state["phase"]
@@ -327,7 +327,7 @@ module GameServices
       if %w[verdict game_over].include?(phase)
         shown.merge!(state.slice("sentence", "verdict", "winner", "win_reason"))
         shown["impostor"] = state["impostor"] if phase == "game_over" || state["winner"]
-        shown["peek"]     = state["peek"]&.slice("round", "target") if phase == "game_over"
+        shown["peeks"]    = state["peeks"].to_a.map { _1.slice("round", "target") } if phase == "game_over"
       end
       shown
     end
@@ -345,7 +345,7 @@ module GameServices
 
       impostor = state["impostor"] == pid
       shown["is_impostor"] = impostor
-      shown["peek_used"]   = !state["peek"].nil? if impostor
+      shown["peek_used"]   = peeked?(state) if impostor
       shown["my_sentence"] = impostor ? masked_sentence : state["sentence"]
       shown["my_vote"]     = state["votes"].to_h[pid]
       if state["phase"] == "drawing"
@@ -360,9 +360,14 @@ module GameServices
 
     private
 
+    # This round's peek, if the impostor has used it.
+    def round_peek(state) = state["peeks"].to_a.find { _1["round"] == state["round"] }
+
+    def peeked?(state) = !round_peek(state).nil?
+
     # A peek still open (a phone that reloads in the middle of it).
     def current_peek(state)
-      peek = state["peek"]
+      peek = round_peek(state)
       left = peek ? peek["ends_at"] - Time.now.to_f : 0
       { "target" => peek["target"], "strokes" => strokes_of(peek["target"], state), "seconds" => left.round(1) } if left.positive?
     end

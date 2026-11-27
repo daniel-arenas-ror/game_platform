@@ -131,6 +131,7 @@ export default class extends Controller {
     this.skipButtonTarget.classList.toggle("hidden", ![ "gallery", "discussion" ].includes(phase))
     this.skipButtonTarget.disabled    = false
     this.skipButtonTarget.textContent = t(phase === "discussion" ? "draw_impostor.vote_now" : "draw_impostor.next")
+    this.skipButtonTarget.classList.toggle("di-hop", phase === "discussion") // Vote now hops a little
 
     if (phase === "drawing") this.renderTiles()
     const next = phase === "gallery" && previous?.on_show !== state.on_show
@@ -367,7 +368,7 @@ export default class extends Controller {
   }
 
   renderGameOver(justNow) {
-    const { winner, win_reason: reason, impostor, peek } = this.state
+    const { winner, win_reason: reason, impostor, peeks = [] } = this.state
     const name = this.nicknames[impostor]
     this.finalAvatarTarget.replaceChildren(...(name ? [ avatar(name, "size-32") ] : []))
     this.finalTitleTarget.textContent = t(winner === "players" ? "draw_impostor.players_win" : "draw_impostor.impostor_wins")
@@ -376,8 +377,10 @@ export default class extends Controller {
     this.finalHintTarget.textContent = reason === "impostor_left" ? t("draw_impostor.impostor_left")
       : reason === "too_few" ? t("draw_impostor.too_few", { name: name || "?" })
       : t("draw_impostor.impostor_was", { name: name || "?" })
-    const target = this.nicknames[peek?.target]
-    this.finalPeekTarget.textContent = target ? t("draw_impostor.peeked", { name: target, round: peek.round }) : ""
+    // Every peek of the game, round by round: "Peeked at: Ana (round 1), Ben (round 3)".
+    const list = peeks.filter((p) => this.nicknames[p.target])
+      .map((p) => t("draw_impostor.peeked_item", { name: this.nicknames[p.target], round: p.round })).join(", ")
+    this.finalPeekTarget.textContent = list ? t("draw_impostor.peeked", { list }) : ""
     this.renderFinalDrawings()
     if (!justNow) return
     pop(this.finalTitleTarget)
@@ -408,7 +411,9 @@ if (!document.getElementById("draw-impostor-styles")) {
   style.textContent = `
     .di-pencil { animation: di-pencil 1.4s ease-in-out infinite; }
     @keyframes di-pencil { 0%, 100% { transform: rotate(0) } 25% { transform: rotate(-14deg) translateX(-4px) } 75% { transform: rotate(10deg) translateX(4px) } }
-    @media (prefers-reduced-motion: reduce) { .di-pencil { animation: none; } }
+    .di-hop { animation: di-hop 1.6s ease-in-out infinite; }
+    @keyframes di-hop { 0%, 60%, 100% { transform: translateY(0) } 70% { transform: translateY(-8px) } 80% { transform: translateY(0) } 88% { transform: translateY(-3px) } }
+    @media (prefers-reduced-motion: reduce) { .di-pencil, .di-hop { animation: none; } }
   `
   document.head.appendChild(style)
 }

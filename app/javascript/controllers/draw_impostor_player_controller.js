@@ -10,19 +10,17 @@ import { RESULT_MS } from "controllers/draw_impostor/verdict"
 
 const MIN_STEP     = 0.002 // canvas fractions: smaller moves are skipped
 const STROKE_LIMIT = 1000  // points per stroke (the server's max); longer lines continue as a new stroke
-const PEEK_SECONDS = 4     // of the decoy (GameServices::DrawImpostor::PEEK_SECONDS)
 const PANELS       = [ "panelMessage", "panelDraw", "panelVote" ]
 const SECRET_IN    = [ "drawing", "gallery", "discussion", "vote" ]
 
-// A phone. Every phone has the same screen, so a glance at one gives nothing away: the role and the
-// sentence (the impostor: the letters so far) only show while the button is held, and Peek works for
-// everyone, but shows an artist only their own drawing.
+// A phone. The role and the sentence (the impostor: the letters so far) only show while the button is
+// held. Only the impostor's phone has the Peek button.
 export default class extends Controller {
   static values  = { roomCode: String, playerId: String }
   static targets = [
     "countdown", "secretBox", "secretButton", "secretCover", "secret", "role", "sentence",
     ...PANELS, "messageTitle", "messageHint", "canvas", "colors", "sizes", "doneButton",
-    "voteGrid", "voteButton", "peekSheet", "peekTitle", "peekHint", "peekList", "peekPaper", "peekCanvas",
+    "voteGrid", "voteButton", "peekButton", "peekSheet", "peekTitle", "peekHint", "peekList", "peekPaper", "peekCanvas",
     "phaseGameOver", "gameOverTitle", "gameOverHint"
   ]
 
@@ -137,6 +135,7 @@ export default class extends Controller {
       case "drawing":
         if (done) return this.message(t("draw_impostor.done_wait"), t("draw_impostor.done_hint"))
         this.doneButtonTarget.disabled = false
+        this.peekButtonTarget.classList.toggle("hidden", !this.state.is_impostor)
         this.show("panelDraw")
         this.fitDrawing()
         this.onPeeking()
@@ -189,11 +188,11 @@ export default class extends Controller {
   // ── Peek ──────────────────────────────────────────────────────────────────
 
   openPeek() {
-    if (this.locked) return
+    if (this.locked || !this.state.is_impostor) return
     this.endStroke()
-    const { is_impostor: impostor, peek_used: used, players = [] } = this.state
+    const { peek_used: used, players = [] } = this.state
     this.peekTitleTarget.textContent = t("draw_impostor.peek_title")
-    this.peekHintTarget.textContent  = t(!impostor ? "draw_impostor.peek_artist" : used ? "draw_impostor.peek_used" : "draw_impostor.peek_once")
+    this.peekHintTarget.textContent  = t(used ? "draw_impostor.peek_used" : "draw_impostor.peek_once")
     this.peekPaperTarget.classList.add("hidden")
     this.peekListTarget.replaceChildren(...players.filter((id) => id !== this.me && this.nicknames[id]).map((id) => {
       const button = document.createElement("button")
@@ -206,7 +205,7 @@ export default class extends Controller {
       button.addEventListener("click", () => this.peek(id))
       return button
     }))
-    this.enablePeekList(!impostor || !used)
+    this.enablePeekList(!used)
     this.peekSheetTarget.classList.remove("hidden")
   }
 
@@ -222,8 +221,7 @@ export default class extends Controller {
 
   peek(id) {
     this.enablePeekList(false)
-    if (this.state.is_impostor) this.channel.perform("peek", { target_id: id })
-    else this.showPeek(t("draw_impostor.your_drawing"), this.strokes, PEEK_SECONDS)
+    this.channel.perform("peek", { target_id: id })
   }
 
   onPeek({ target_id: id, strokes, seconds }) {
