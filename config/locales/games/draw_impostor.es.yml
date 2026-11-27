@@ -62,6 +62,8 @@ es:
       watching: "Esta ronda solo miras"
       watching_hint: "Dibujarás en la siguiente"
       done_wait: "¡Listo!"
+      fake_done: "Ahora sí, listo"
+      fake_done_hint: "La TV te muestra como listo. Sigue dibujando y vuelve a tocar."
       done_hint: "Esperando a los demás…"
       wait_others: "Esperando a los demás…"
       peek_title: "Espiar un dibujo"

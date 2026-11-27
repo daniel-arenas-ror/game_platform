@@ -96,9 +96,10 @@ class Games::DrawImpostorChannel < ApplicationCable::Channel
     return unless @player
 
     svc = service
-    return unless svc.done!(@player.id)
+    result = svc.done!(@player.id)
+    return unless result
 
-    transmit({ action: "done_ok" })
+    transmit({ action: result == :fake ? "fake_done_ok" : "done_ok" })
     broadcast({ action: "progress", ids: svc.done_ids })
   end
 

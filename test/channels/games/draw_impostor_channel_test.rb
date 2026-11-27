@@ -95,6 +95,18 @@ class Games::DrawImpostorChannelTest < ActionCable::Channel::TestCase
     assert_equal @impostor.id.to_s, sent("voted").first["target_id"]
   end
 
+  test "the impostor's fake Done ticks them for everyone; only their phone hears it was fake" do
+    svc.start_round!
+    phone(@impostor)
+    perform :done
+    assert_equal 1, sent("fake_done_ok").size
+    assert_empty sent("done_ok")
+    assert_equal [ [ @impostor.id.to_s ] ], messages.map { _1["ids"] }
+    refute_includes messages.to_json, "fake"
+    perform :done
+    assert_equal 1, sent("done_ok").size
+  end
+
   test "host actions are refused to a phone" do
     svc.start_round!
     svc.start_discussion!(30)

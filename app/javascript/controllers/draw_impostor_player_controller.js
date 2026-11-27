@@ -14,18 +14,20 @@ const PANELS       = [ "panelMessage", "panelDraw", "panelVote" ]
 const SECRET_IN    = [ "drawing", "gallery", "discussion", "vote" ]
 
 // A phone. The role and the sentence (the impostor: the letters so far) only show while the button is
-// held. Only the impostor's phone has the Peek button.
+// held. Only the impostor's phone has the Peek button. The impostor's first Done is a fake one: the TV
+// ticks them, but they keep drawing until they tap Done again.
 export default class extends Controller {
   static values  = { roomCode: String, playerId: String }
   static targets = [
     "countdown", "secretBox", "secretButton", "secretCover", "secret", "role", "sentence",
-    ...PANELS, "messageTitle", "messageHint", "canvas", "colors", "sizes", "doneButton",
+    ...PANELS, "messageTitle", "messageHint", "canvas", "colors", "sizes", "doneButton", "fakeHint",
     "voteGrid", "voteButton", "peekButton", "peekSheet", "peekTitle", "peekHint", "peekList", "peekPaper", "peekCanvas",
     "phaseGameOver", "gameOverTitle", "gameOverHint"
   ]
 
   connect() {
     this.state     = null
+    this.doneLabel = this.doneButtonTarget.textContent.trim()
     this.nicknames = {}
     this.drawings  = {} // player id → strokes of this round (from the gallery on)
     this.strokes   = []
@@ -70,6 +72,7 @@ export default class extends Controller {
       case "letters":        this.onLetters(data.sentence); break
       case "drawing":        this.keepDrawings([ data.drawing ]); break
       case "drawings":       this.keepDrawings(data.drawings); if (this.state?.phase === "vote") this.showVote(); break
+      case "fake_done_ok":   if (this.state) { this.state.my_fake_done = true; this.render() } break
       case "done_ok":        if (this.state) { this.state.my_done = true; this.render() } break
       case "peek":           this.onPeek(data); break
       case "peek_blank":     this.peekHintTarget.textContent = t("draw_impostor.peek_blank", { name: this.nicknames[data.target_id] || "?" }); this.enablePeekList(true); break
@@ -136,6 +139,7 @@ export default class extends Controller {
         if (done) return this.message(t("draw_impostor.done_wait"), t("draw_impostor.done_hint"))
         this.doneButtonTarget.disabled = false
         this.peekButtonTarget.classList.toggle("hidden", !this.state.is_impostor)
+        this.renderDoneButton()
         this.show("panelDraw")
         this.fitDrawing()
         this.onPeeking()
@@ -262,6 +266,14 @@ export default class extends Controller {
     if (this.panelDrawTarget.classList.contains("hidden") || this.pointerId !== null) return
     fitCanvas(this.canvasTarget)
     redraw(this.canvasTarget, this.strokes)
+  }
+
+  // The impostor's Done after the fake one says so.
+  renderDoneButton() {
+    const faked = this.state.is_impostor && this.state.my_fake_done
+    this.doneButtonTarget.textContent = faked ? t("draw_impostor.fake_done") : this.doneLabel
+    this.fakeHintTarget.textContent   = faked ? t("draw_impostor.fake_done_hint") : ""
+    this.fakeHintTarget.classList.toggle("hidden", !faked)
   }
 
   done() {

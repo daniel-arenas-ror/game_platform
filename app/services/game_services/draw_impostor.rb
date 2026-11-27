@@ -10,7 +10,7 @@ module GameServices
   class DrawImpostor < Base
     CHANCES         = [ 1, 2, 3 ].freeze
     DEFAULT_CHANCES = 3
-    DRAW_TIMES        = [ 45, 60, 90 ].freeze
+    DRAW_TIMES        = [ 60, 90, 120 ].freeze
     DEFAULT_DRAW_TIME = 60
     MIN_VOTERS        = 3 # with fewer players left a vote means nothing: the game ends
 
@@ -61,6 +61,7 @@ module GameServices
           "letters"       => [],
           "peeks"         => [], # one per round: { round, target, ends_at }
           "done"          => {},
+          "fake_done"     => false, # the impostor's fake Done: a tick on the TV, still drawing
           "gallery"       => [],
           "gallery_index" => nil,
           "votes"         => {},
@@ -140,7 +141,7 @@ module GameServices
                    "game_state.sentence" => sentence, "game_state.used" => [ *used, sentence ],
                    "game_state.letters" => self.class.letter_order(sentence),
                    "game_state.draw_started_at" => Time.now.to_f, "game_state.draw_ended_at" => nil,
-                   "game_state.done" => {}, "game_state.votes" => {}, "game_state.verdict" => nil,
+                   "game_state.done" => {}, "game_state.fake_done" => false, "game_state.votes" => {}, "game_state.verdict" => nil,
                    "game_state.gallery" => [], "game_state.gallery_index" => nil)
     end
 
@@ -164,10 +165,17 @@ module GameServices
     end
 
     # The player taps Done. They can't draw any more this round.
+    # A player has finished drawing. The impostor's first Done is a fake one (returns :fake): the TV
+    # ticks them like everyone else, but they keep drawing until they tap Done again. Only real Dones
+    # end the drawing early.
     def done!(player_id)
       pid   = player_id.to_s
       state = fresh_state
       return false unless state["phase"] == "drawing" && present_ids(state).include?(pid)
+      if state["impostor"] == pid && !state["fake_done"]
+        return apply(in_phase("drawing").merge("game_state.round" => state["round"], "game_state.fake_done" => { "$ne" => true }),
+                     "$set" => { "game_state.fake_done" => true }) && :fake
+      end
       return false unless drawing_update(pid, {}, "$set" => { "done" => true })
 
       apply(in_phase("drawing").merge("game_state.round" => state["round"]), "$set" => { "game_state.done.#{pid}" => true })
@@ -175,7 +183,7 @@ module GameServices
 
     def done_ids
       state = fresh_state
-      state["done"].to_h.keys & present_ids(state)
+      shown_done(state) & present_ids(state)
     end
 
     def drawing_over?
@@ -318,7 +326,7 @@ module GameServices
       shown  = state.slice("game_id", "phase", "round", "chances", "chances_left", "draw_time", "ready_ends_at")
       shown["players"]      = present_ids(state)
       shown["seconds_left"] = seconds_left
-      shown["done_ids"]     = state["done"].to_h.keys if phase == "drawing"
+      shown["done_ids"]     = shown_done(state) if phase == "drawing"
       shown["gallery"]      = state["gallery"].to_a if %w[discussion vote verdict game_over].include?(phase)
       shown["gallery_size"] = gallery_size
       shown["gallery_index"] = state["gallery_index"]
@@ -352,6 +360,7 @@ module GameServices
         shown["my_strokes"] = strokes_of(pid, state)
         shown["my_done"]    = state["done"].to_h.key?(pid)
         shown["peeking"]    = current_peek(state) if impostor
+        shown["my_fake_done"] = !!state["fake_done"] if impostor
       end
       shown
     end
@@ -359,6 +368,12 @@ module GameServices
     def impostor_id = @room.game_state["impostor"]
 
     private
+
+    # Who the screens show as done: the real ones, plus the impostor after a fake Done.
+    def shown_done(state)
+      ids = state["done"].to_h.keys
+      state["fake_done"] && state["impostor"] ? (ids | [ state["impostor"] ]) : ids
+    end
 
     # This round's peek, if the impostor has used it.
     def round_peek(state) = state["peeks"].to_a.find { _1["round"] == state["round"] }

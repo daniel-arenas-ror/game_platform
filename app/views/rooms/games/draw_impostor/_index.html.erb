@@ -126,6 +126,8 @@
         <button type="button" data-action="draw-impostor-player#clear"
                 class="h-11 px-3 rounded-xl bg-slate-800 border border-slate-700 font-bold text-sm cursor-pointer active:scale-95 transition-transform"><%= t(".clear") %></button>
       </div>
+      <%# The impostor after a fake Done %>
+      <p data-draw-impostor-player-target="fakeHint" class="hidden mt-3 mr-16 text-center text-sm font-bold text-rose-300 text-balance"></p>
       <div class="flex gap-3 mt-3 mr-16">
         <%# Only the impostor's phone shows it %>
         <button type="button" data-action="draw-impostor-player#openPeek" data-draw-impostor-player-target="peekButton"

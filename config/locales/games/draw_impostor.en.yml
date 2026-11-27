@@ -63,6 +63,8 @@ en:
       watching_hint: "You'll draw in the next one"
       done_wait: "Done!"
       done_hint: "Waiting for the others…"
+      fake_done: "Done for real"
+      fake_done_hint: "The TV shows you as done. Keep drawing, then tap again."
       wait_others: "Waiting for the others…"
       peek_title: "Peek at a drawing"
       peek_once: "Pick a player. You can do this only ONCE per round."

@@ -5,7 +5,7 @@ class DrawImpostorTest < ActiveSupport::TestCase
 
   setup do
     @game = Game.create!(name: "Draw Impostor #{SecureRandom.hex(3)}", code: "draw_impostor", description: "x")
-    @room = Room.create!(game: @game, game_state: { "chances" => "2", "draw_time" => "45" })
+    @room = Room.create!(game: @game, game_state: { "chances" => "2", "draw_time" => "120" })
     @players = %w[Ana Bob Cleo Dan].map { |name| @room.players.create!(nickname: name) }
     svc.setup_game!
     @impostor = @players.find { _1.id.to_s == state["impostor"] }
@@ -33,7 +33,7 @@ class DrawImpostorTest < ActiveSupport::TestCase
   end
 
   test "setup reads the settings, falls back to the defaults and picks one impostor" do
-    assert_equal [ 2, 2, 45 ], state.values_at("chances", "chances_left", "draw_time")
+    assert_equal [ 2, 2, 120 ], state.values_at("chances", "chances_left", "draw_time")
     assert_includes @players.map { _1.id.to_s }, state["impostor"]
 
     room = Room.create!(game: @game, game_state: { "chances" => "9", "draw_time" => "5" })
@@ -133,9 +133,30 @@ class DrawImpostorTest < ActiveSupport::TestCase
 
   test "everyone done ends the drawing, but not before half the time" do
     @players.each { svc.done!(_1.id) }
+    svc.done!(@impostor.id) # the second one is real
     refute svc.drawing_over?
-    set("draw_started_at" => Time.now.to_f - 23)
+    set("draw_started_at" => Time.now.to_f - 61)
     assert svc.drawing_over?
+  end
+
+  test "the impostor's first Done is fake: ticked on the TV, still drawing" do
+    set("draw_started_at" => Time.now.to_f - 61)
+    @artists.each { svc.done!(_1.id) }
+    assert_equal :fake, svc.done!(@impostor.id)
+    assert_equal @players.map { _1.id.to_s }.sort, svc.done_ids.sort, "every screen sees a tick"
+    assert_equal svc.done_ids.sort, svc.public_state["done_ids"].sort
+    refute svc.drawing_over?, "the drawing goes on"
+    assert svc.save_stroke!(@impostor.id, stroke)
+    assert_equal [ false, true ], svc.player_state(@impostor.id).values_at("my_done", "my_fake_done")
+    assert_nil svc.player_state(@artists.first.id)["my_fake_done"], "only the impostor's phone knows"
+
+    assert_equal true, svc.done!(@impostor.id)
+    assert svc.drawing_over?
+    refute svc.save_stroke!(@impostor.id, stroke(2))
+    assert_equal @players.size, svc.done_ids.size
+
+    svc.start_round!
+    assert_equal false, svc.player_state(@impostor.id)["my_fake_done"], "a new fake each round"
   end
 
   test "a player who comes in mid-round watches, and draws from the next one" do
@@ -260,8 +281,8 @@ class DrawImpostorTest < ActiveSupport::TestCase
   test "an artist leaving holds nobody up; too few left ends the game" do
     PlayerRemover.new(@artists[0]).remove!
     assert_nil state["winner"]
-    set("draw_started_at" => Time.now.to_f - 23)
-    [ *@artists[1..], @impostor ].each { svc.done!(_1.id) }
+    set("draw_started_at" => Time.now.to_f - 61)
+    [ *@artists[1..], @impostor, @impostor ].each { svc.done!(_1.id) } # the impostor: fake, then real
     assert svc.drawing_over?
 
     PlayerRemover.new(@artists[1]).remove!
