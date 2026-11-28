@@ -51,6 +51,8 @@ Rails.application.routes.draw do
     get "about",   to: "pages#about",   as: :about
     get "contact", to: "pages#contact", as: :contact
     get "christmas-games", to: "pages#christmas", as: :christmas
+    get "blog", to: "blog#index", as: :blog
+    get "blog/:slug", to: "blog#show", as: :blog_post
     get "solo-games", to: "solo_games#index", as: :solo_games
     get "solo-games/challenges/:code", to: "solo_games#challenge", as: :solo_challenge
     get "solo-games/:slug", to: "solo#show", as: :solo_game # a game played alone, on one screen

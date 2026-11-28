@@ -18,7 +18,8 @@ module AdsHelper
   ADS_ALLOWED = {
     "home"  => %w[index],
     "games" => %w[index show],
-    "pages" => %w[about christmas]
+    "pages" => %w[about christmas],
+    "blog"  => %w[index show]
   }.freeze
 
   def ads_allowed?

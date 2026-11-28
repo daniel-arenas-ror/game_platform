@@ -12,13 +12,14 @@
     <meta name="mobile-web-app-capable" content="yes">
     <link rel="canonical" href="<%= canonical_url %>">
     <% if site_header? && @room.nil? %>
-      <% I18n.available_locales.each do |locale| %>
-        <link rel="alternate" hreflang="<%= locale %>" href="<%= locale_url_for(locale) %>">
+      <% alternates = page_alternates %>
+      <% alternates.each do |locale, href| %>
+        <link rel="alternate" hreflang="<%= locale %>" href="<%= href %>">
       <% end %>
-      <link rel="alternate" hreflang="x-default" href="<%= locale_url_for(I18n.default_locale) %>">
+      <link rel="alternate" hreflang="x-default" href="<%= alternates[I18n.default_locale] || alternates.values.first %>">
     <% end %>
 
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="<%= content_for?(:og_type) ? yield(:og_type) : "website" %>">
     <meta property="og:locale" content="<%= t("seo.og_locale") %>">
     <meta property="og:site_name" content="<%= SeoHelper::SITE_NAME %>">
     <meta property="og:title" content="<%= page_title %>">

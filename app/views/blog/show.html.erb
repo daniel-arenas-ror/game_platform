@@ -1,0 +1,78 @@
+<% content_for :title, @post.page_title %>
+<% content_for :description, @post.meta_description.presence || @post.subtitle.presence || truncate(strip_tags(blog_markdown(@post.body)).squish, length: 155) %>
+<% content_for :og_type, "article" %>
+<% content_for :head do %>
+  <meta property="article:published_time" content="<%= @post.published_at.iso8601 %>">
+  <script type="application/ld+json"><%= raw json_escape(blog_post_structured_data(@post).to_json) %></script>
+<% end %>
+<% link_css = "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400" %>
+
+<div class="bg-slate-900 overflow-x-clip" data-controller="reveal">
+  <article lang="<%= @post.locale %>" class="px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pb-24">
+    <div class="max-w-3xl mx-auto">
+      <nav aria-label="<%= t(".breadcrumb") %>" class="mb-10 text-sm text-slate-400">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><%= link_to t("game_pages.home"), root_path, class: "hover:text-white transition-colors #{link_css}" %></li>
+          <li aria-hidden="true" class="text-slate-600">/</li>
+          <li><%= link_to t("blog.index.title"), blog_path, class: "hover:text-white transition-colors #{link_css}" %></li>
+          <li aria-hidden="true" class="text-slate-600">/</li>
+          <li aria-current="page" class="text-slate-200 line-clamp-1"><%= @post.title %></li>
+        </ol>
+      </nav>
+
+      <header>
+        <p class="eyebrow text-purple-300 mb-4">
+          <time datetime="<%= @post.published_at.to_date.iso8601 %>"><%= blog_date(@post) %></time>
+          · <%= t("blog.reading_time", count: blog_reading_minutes(@post)) %>
+        </p>
+        <h1 class="text-display text-4xl sm:text-6xl text-white text-balance"><%= @post.title %></h1>
+        <% if @post.subtitle.present? %>
+          <p class="mt-5 text-xl sm:text-2xl text-slate-300 text-pretty"><%= @post.subtitle %></p>
+        <% end %>
+        <p class="mt-6 text-sm text-slate-400">
+          <%= t(".by_html", author: link_to(BlogHelper::BLOG_AUTHOR, about_path, class: "font-semibold text-slate-200 hover:text-white #{link_css}")) %>
+          <% if @translation %>
+            · <%= link_to t(".other_language.#{@translation.locale}"), blog_post_full_path(@translation),
+                    hreflang: @translation.locale, lang: @translation.locale, class: "font-semibold text-purple-300 hover:text-purple-200 #{link_css}" %>
+          <% end %>
+        </p>
+      </header>
+
+      <%= render "blog/video", post: @post if @post.youtube_id %>
+
+      <div class="blog-body mt-10"><%= blog_markdown(@post.body) %></div>
+    </div>
+  </article>
+
+  <%= ad_slot :page, css: "px-4 sm:px-6 lg:px-8 pb-16 max-w-3xl mx-auto" %>
+
+  <% if @games.any? %>
+    <section class="px-4 sm:px-6 lg:px-8 py-20 sm:py-24 border-t border-slate-800 bg-slate-950" aria-labelledby="post-games">
+      <div class="max-w-6xl mx-auto">
+        <p class="eyebrow text-purple-300 mb-3"><%= t(".games_eyebrow") %></p>
+        <h2 id="post-games" class="text-display text-4xl sm:text-5xl text-white text-balance mb-12"><%= t(".games_title", count: @games.size) %></h2>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
+          <% @games.each do |game| %>
+            <li data-reveal="scale"><%= render "games/card", game: game, sizes: "(min-width: 1024px) 360px, (min-width: 640px) 48vw, 100vw" %></li>
+          <% end %>
+        </ul>
+      </div>
+    </section>
+  <% end %>
+
+  <% if @more_posts.any? %>
+    <section class="px-4 sm:px-6 lg:px-8 py-20 sm:py-24 border-t border-slate-800" aria-labelledby="more-posts">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-12">
+          <h2 id="more-posts" class="text-display text-4xl sm:text-5xl text-white text-balance"><%= t(".more_title") %></h2>
+          <%= link_to "#{t(".all_posts")} →", blog_path, class: "font-bold text-purple-300 hover:text-purple-200 #{link_css}" %>
+        </div>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
+          <% @more_posts.each do |post| %>
+            <li data-reveal><%= render "blog/card", post: post, heading: :h3 %></li>
+          <% end %>
+        </ul>
+      </div>
+    </section>
+  <% end %>
+</div>

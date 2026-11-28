@@ -45,7 +45,7 @@ class AdminPostsTest < ActionDispatch::IntegrationTest
     assert_select "select#post_locale option[selected][value=es]"
 
     title = "Test Juegos #{@tag}"
-    assert_difference -> { Post.count } do
+    assert_difference -> { Post.where(title:).count } do
       post admin_posts_path, params: { post: {
         title:, subtitle: "Para todos", body: "# Hola\n\n<script>x</script>Texto", locale: "es", active: "1",
         meta_description: "Ideas", youtube_url: "https://youtu.be/dQw4w9WgXcQ",

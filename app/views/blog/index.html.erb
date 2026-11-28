@@ -1,0 +1,40 @@
+<% content_for :title, t(".title") %>
+<% content_for :description, t(".description") %>
+<% content_for :head do %>
+  <%# An empty blog is a thin page: kept out of Google until the first post is up %>
+  <meta name="robots" content="noindex, follow">
+<% end if @posts.empty? %>
+<% link_css = "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400" %>
+
+<div class="bg-slate-900 overflow-x-clip" data-controller="reveal">
+  <section class="px-4 sm:px-6 lg:px-8 pt-8 pb-12 sm:pb-16">
+    <div class="max-w-6xl mx-auto">
+      <nav aria-label="<%= t(".breadcrumb") %>" class="mb-10 text-sm text-slate-400">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li><%= link_to t("game_pages.home"), root_path, class: "hover:text-white transition-colors #{link_css}" %></li>
+          <li aria-hidden="true" class="text-slate-600">/</li>
+          <li aria-current="page" class="text-slate-200"><%= t(".title") %></li>
+        </ol>
+      </nav>
+      <p class="eyebrow text-purple-300 mb-3"><%= t(".eyebrow") %></p>
+      <h1 class="text-display text-5xl sm:text-7xl text-white text-balance"><%= t(".heading") %></h1>
+      <p class="mt-6 max-w-2xl text-lg sm:text-xl text-slate-300 text-pretty"><%= t(".intro") %></p>
+    </div>
+  </section>
+
+  <section class="px-4 sm:px-6 lg:px-8 pb-20 sm:pb-24" aria-label="<%= t(".posts") %>">
+    <div class="max-w-6xl mx-auto">
+      <% if @posts.empty? %>
+        <p class="rounded-3xl border-2 border-dashed border-slate-700 px-6 py-16 text-center text-lg text-slate-400"><%= t(".empty") %></p>
+      <% else %>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-stagger>
+          <% @posts.each do |post| %>
+            <li data-reveal><%= render "blog/card", post: post %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+  </section>
+
+  <%= ad_slot :page, css: "px-4 sm:px-6 lg:px-8 pb-20 max-w-3xl mx-auto" if @posts.any? %>
+</div>

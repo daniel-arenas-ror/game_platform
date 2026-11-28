@@ -34,6 +34,7 @@
         <div>
           <p class="eyebrow text-slate-400"><%= t(".info") %></p>
           <ul class="mt-3 space-y-1 text-sm font-semibold">
+            <li><%= link_to t(".blog"),    blog_path,    class: footer_link %></li>
             <li><%= link_to t(".about"),   about_path,   class: footer_link %></li>
             <li><%= link_to t(".contact"), contact_path, class: footer_link %></li>
             <li><%= link_to t(".privacy"), privacy_path, class: footer_link %></li>

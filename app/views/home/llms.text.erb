@@ -31,6 +31,9 @@
 
 - [About <%= SeoHelper::SITE_NAME %>](<%= about_url %>): what it is, quick facts, how to start, FAQ.
 - [All games](<%= games_url %>)
+<% if Post.published.exists? -%>
+- [Blog](<%= blog_url %>): game night ideas, how the games work, stories from the groups who play.
+<% end -%>
 - [Join a room](<%= find_room_url %>): players type the 4-letter room code here.
 - [Contact](<%= contact_url %>)
 - [Privacy Policy](<%= privacy_url %>)

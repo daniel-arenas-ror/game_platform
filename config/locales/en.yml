@@ -60,6 +60,7 @@ en:
       games: "Games"
       join: "Join"
     footer:
+      blog: "Blog"
       christmas: "Christmas games"
       solo_games: "Solo games"
       tagline: "Free party games"
@@ -273,6 +274,34 @@ en:
       back: "← Back to games"
 
   # GamePagesHelper
+  blog:
+    read: "Read the article"
+    reading_time:
+      one: "%{count} min read"
+      other: "%{count} min read"
+    index:
+      title: "Blog"
+      description: "Ideas for game nights, classrooms and team events, how our party games work, and what we learn from the groups who play them."
+      breadcrumb: "Breadcrumb"
+      eyebrow: "The Grouparty blog"
+      heading: "Game night ideas & stories"
+      intro: "Ideas for parties, classrooms and team events, how each game works behind the scenes, and what we learn from the groups who play them."
+      posts: "Articles"
+      empty: "The first articles are on their way."
+    show:
+      breadcrumb: "Breadcrumb"
+      by_html: "By %{author}"
+      play: "Play the video: %{title}"
+      watch: "Watch the video"
+      other_language:
+        en: "Read in English"
+        es: "Leer en español"
+      games_eyebrow: "Play it now"
+      games_title:
+        one: "The game from this article"
+        other: "The games from this article"
+      more_title: "More from the blog"
+      all_posts: "All articles"
   game_pages:
     categories:
       social: "Social game"

@@ -54,6 +54,7 @@ es:
       games: "Juegos"
       join: "Unirse"
     footer:
+      blog: "Blog"
       christmas: "Juegos de Navidad"
       solo_games: "Juegos en solitario"
       tagline: "Juegos de fiesta gratis"
@@ -264,6 +265,34 @@ es:
     header:
       back: "← Volver a los juegos"
 
+  blog:
+    read: "Leer el artículo"
+    reading_time:
+      one: "%{count} min de lectura"
+      other: "%{count} min de lectura"
+    index:
+      title: "Blog"
+      description: "Ideas para noches de juegos, clases y eventos de equipo, cómo funcionan nuestros juegos de fiesta y lo que aprendemos de los grupos que los juegan."
+      breadcrumb: "Ruta de navegación"
+      eyebrow: "El blog de Grouparty"
+      heading: "Ideas e historias para jugar en grupo"
+      intro: "Ideas para fiestas, clases y eventos de equipo, cómo funciona cada juego por dentro y lo que aprendemos de los grupos que los juegan."
+      posts: "Artículos"
+      empty: "Los primeros artículos están en camino."
+    show:
+      breadcrumb: "Ruta de navegación"
+      by_html: "Por %{author}"
+      play: "Reproducir el video: %{title}"
+      watch: "Ver el video"
+      other_language:
+        en: "Read in English"
+        es: "Leer en español"
+      games_eyebrow: "Juega ahora"
+      games_title:
+        one: "El juego de este artículo"
+        other: "Los juegos de este artículo"
+      more_title: "Más del blog"
+      all_posts: "Todos los artículos"
   game_pages:
     categories:
       social: "Juego social"
