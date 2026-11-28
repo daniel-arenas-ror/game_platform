@@ -1,0 +1,13 @@
+<% content_for :title, "Edit · #{@post.title}" %>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <%= link_to "← Preview", admin_post_path(@post), class: "text-sm font-semibold text-slate-400 hover:text-white" %>
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight text-white">Edit post</h1>
+  </div>
+  <%= button_to "Delete post", admin_post_path(@post), method: :delete,
+        form: { data: { turbo_confirm: "Delete “#{@post.title}” for good?" } },
+        class: "rounded-lg border border-red-500/40 px-4 py-2 font-semibold text-red-300 hover:bg-red-500/10 cursor-pointer" %>
+</div>
+
+<%= render "form", post: @post %>

@@ -59,22 +59,8 @@ class Game
   validates :slug, presence: true, format: { with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/ }
   validate { errors.add(:video_url, "isn't a YouTube video link") if video_url.present? && youtube_id.nil? }
 
-  YOUTUBE_ID = /\A[\w-]{11}\z/
-  YOUTUBE_HOSTS = %w[youtube.com www.youtube.com m.youtube.com youtube-nocookie.com www.youtube-nocookie.com].freeze
-
   # The 11-character YouTube video id from video_url, or nil.
-  def youtube_id
-    uri = URI.parse(video_url.to_s.strip)
-    id =
-      if uri.host == "youtu.be"
-        uri.path.delete_prefix("/")
-      elsif YOUTUBE_HOSTS.include?(uri.host)
-        Rack::Utils.parse_query(uri.query.to_s)["v"] || uri.path[%r{\A/(?:shorts|embed|live)/([^/]+)}, 1]
-      end
-    id if id.to_s.match?(YOUTUBE_ID)
-  rescue URI::InvalidURIError
-    nil
-  end
+  def youtube_id = YoutubeLink.id(video_url)
 
   def self.catalog
     in_catalog_order(visible.to_a)

@@ -18,14 +18,25 @@ module AdminHelper
     "finished" => ROOM_STATUS_STYLES["finished"]
   }.freeze
 
+  POST_STATUS_STYLES = {
+    "live"      => ROOM_STATUS_STYLES["playing"],
+    "scheduled" => ROOM_STATUS_STYLES["lobby"],
+    "draft"     => ROOM_STATUS_STYLES["finished"]
+  }.freeze
+
   # The pages in the admin menu: label, path helper and the controller that marks it current.
   def admin_menu
     [ [ "Dashboard", admin_root_path, "admin/dashboard" ], [ "Rooms", admin_rooms_path, "admin/rooms" ],
-      [ "Games", admin_games_path, "admin/games" ], [ "Challenges", admin_challenges_path, "admin/challenges" ] ]
+      [ "Games", admin_games_path, "admin/games" ], [ "Challenges", admin_challenges_path, "admin/challenges" ],
+      [ "Blog", admin_posts_path, "admin/posts" ] ]
   end
 
   def admin_room_status(status)
     tag.span(status, class: "inline-block rounded-md border px-2 py-0.5 text-xs font-bold #{ROOM_STATUS_STYLES.fetch(status.to_s, ROOM_STATUS_STYLES["finished"])}")
+  end
+
+  def admin_post_status(status)
+    tag.span(status, class: "inline-block rounded-md border px-2 py-0.5 text-xs font-bold #{POST_STATUS_STYLES.fetch(status)}")
   end
 
   def admin_challenge_status(status)

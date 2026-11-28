@@ -64,3 +64,6 @@ gem 'rqrcode'
 gem "devise", "~> 5.0"
 # Spanish defaults for dates, numbers and validation messages.
 gem "rails-i18n", "~> 8.0"
+
+# Markdown for the blog posts (GitHub-flavoured; raw HTML is dropped).
+gem "commonmarker", "~> 2.0"

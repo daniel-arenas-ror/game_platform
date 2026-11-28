@@ -1,0 +1,45 @@
+<% content_for :title, @post.title %>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <%= link_to "← Blog", admin_posts_path, class: "text-sm font-semibold text-slate-400 hover:text-white" %>
+    <p class="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-400">
+      <%= admin_post_status(@post.status) %>
+      <span class="font-bold uppercase text-white"><%= @post.locale %></span>
+      <span>/blog/<%= @post.slug %></span>
+      <span>· <%= admin_time(@post.published_at) %></span>
+      <% if @post.translation %>
+        <span>· Translation: <%= link_to @post.translation.title, admin_post_path(@post.translation), class: "text-purple-300 hover:text-purple-200" %></span>
+      <% end %>
+    </p>
+  </div>
+  <%= link_to "Edit", edit_admin_post_path(@post), class: "rounded-lg bg-purple-600 px-5 py-2 font-semibold text-white hover:bg-purple-500" %>
+</div>
+
+<%# How Google shows it %>
+<section aria-label="Search result" class="mt-6 rounded-2xl border border-slate-800 bg-slate-900 p-5">
+  <p class="text-xs font-black uppercase tracking-widest text-slate-500">On Google</p>
+  <p class="mt-2 text-lg font-semibold text-blue-300"><%= @post.page_title %> | <%= SeoHelper::SITE_NAME %></p>
+  <p class="mt-1 text-sm text-slate-400"><%= @post.meta_description.presence || "No meta description: Google will pick some text from the post." %></p>
+</section>
+
+<%# The article, as the blog will show it %>
+<article lang="<%= @post.locale %>" class="mt-6 rounded-2xl border border-slate-800 bg-slate-950 px-5 py-10 sm:px-10">
+  <div class="mx-auto max-w-3xl">
+    <h1 class="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl"><%= @post.title %></h1>
+    <% if @post.subtitle.present? %>
+      <p class="mt-4 text-xl text-slate-400"><%= @post.subtitle %></p>
+    <% end %>
+    <% if @post.youtube_id %>
+      <img src="https://i.ytimg.com/vi/<%= @post.youtube_id %>/hqdefault.jpg" alt="YouTube video thumbnail"
+           class="mt-8 aspect-video w-full rounded-3xl border border-slate-800 object-cover">
+    <% end %>
+    <div class="blog-body mt-10"><%= blog_markdown(@post.body) %></div>
+    <% if @post.games.any? %>
+      <p class="mt-12 text-xs font-black uppercase tracking-widest text-slate-500">Games in this post</p>
+      <ul class="mt-2 flex flex-wrap gap-2">
+        <% @post.games.each do |game| %><li class="chip"><%= game.name %></li><% end %>
+      </ul>
+    <% end %>
+  </div>
+</article>

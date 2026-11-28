@@ -32,6 +32,7 @@ Rails.application.routes.draw do
       resources :challenges, only: %i[index show create] do # the weekly solo challenges
         resources :entries, only: :destroy, controller: "challenge_entries"
       end
+      resources :posts # the blog
     end
   end
 
