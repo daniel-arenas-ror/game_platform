@@ -1,5 +1,5 @@
 <% content_for :title, @post.page_title %>
-<% content_for :description, @post.meta_description.presence || @post.subtitle.presence || truncate(strip_tags(blog_markdown(@post.body)).squish, length: 155) %>
+<% content_for :description, @post.meta_description.presence || @post.subtitle.presence || truncate(strip_tags(blog_markdown(@post.body)).squish.gsub(BlogHelper::AD_MARKER, "").squish, length: 155) %>
 <% content_for :og_type, "article" %>
 <% content_for :head do %>
   <meta property="article:published_time" content="<%= @post.published_at.iso8601 %>">
@@ -38,13 +38,19 @@
         </p>
       </header>
 
+      <%= ad_slot :blog_top, css: "mt-10" %>
+
       <%= render "blog/video", post: @post if @post.youtube_id %>
 
-      <div class="blog-body mt-10"><%= blog_markdown(@post.body) %></div>
+      <%# The text, with an in-article ad between its pieces (BlogHelper#blog_body_parts) %>
+      <% blog_body_parts(@post.body).each_with_index do |part, i| %>
+        <%= ad_slot :blog_middle, css: "my-12", format: "fluid", layout: "in-article" if i.positive? %>
+        <div class="blog-body <%= "mt-10" if i.zero? %>"><%= part %></div>
+      <% end %>
     </div>
   </article>
 
-  <%= ad_slot :page, css: "px-4 sm:px-6 lg:px-8 pb-16 max-w-3xl mx-auto" %>
+  <%= ad_slot :blog_end, css: "px-4 sm:px-6 lg:px-8 pb-16 max-w-3xl mx-auto" %>
 
   <% if @games.any? %>
     <section class="px-4 sm:px-6 lg:px-8 py-20 sm:py-24 border-t border-slate-800 bg-slate-950" aria-labelledby="post-games">

@@ -34,7 +34,12 @@
       <img src="https://i.ytimg.com/vi/<%= @post.youtube_id %>/hqdefault.jpg" alt="YouTube video thumbnail"
            class="mt-8 aspect-video w-full rounded-3xl border border-slate-800 object-cover">
     <% end %>
-    <div class="blog-body mt-10"><%= blog_markdown(@post.body) %></div>
+    <% blog_body_parts(@post.body).each_with_index do |part, i| %>
+      <% if i.positive? %>
+        <p class="my-10 rounded-xl border-2 border-dashed border-slate-700 py-6 text-center text-xs font-mono text-slate-500">Ad (in the middle of the text)</p>
+      <% end %>
+      <div class="blog-body <%= "mt-10" if i.zero? %>"><%= part %></div>
+    <% end %>
     <% if @post.games.any? %>
       <p class="mt-12 text-xs font-black uppercase tracking-widest text-slate-500">Games in this post</p>
       <ul class="mt-2 flex flex-wrap gap-2">

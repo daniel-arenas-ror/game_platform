@@ -11,7 +11,11 @@ module AdsHelper
     home:      nil,
     games:     nil,
     page:      nil,
-    game_over: nil
+    game_over: nil,
+    # Blog posts: one each at the top, in the middle of the text (in-article) and at the end.
+    blog_top:    nil,
+    blog_middle: nil,
+    blog_end:    nil
   }.freeze
 
   # controller => actions that may show ads
@@ -43,9 +47,10 @@ module AdsHelper
   end
 
   # Renders one responsive ad unit. In development a dashed box shows where the ad will go.
-  def ad_slot(placement, css: "")
+  # format/layout: AdSense's unit type ("fluid" + "in-article" for an ad inside an article's text).
+  def ad_slot(placement, css: "", format: "auto", layout: nil)
     return unless ads_allowed?
 
-    render "shared/ad_slot", placement: placement, slot_id: AD_SLOTS[placement], extra_class: css
+    render "shared/ad_slot", placement: placement, slot_id: AD_SLOTS[placement], extra_class: css, format:, layout:
   end
 end

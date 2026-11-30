@@ -60,9 +60,14 @@ class BlogControllerTest < ActionDispatch::IntegrationTest
     assert_equal "dQw4w9WgXcQ", article.dig("video", "embedUrl").split("/").last
   end
 
-  test "ads are allowed on the blog" do
+  test "a post has an ad at the top, one in the text and one at the end" do
+    @en.update!(body: "Intro\n\n[ad]\n\n## Second half\n\nMore")
     get blog_post_path(slug: @en.slug)
-    assert_select "aside", minimum: 1 # the ad placeholder outside production
+    assert_select "aside", text: /Ad: blog_top/
+    assert_select "aside", text: /Ad: blog_middle/
+    assert_select "aside", text: /Ad: blog_end/
+    assert_select ".blog-body", 2
+    assert_no_match(/\[ad\]/, response.body)
   end
 
   test "an English visitor who prefers Spanish still gets the English post" do

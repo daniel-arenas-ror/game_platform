@@ -17,4 +17,30 @@ class BlogHelperTest < ActionView::TestCase
     assert_not_includes html, "onerror"
     assert_not_includes html, "javascript:"
   end
+
+  def para(words) = ("word " * words).strip + "\n\n"
+
+  test "a short post has no ad inside its text" do
+    assert_equal 1, blog_body_parts(para(100) + "## Middle\n\n" + para(100)).size
+  end
+
+  test "a long post is cut once, before the heading nearest the middle" do
+    text = para(200) + "## Early\n\n" + para(100) + "## Middle\n\n" + para(300) + "## Late\n\n" + para(50)
+    first, second = blog_body_parts(text)
+    assert_includes first, "<h2>Early</h2>"
+    assert second.start_with?("<h2>Middle</h2>")
+    assert_not_includes first, "Middle"
+  end
+
+  test "without a heading in the middle, it's cut between paragraphs" do
+    parts = blog_body_parts(para(150) * 6)
+    assert_equal 2, parts.size
+    assert parts.last.start_with?("<p>")
+  end
+
+  test "[ad] lines pick the spots, up to two, and never show" do
+    parts = blog_body_parts(para(20) + "[ad]\n\n" + para(20) + "[ad]\n\n" + para(20) + "[ad]\n\n" + para(20))
+    assert_equal 3, parts.size
+    assert(parts.none? { _1.include?("[ad]") })
+  end
 end
