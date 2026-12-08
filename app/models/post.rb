@@ -8,6 +8,7 @@ class Post
   LOCALES = %w[en es].freeze
   SLUG = /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/
   META_DESCRIPTION_MAX = 160 # what Google shows; longer is cut off in the results
+  MAX_TAGS = 5
 
   field :title,            type: String
   field :subtitle,         type: String
@@ -19,6 +20,9 @@ class Post
   field :active,           type: Boolean, default: false
   field :locale,           type: String, default: "en"
   field :published_at,     type: Time # the date on the post; set the first time it's turned on
+  # Topics, for Google Analytics (blog_view / blog_topic_view) and the JSON-LD keywords: lowercase,
+  # dashes ("online-meetings"). The same English tags in both languages, so topics add up.
+  field :tags,             type: Array, default: []
 
   # The same article in the other language (kept on both sides, see #link_translation).
   belongs_to :translation, class_name: "Post", optional: true, inverse_of: nil
@@ -58,6 +62,16 @@ class Post
   end
 
   def page_title = meta_title.presence || title
+
+  # The admin form's "Tags" box: comma-separated, any case or accents ("Online meetings, Team building").
+  def tag_list = tags.join(", ")
+
+  def tag_list=(text)
+    self.tags = text.to_s.split(",").map(&:parameterize).compact_blank.uniq.first(MAX_TAGS)
+  end
+
+  # Every tag used by a post, to keep new posts on the same words.
+  def self.all_tags = distinct(:tags).compact.sort
 
   private
 

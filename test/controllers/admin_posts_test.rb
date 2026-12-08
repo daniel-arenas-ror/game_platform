@@ -49,12 +49,13 @@ class AdminPostsTest < ActionDispatch::IntegrationTest
       post admin_posts_path, params: { post: {
         title:, subtitle: "Para todos", body: "# Hola\n\n<script>x</script>Texto", locale: "es", active: "1",
         meta_description: "Ideas", youtube_url: "https://youtu.be/dQw4w9WgXcQ",
-        translation_id: @post.id.to_s, game_ids: [ "", @game.id.to_s ]
+        translation_id: @post.id.to_s, game_ids: [ "", @game.id.to_s ], tag_list: "Icebreakers, Reuniones online"
       } }
     end
     created = Post.find_by(title:)
     assert_redirected_to admin_post_path(created)
     assert_equal [ @game.id ], created.game_ids
+    assert_equal %w[icebreakers reuniones-online], created.tags
     assert_equal created.id, @post.reload.translation_id
     assert created.published_at
 

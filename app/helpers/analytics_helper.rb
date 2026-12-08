@@ -8,6 +8,10 @@
 #   room_created  — queued by the server with #track_analytics, sent on the next page (below)
 #   players_joined — same way, on the player's phone after they join (with player_count)
 #   game_started, play_again, game_finished — Room#broadcast_analytics, sent by the host's screen
+#
+# The blog (#blog_view_analytics_tag, on every post page):
+#   blog_view        — once per visit to a post: post_slug, post_title, post_language, post_tags, post_topic
+#   blog_topic_view  — once per tag of that post: topic, post_slug, post_language
 module AnalyticsHelper
   def google_analytics_tag
     return unless analytics_enabled?
@@ -72,6 +76,22 @@ module AnalyticsHelper
     return if events.empty? || !analytics_enabled?
 
     javascript_tag(events.map { |e| "gtag('event', #{e["name"].to_json}, #{e["params"].to_json});" }.join("\n"))
+  end
+
+  GA_PARAM_MAX = 100 # GA cuts event parameter values after 100 characters
+
+  # The blog's events (see the top). In the body, so Turbo runs it on every visit; skipped while Turbo
+  # shows a cached preview, since the real page follows and would count the visit twice.
+  def blog_view_analytics_tag(post)
+    return unless analytics_enabled?
+
+    common = { post_slug: post.slug, post_language: post.locale }
+    events = [ [ "blog_view", common.merge(post_title: post.title.truncate(GA_PARAM_MAX),
+                                           post_tags: post.tags.join(",").truncate(GA_PARAM_MAX, omission: ""),
+                                           post_topic: post.tags.first || "none") ] ]
+    events += post.tags.map { [ "blog_topic_view", common.merge(topic: _1) ] }
+    calls = events.map { |name, params| "gtag('event', #{name.to_json}, #{params.to_json});" }.join("\n")
+    javascript_tag("if (!document.documentElement.hasAttribute('data-turbo-preview')) {\n#{calls}\n}")
   end
 
   # `form:` options for a button_to that starts a room: sends select_game when it's pressed.

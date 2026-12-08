@@ -70,7 +70,7 @@ module BlogHelper
       "headline" => post.title, "description" => post.meta_description.presence || post.subtitle,
       "inLanguage" => post.locale, "datePublished" => post.published_at.iso8601,
       "dateModified" => [ post.updated_at, post.published_at ].compact.max.iso8601,
-      "wordCount" => post.body.to_s.split.size,
+      "wordCount" => post.body.to_s.split.size, "keywords" => post.tags.join(", ").presence,
       "image" => (post.youtube_id ? blog_video_thumbnail(post) : og_image_url),
       "author" => { "@type" => "Person", "name" => BLOG_AUTHOR, "url" => about_url },
       "publisher" => org

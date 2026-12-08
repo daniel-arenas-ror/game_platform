@@ -7,6 +7,7 @@
 <% end %>
 <% link_css = "rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400" %>
 
+<%= blog_view_analytics_tag(@post) %>
 <div class="bg-slate-900 overflow-x-clip" data-controller="reveal">
   <article lang="<%= @post.locale %>" class="px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pb-24">
     <div class="max-w-3xl mx-auto">

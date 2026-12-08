@@ -59,6 +59,14 @@
       <p class="<%= hint %>">The text under the link on Google, up to <%= Post::META_DESCRIPTION_MAX %> characters.</p>
     </div>
     <div>
+      <%= f.label :tag_list, "Tags", class: label %>
+      <%= f.text_field :tag_list, placeholder: "icebreakers, online-meetings", class: input %>
+      <p class="<%= hint %>">
+        Topics, comma-separated (up to <%= Post::MAX_TAGS %>), for Google Analytics. Use the same English tags in both languages.
+        <% if @all_tags.any? %>Used so far: <%= @all_tags.join(", ") %>.<% end %>
+      </p>
+    </div>
+    <div>
       <%= f.label :youtube_url, "YouTube video", class: label %>
       <%= f.url_field :youtube_url, placeholder: "https://www.youtube.com/watch?v=…", class: input %>
     </div>

@@ -56,11 +56,12 @@ module Admin
     def load_form
       @games = Game.order_by(name: :asc).to_a
       @translations = Post.where(:id.ne => @post.id).newest_first.to_a
+      @all_tags = Post.all_tags
     end
 
     def post_params
       params.require(:post).permit(:title, :subtitle, :body, :slug, :meta_title, :meta_description, :youtube_url,
-                                   :active, :locale, :published_at, :translation_id, game_ids: [])
+                                   :active, :locale, :published_at, :translation_id, :tag_list, game_ids: [])
             .tap { |p| p[:game_ids] = Array(p[:game_ids]).compact_blank if p.key?(:game_ids) }
     end
   end

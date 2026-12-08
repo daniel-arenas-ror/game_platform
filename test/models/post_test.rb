@@ -69,4 +69,11 @@ class PostTest < ActiveSupport::TestCase
     en = post.tap(&:save!)
     assert_not post(translation: en).valid?
   end
+
+  test "tags: comma-separated, lowercase with dashes, no repeats, at most five" do
+    p = post(tag_list: " Online Meetings, icebreakers,, Reuniónes, icebreakers, a, b, c, d")
+    assert_equal %w[online-meetings icebreakers reuniones a b], p.tags
+    assert_equal "online-meetings, icebreakers, reuniones, a, b", p.tag_list
+    assert_equal [], post.tags
+  end
 end

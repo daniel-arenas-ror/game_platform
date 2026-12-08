@@ -42,7 +42,7 @@
           <tr class="hover:bg-slate-800/50">
             <td class="px-5 py-3">
               <%= link_to post.title, admin_post_path(post), class: "font-bold text-purple-300 hover:text-purple-200 underline-offset-4 hover:underline" %>
-              <div class="text-xs text-slate-500">/<%= post.slug %></div>
+              <div class="text-xs text-slate-500">/<%= post.slug %><% if post.tags.any? %> · <%= post.tags.map { "##{_1}" }.join(" ") %><% end %></div>
             </td>
             <td class="py-3 font-bold uppercase text-white"><%= post.locale %></td>
             <td class="py-3"><%= admin_post_status(post.status) %></td>
