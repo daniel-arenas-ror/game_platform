@@ -125,7 +125,8 @@ export default class extends Controller {
       this.flipTimers.push(setTimeout(() => {
         this.flipped = i
         const found = this.state.board?.[rank]?.found_by?.length > 0
-        rank === 0 ? this.sounds.top() : found ? this.sounds.found() : this.sounds.flip()
+        if (!found) this.sounds.nobody()
+        else rank === 0 ? this.sounds.top() : this.sounds.found()
         this.renderBoard()
         this.renderScores()
         if (i === ANSWERS) this.renderMisses()

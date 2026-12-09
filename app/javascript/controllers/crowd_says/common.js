@@ -34,8 +34,13 @@ export class CrowdSounds extends Sounds {
   question() { this.note(659.25, 0.15); this.note(987.77, 0.3, 0.12) }
   tick()     { this.note(1200, 0.06, 0, "square", 0.08) }
   sent()     { this.note(880, 0.12) }
-  flip()     { this.note(523.25, 0.12, 0, "square", 0.12) }
-  found()    { this.note(783.99, 0.15); this.note(1046.5, 0.3, 0.1) }
+  // The reveal (one answer every FLIP_MS, so each stays under 0.7 s): a bright rising "ding-ding"
+  // with a sparkle when someone found the answer, a low falling "bwomp" when nobody did.
+  found()    {
+    this.note(880, 0.18, 0, "triangle", 0.4); this.note(1318.5, 0.35, 0.1, "triangle", 0.4)
+    this.note(2637, 0.25, 0.18, "sine", 0.12)
+  }
+  nobody()   { this.note(233.08, 0.2, 0, "square", 0.12); this.note(174.61, 0.4, 0.18, "square", 0.12) }
   top()      { [ 523.25, 659.25, 783.99, 1046.5 ].forEach((f, i) => this.note(f, 0.3, i * 0.09)) }
   miss()     { this.note(196, 0.35, 0, "sawtooth", 0.15) }
 
