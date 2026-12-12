@@ -22,3 +22,9 @@ en:
         player_describing: "%{player} is describing..."
         your_points: "Your points:"
         total_rounds: "Round %{round} of %{total}"
+  ui:
+    waiting_for_description: "Waiting for someone to describe..."
+    tell_others_what_you_see: "Describe what you see to your teammates!"
+    vote_for_closest: "Vote for the closest drawing:"
+    eraser: "Eraser"
+    undo: "Undo"

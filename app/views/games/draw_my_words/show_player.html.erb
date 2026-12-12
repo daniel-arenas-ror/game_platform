@@ -46,9 +46,14 @@
   <!-- Vote Phase: Show drawing thumbnails -->
   <% if @state['phase'] == 'vote' %>
     <div class="vote-player-screen">
-      <h3><%= t('ui.vote_for_closest') %></h3>
+      <h3><%= t('games.draw_my_words.ui.vote_for_closest') %></h3>
       <div class="drawings-to-vote" data-vote-options>
-        <!-- Drawings will be rendered -->
+        <% @state['drawings']&.each do |drawing_id, drawing| %>
+          <div class="drawing-option" data-drawing-id="<%= drawing_id %>" data-action="click->draw-my-words-player#selectDrawing">
+            <canvas class="drawing-preview" width="150" height="100"></canvas>
+            <p><%= drawing_id %></p>
+          </div>
+        <% end %>
       </div>
       <button class="submit-vote-btn" data-action="click->draw-my-words-player#submitVote">
         <%= t('games.draw_my_words.ui.vote_button') %>
@@ -60,10 +65,15 @@
   <% if @state['phase'] == 'reveal' %>
     <div class="reveal-player-screen">
       <div class="result">
-        <div class="original"><svg data-original-svg></svg></div>
-        <div class="winner-drawing"><canvas data-winner-canvas></canvas></div>
+        <div class="original">
+          <h4>Original</h4>
+          <%= raw @state['current_svg'] %>
+        </div>
+        <div class="scores" data-points-display>
+          <h4>Your Score</h4>
+          <p><%= @state['scores'][@player_id.to_s] || 0 %> points</p>
+        </div>
       </div>
-      <div class="points-awarded" data-points-display></div>
     </div>
   <% end %>
 
@@ -71,7 +81,13 @@
   <% if @state['phase'] == 'game_over' %>
     <div class="game-over-screen">
       <h2><%= t('games.draw_my_words.phases.game_over') %></h2>
-      <div class="your-score" data-your-score><%= @state['scores'][@player_id] || 0 %> <%= t('games.draw_my_words.ui.your_points') %></div>
+      <div class="final-scores" data-final-scores>
+        <% @state['scores']&.each do |player_id, score| %>
+          <div class="score-row">
+            <span><%= player_id %>: <%= score %> points</span>
+          </div>
+        <% end %>
+      </div>
     </div>
   <% end %>
 </div>

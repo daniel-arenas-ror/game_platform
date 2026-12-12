@@ -54,8 +54,14 @@
   <!-- Vote Phase -->
   <% if @state['phase'] == 'vote' %>
     <div class="vote-phase">
+      <h3><%= t('games.draw_my_words.ui.vote_for_closest') %></h3>
       <div class="drawings-gallery" data-vote-buttons>
-        <!-- Drawings will be rendered by JS -->
+        <% @state['drawings']&.each do |drawing_id, drawing| %>
+          <div class="drawing-option" data-drawing-id="<%= drawing_id %>">
+            <canvas class="drawing-preview" width="150" height="100"></canvas>
+            <p><%= drawing_id %></p>
+          </div>
+        <% end %>
       </div>
     </div>
   <% end %>
@@ -65,14 +71,15 @@
     <div class="reveal-phase">
       <div class="original">
         <h3>Original</h3>
-        <div data-original-display></div>
-      </div>
-      <div class="winner-drawing">
-        <h3>Winner</h3>
-        <canvas id="winner-canvas"></canvas>
+        <%= raw @state['current_svg'] %>
       </div>
       <div class="scores" data-scores-display>
-        <!-- Scores will be shown -->
+        <h3>Scores</h3>
+        <% @state['scores']&.each do |player_id, score| %>
+          <div class="score-row">
+            <span><%= player_id %>: <%= score %> points</span>
+          </div>
+        <% end %>
       </div>
     </div>
   <% end %>
