@@ -19,8 +19,8 @@ long_description: >-
   out of the house. The Medium checks one player a night and learns whether they're a ghost. Everyone
   else is a trick-or-treater, hiding in the attic, the basement or the kitchen. When morning comes,
   the big screen tells who was scared away and where they were hiding. Then the whole room argues,
-  points fingers and votes someone out. Catch every ghost and the trick-or-treaters win. Let the
-  ghosts match your numbers and the house is theirs.
+  points fingers and votes someone out. Catch every ghost and the trick-or-treaters win. If the
+  ghosts ever equal the players left in the house, the house is theirs.
 how_to_play:
   - Everyone joins on their phone and gets a secret role. Ghosts, a Medium, and trick-or-treaters. Don't show your screen!
   - At night, the ghosts pick someone to scare out of the house, the Medium checks if one player is a ghost, and trick-or-treaters pick a place to hide.
@@ -44,7 +44,7 @@ faq:
   - q: What happens to players who are out?
     a: They stay in the room as spectators. They can watch the TV but can't vote, and at the end everyone's role is revealed.
   - q: Can we play Haunted House over a video call?
-    a: Yes. Share the host screen on the call and everyone plays from their phone. The discussion happens out loud, just like in the same room.
+    a: Yes. Share the big screen on the call and everyone plays from their phone. The discussion happens out loud, just like in the same room.
 
 # Spanish. Same fields as above; anything missing falls back to English.
 translations:

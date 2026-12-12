@@ -3,7 +3,7 @@ name: Sequence Memory
 slug: sequence-memory
 video_url: https://youtu.be/2kX1OXmWUXo # muted loop in the game page header (768px+)
 description: Watch the grid light up in sequence, then repeat it on your phone! Each
-  round adds one more step — how far can your memory take you?
+  round adds one more step. How far can your memory take you?
 tagline: One more light every round. How long can your brain keep up?
 category: memory
 min_players: 1
@@ -46,7 +46,7 @@ translations:
   es:
     name: Memoria de Secuencias
     description: ¡Mira cómo se ilumina la cuadrícula en secuencia y repítela en tu celular! Cada
-      ronda añade un paso más — ¿hasta dónde llega tu memoria?
+      ronda añade un paso más. ¿Hasta dónde llega tu memoria?
     tagline: Una luz más en cada ronda. ¿Hasta cuándo aguanta tu cerebro?
     players_note: >-
       Todos repiten la secuencia en su propio celular al mismo tiempo, así que es igual de divertido

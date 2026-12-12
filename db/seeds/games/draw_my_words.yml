@@ -1,29 +1,72 @@
 code: draw_my_words
 slug: draw-my-words
 name: Draw My Words
-description: Describe a secret figure. Others draw what they hear. Vote for the best match.
-long_description: "In Draw My Words, one player receives a secret SVG figure on their phone and describes it to the group while everyone else races to draw what they hear. After the timer, all drawings are shown and players vote anonymously on which drawing is closest to the original. The drawer with the most votes wins that round. Describers rotate each turn, and after all players have described once, the round ends. Play multiple rounds to rack up points."
+description: One player describes a secret picture out loud, and everyone else draws what they
+  hear. Then everyone votes for the drawing closest to the original.
+long_description: >-
+  In Draw My Words, one player gets a secret picture on their phone, like a cat, a house or a car, and
+  describes it to the group out loud while everyone else draws what they hear. When the time is up,
+  every drawing is shown and players vote for the one closest to the original. Each vote is a point
+  for the artist. The describer changes every turn, and a round ends when everyone has described
+  once. Play several rounds and the most points wins.
 tagline: Describe. Draw. Vote.
 min_players: 2
-max_players: 100
-players_note: Works with any size group; faster with 3–8 players.
+max_players: 12
+players_note: Works with any group from 2 players, and best with 3 to 8.
 duration_minutes: 15
 age: 7
-category: Drawing
+category: drawing
 how_to_play:
-  - "Host picks rounds and time per turn."
-  - "One player gets a secret drawing on their phone."
-  - "Everyone else draws what they hear."
-  - "Vote on the closest match."
-  - "Most votes = most points."
+  - "The host picks how many rounds to play (2 to 8) and the time for each turn (60, 90 or 120 seconds)."
+  - "Each turn, one player gets a secret picture on their phone: an animal, a house, a tree, a mountain, a car or a motorcycle."
+  - "The describer explains it out loud without showing the phone. Everyone else draws what they hear."
+  - "When the time is up, every drawing is shown. Vote for the one closest to the original."
+  - "Each vote is a point for that artist. The most points after the last round wins."
+tips:
+  - "Describers: start with the big shape, then say where the smaller parts go."
+  - "Say the colors too. The picture's color is part of the match."
+  - "Artists: draw big and fill the space. Details are easier to add to a large shape."
+  - "Voters: vote for the drawing closest to the picture, not the prettiest one."
 perfect_for:
   - party
   - family
+faq:
+  - q: Can the describer show their phone?
+    a: No. The picture stays secret, and words are the only way to share it.
+  - q: Can the describer just say what it is, like "a cat"?
+    a: The game can't stop it, but the fun is in describing shapes and positions. Agree on the rule before you start.
+  - q: How long does a game take?
+    a: About 15 minutes. It depends on the number of players, the rounds and the time per turn the host picks.
 listed: false
 translations:
   es:
     name: Dibuja Mis Palabras
-    description: Describe una figura secreta. Otros dibujan lo que escuchan. Vota por la mejor coincidencia.
-    long_description: "En Dibuja Mis Palabras, un jugador recibe una figura SVG secreta en su teléfono y la describe al grupo mientras todos los demás se apresuran a dibujar lo que escuchan. Después del temporizador, se muestran todos los dibujos y los jugadores votan de forma anónima sobre cuál es el dibujo más cercano al original. El dibujante con más votos gana esa ronda. Los describers rotan cada turno, y después de que todos los jugadores hayan descrito una vez, la ronda termina. Juega múltiples rondas para acumular puntos."
+    description: Un jugador describe en voz alta un dibujo secreto, y los demás dibujan lo que
+      escuchan. Después todos votan por el dibujo más parecido al original.
+    long_description: >-
+      En Dibuja Mis Palabras, un jugador recibe un dibujo secreto en su celular, como un gato, una casa
+      o un auto, y se lo describe al grupo en voz alta mientras los demás dibujan lo que escuchan.
+      Cuando se acaba el tiempo, se muestran todos los dibujos y los jugadores votan por el más
+      parecido al original. Cada voto es un punto para el artista. El que describe cambia en cada
+      turno, y una ronda termina cuando todos han descrito una vez. Jueguen varias rondas y gana quien
+      tenga más puntos.
     tagline: Describe. Dibuja. Vota.
-    players_note: Funciona con grupos de cualquier tamaño; más rápido con 3 a 8 jugadores.
+    players_note: Funciona con cualquier grupo desde 2 jugadores, y mejor de 3 a 8.
+    how_to_play:
+      - "El anfitrión elige cuántas rondas jugar (de 2 a 8) y el tiempo de cada turno (60, 90 o 120 segundos)."
+      - "En cada turno, un jugador recibe un dibujo secreto en su celular: un animal, una casa, un árbol, una montaña, un auto o una moto."
+      - "El que describe lo explica en voz alta sin mostrar el celular. Los demás dibujan lo que escuchan."
+      - "Cuando se acaba el tiempo, se muestran todos los dibujos. Vota por el más parecido al original."
+      - "Cada voto es un punto para ese artista. Gana quien tenga más puntos después de la última ronda."
+    tips:
+      - "Los que describen: empiecen por la forma grande y luego digan dónde van las partes pequeñas."
+      - "Digan también los colores. El color del dibujo cuenta para el parecido."
+      - "Artistas: dibujen grande y llenen el espacio. Es más fácil añadir detalles a una forma grande."
+      - "Al votar: elige el dibujo más parecido al original, no el más bonito."
+    faq:
+      - q: ¿El que describe puede mostrar su celular?
+        a: No. El dibujo es secreto, y las palabras son la única forma de compartirlo.
+      - q: ¿El que describe puede decir qué es, como "un gato"?
+        a: El juego no puede impedirlo, pero lo divertido es describir formas y posiciones. Pónganse de acuerdo antes de empezar.
+      - q: ¿Cuánto dura una partida?
+        a: Unos 15 minutos. Depende de la cantidad de jugadores, las rondas y el tiempo por turno que elija el anfitrión.

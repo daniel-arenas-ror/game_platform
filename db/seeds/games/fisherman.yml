@@ -1,19 +1,19 @@
 # Slug is a public URL (/games/the-fisherman) — never change it once live.
 name: The Fisherman
 slug: the-fisherman
-description: A social deduction game. The fisherman must find the impostor before
-  they blend in with the knowers.
+description: One player is secretly bluffing. Everyone answers a strange question out loud, and
+  the Fisherman has one guess to catch the Impostor.
 tagline: One of you is bluffing. The Fisherman has one cast to catch them.
 category: social
-min_players: 4
+min_players: 3
 max_players: 12
 players_note: >-
-  Each round needs a Fisherman, an Impostor and at least one Knower, so 3 players can technically
+  Each round needs a Fisherman, an Impostor and at least one Knower, so 3 players can
   play. With 4 to 8 the Impostor has a crowd to hide in, and the bluffing gets really good.
 duration_minutes: 15
 age: 10
 long_description: >-
-  The Fisherman is a bluffing game you play out loud. Every round the host screen asks a strange
+  The Fisherman is a bluffing game you play out loud. Every round the big screen asks a strange
   question, like what people used before toilet paper. The Knowers see the secret answer on their
   phones. The Impostor sees only question marks and has to invent something believable on the spot.
   The Fisherman listens to everyone and then casts the net. Catch the Impostor and the Fisherman
@@ -35,7 +35,7 @@ faq:
   - q: How many players do you need for The Fisherman?
     a: At least 3 (a Fisherman, an Impostor and one Knower), but it's best with 4 to 8 players so the Impostor has people to hide behind.
   - q: Can we play The Fisherman over a video call?
-    a: Yes. Everything is said out loud, so it works well on Zoom, Meet or Teams. Share the host screen and everyone joins from their phone.
+    a: Yes. Everything is said out loud, so it works well on Zoom, Meet or Teams. Share the big screen and everyone joins from their phone.
   - q: Does the Impostor score points?
     a: The Impostor wins by not getting caught. Every time the Fisherman accuses someone innocent, that player scores instead, so a good bluff hands points to the others.
 
@@ -43,11 +43,11 @@ faq:
 translations:
   es:
     name: El Pescador
-    description: Un juego de deducción social. El pescador debe encontrar al impostor antes
-      de que se mezcle con los que saben la respuesta.
+    description: Un jugador está mintiendo en secreto. Todos responden en voz alta una pregunta
+      rara, y el Pescador tiene un solo intento para atrapar al Impostor.
     tagline: Uno de ustedes está mintiendo. El Pescador tiene un solo lance para atraparlo.
     players_note: >-
-      Cada ronda necesita un Pescador, un Impostor y al menos un Sabio, así que técnicamente se
+      Cada ronda necesita un Pescador, un Impostor y al menos un Sabio, así que se
       puede jugar con 3. De 4 a 8 el Impostor tiene un grupo donde esconderse, y los faroles se
       ponen buenísimos.
     long_description: >-
@@ -73,6 +73,6 @@ translations:
       - q: ¿Cuántos jugadores se necesitan para El Pescador?
         a: Al menos 3 (un Pescador, un Impostor y un Sabio), pero es mejor con 4 a 8 jugadores para que el Impostor tenga gente detrás de quien esconderse.
       - q: ¿Se puede jugar El Pescador por videollamada?
-        a: Sí. Todo se dice en voz alta, así que funciona muy bien en Zoom, Meet o Teams. Comparte la pantalla principal y todos se unen desde su celular.
+        a: Sí. Todo se dice en voz alta, así que funciona muy bien en Zoom, Meet o Teams. Comparte la pantalla grande y todos se unen desde su celular.
       - q: ¿El Impostor gana puntos?
         a: El Impostor gana si no lo atrapan. Cada vez que el Pescador acusa a un inocente, ese jugador se lleva el punto, así que un buen farol les regala puntos a los demás.

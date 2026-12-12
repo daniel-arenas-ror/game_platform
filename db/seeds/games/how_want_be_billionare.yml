@@ -2,8 +2,8 @@
 name: How Want to Be a Billionaire
 slug: how-to-be-a-billionaire
 video_url: https://youtu.be/7UCwwWzF5qY # muted loop in the game page header (768px+)
-description: A trivia game. Answer questions correctly to earn points and become a
-  billionaire!
+description: The big screen asks a question with four answers. Everyone picks one on their phone
+  before time runs out, and harder questions are worth more.
 tagline: Four answers, one is right, and the clock is ticking.
 category: trivia
 min_players: 1
@@ -14,7 +14,7 @@ players_note: >-
 duration_minutes: 10
 age: 10
 long_description: >-
-  A quiz show for your living room. The host screen shows a question and four possible answers,
+  A quiz show for your living room. The big screen shows a question and four possible answers,
   everyone picks one on their phone before the timer runs out, and then the right answer is
   revealed. Questions cover history, science, geography, sports, food, literature, mythology and
   more. Harder questions are worth more, from 100 up to 1,000 points, so one brave answer can turn
@@ -48,14 +48,14 @@ faq:
 translations:
   es:
     name: ¿Quién Quiere Ser Billonario?
-    description: Un juego de trivia. ¡Responde bien las preguntas para ganar puntos y
-      convertirte en billonario!
+    description: La pantalla grande hace una pregunta con cuatro respuestas. Todos eligen una en su
+      celular antes de que se acabe el tiempo, y las preguntas más difíciles valen más.
     tagline: Cuatro respuestas, una es la correcta, y el reloj no se detiene.
     players_note: >-
       Todos responden al mismo tiempo desde su propio celular, así que funciona con 1 jugador o con
       un salón entero. Con 5 o más, la tabla de posiciones se vuelve una verdadera carrera.
     long_description: >-
-      Un concurso de televisión en tu sala. La pantalla principal muestra una pregunta y cuatro
+      Un concurso de televisión en tu sala. La pantalla grande muestra una pregunta y cuatro
       posibles respuestas, todos eligen una en su celular antes de que se acabe el tiempo y luego se
       revela la correcta. Hay preguntas de historia, ciencia, geografía, deportes, comida,
       literatura, mitología y más. Las preguntas difíciles valen más, de 100 hasta 1.000 puntos, así

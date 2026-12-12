@@ -2,9 +2,9 @@
 name: Battle City
 slug: battle-city
 video_url: https://youtu.be/ayq7ZVhLGKQ # muted loop in the game page header (768px+)
-description: Multiplayer tank battle! Drive your tank from your phone and destroy the
-  other tanks.
-tagline: Your phone is the joystick. The TV is the battlefield. Last tank wins!
+description: Drive your own tank from your phone while the battle plays out on the big screen.
+  Tag the other tanks to score, and the first to reach the target wins.
+tagline: Your phone is the joystick. The TV is the battlefield. First to the target wins!
 category: action
 min_players: 1
 max_players: 8
@@ -41,9 +41,9 @@ faq:
 # Spanish. Same fields as above; anything missing falls back to English.
 translations:
   es:
-    description: ¡Batalla de tanques multijugador! Maneja tu tanque desde el celular y destruye
-      a los otros tanques.
-    tagline: Tu celular es el control. La TV es el campo de batalla. ¡Gana el último tanque!
+    description: Maneja tu propio tanque desde el celular mientras la batalla se ve en la pantalla
+      grande. Dale a los otros tanques para sumar puntos, y el primero en llegar a la meta gana.
+    tagline: Tu celular es el control. La TV es el campo de batalla. ¡Gana el primero en llegar a la meta!
     players_note: >-
       Hasta 8 jugadores manejan un tanque cada uno. ¿Juegas solo o con 2? El anfitrión puede añadir
       hasta 3 bots para que la arena nunca se sienta vacía.

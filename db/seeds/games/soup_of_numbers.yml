@@ -1,8 +1,8 @@
 # Slug is a public URL (/games/soup-of-numbers) — never change it once live.
 name: Soup of Numbers
 slug: soup-of-numbers
-description: A grid full of digits hides secret numbers. The host shows which number to
-  hunt — first player to find it in the soup and tap it wins the points. Longer numbers
+description: A grid full of digits hides secret numbers. The big screen shows which number to
+  hunt, and the first player to find it in the soup and tap it wins the points. Longer numbers
   are worth more!
 tagline: A word search, but with numbers. And everyone's racing.
 category: puzzle
@@ -44,8 +44,8 @@ faq:
 translations:
   es:
     name: Sopa de Números
-    description: Una cuadrícula llena de dígitos esconde números secretos. La pantalla muestra qué
-      número buscar — el primero en encontrarlo en la sopa y tocarlo gana los puntos. ¡Los números
+    description: Una cuadrícula llena de dígitos esconde números secretos. La pantalla grande muestra qué
+      número buscar, y el primero en encontrarlo en la sopa y tocarlo gana los puntos. ¡Los números
       más largos valen más!
     tagline: Una sopa de letras, pero con números. Y todos compiten.
     players_note: >-

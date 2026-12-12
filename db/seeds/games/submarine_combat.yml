@@ -24,7 +24,7 @@ how_to_play:
   - Your shot is checked against every opponent's grid. Each hit scores 1 point.
   - When all of a player's submarines are sunk, they're out. The last fleet still afloat wins.
 tips:
-  - The host screen shows where everyone has already fired, so don't waste a shot on an empty spot.
+  - The big screen shows where everyone has already fired, so don't waste a shot on an empty spot.
   - After a hit, aim at the cells next to it. Submarines are in a straight line.
   - Spread your first shots out like a checkerboard. It finds big submarines faster.
   - Move your fleet away from the middle. Everyone aims there first.
@@ -61,7 +61,7 @@ translations:
       - Tu disparo se revisa en la cuadrícula de cada rival. Cada impacto suma 1 punto.
       - Cuando todos los submarinos de un jugador se hunden, queda eliminado. Gana la última flota a flote.
     tips:
-      - La pantalla principal muestra dónde ya han disparado todos, así que no desperdicies un disparo en una casilla vacía.
+      - La pantalla grande muestra dónde ya han disparado todos, así que no desperdicies un disparo en una casilla vacía.
       - Después de un impacto, apunta a las casillas de al lado. Los submarinos están en línea recta.
       - Reparte tus primeros disparos como un tablero de ajedrez. Así encuentras antes los submarinos grandes.
       - Aleja tu flota del centro. Todos apuntan ahí primero.

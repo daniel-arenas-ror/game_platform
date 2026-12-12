@@ -1,7 +1,7 @@
 # Slug is a public URL (/games/mind-match) — never change it once live.
 name: Mind Match
 slug: mind-match
-description: The host shows a category. Everyone types one word — points for every player
+description: The big screen shows a category. Everyone types one word, and you score a point for every player
   who thinks the same as you. The more minds you match, the higher your score!
 tagline: Don't be original. Be predictable. Think like the group!
 category: social
@@ -13,7 +13,7 @@ players_note: >-
 duration_minutes: 5
 age: 8
 long_description: >-
-  The host screen shows a category like "Things you find at the beach" or "Famous duos". Everyone
+  The big screen shows a category like "Things you find at the beach" or "Famous duos". Everyone
   secretly types one word on their phone. Then the answers are revealed, and you score one point for
   every player, you included, who wrote the same word. The goal is not to be clever. It's to guess
   what everyone else will think. Expect cheering when five people all write "sand", and groans for
@@ -43,7 +43,7 @@ faq:
 translations:
   es:
     name: Mentes Gemelas
-    description: La pantalla muestra una categoría. Todos escriben una palabra — ganas puntos por
+    description: La pantalla grande muestra una categoría. Todos escriben una palabra, y ganas puntos por
       cada jugador que piense lo mismo que tú. ¡Cuantas más mentes coincidan, más puntos!
     tagline: No seas original. Sé predecible. ¡Piensa como el grupo!
     players_note: >-
@@ -51,7 +51,7 @@ translations:
       revelación es lo mejor, con grandes grupos de la misma palabra y una respuesta solitaria que
       nadie esperaba.
     long_description: >-
-      La pantalla principal muestra una categoría como "Cosas que encuentras en la playa" o "Dúos
+      La pantalla grande muestra una categoría como "Cosas que encuentras en la playa" o "Dúos
       famosos". Cada uno escribe en secreto una palabra en su celular. Luego se revelan las
       respuestas y ganas un punto por cada jugador, tú incluido, que escribió la misma palabra. El
       objetivo no es ser ingenioso. Es adivinar lo que pensarán los demás. Habrá gritos de alegría

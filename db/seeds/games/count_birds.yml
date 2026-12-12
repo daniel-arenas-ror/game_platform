@@ -1,7 +1,7 @@
 # Slug is a public URL (/games/count-birds) — never change it once live.
 name: Count Birds
 slug: count-birds
-description: Count the black birds on screen! Rounds get harder — birds move, change
+description: Count the black birds on screen! Rounds get harder as the birds move, change
   color, and distractors appear.
 tagline: Easy, it's just counting birds. Until they start moving.
 category: perception
@@ -15,8 +15,9 @@ age: 8
 long_description: >-
   A flock of black birds lands on the big screen, and you have a few seconds to count them. Sounds
   easy, right? Each round adds more birds. Then they start to fly around, then colored birds and
-  other shapes show up to trick you, and in the last rounds it's total chaos. Enter your count on
-  your phone: exact answers get 100 points, and being off by one still gets 50.
+  other shapes show up to trick you, and in the last rounds it's total chaos. Set your count on
+  your phone: exact answers get 100 points, and being off by one still gets 50. After 5, 10 or 15
+  rounds, the highest total wins.
 how_to_play:
   - The host picks how many rounds to play (5, 10 or 15) and how crowded the sky gets (Normal or Dense).
   - Black birds appear on the big screen. Count only the black ones!
@@ -42,7 +43,7 @@ faq:
 translations:
   es:
     name: Cuenta Pájaros
-    description: ¡Cuenta los pájaros negros en la pantalla! Las rondas se complican — los pájaros
+    description: ¡Cuenta los pájaros negros en la pantalla! Las rondas se complican cuando los pájaros
       se mueven, cambian de color y aparecen distractores.
     tagline: Fácil, solo hay que contar pájaros. Hasta que empiezan a moverse.
     players_note: >-
@@ -52,8 +53,8 @@ translations:
       Una bandada de pájaros negros aterriza en la pantalla grande y tienes unos segundos para
       contarlos. Suena fácil, ¿verdad? Cada ronda trae más pájaros. Luego empiezan a volar, después
       aparecen pájaros de colores y otras figuras para confundirte, y en las últimas rondas es un caos
-      total. Escribe tu cuenta en el celular: las respuestas exactas ganan 100 puntos, y fallar por
-      uno todavía da 50.
+      total. Marca tu cuenta en el celular: las respuestas exactas ganan 100 puntos, y fallar por
+      uno todavía da 50. Después de 5, 10 o 15 rondas, gana el total más alto.
     how_to_play:
       - El anfitrión elige cuántas rondas jugar (5, 10 o 15) y qué tan lleno se pone el cielo (Normal o Denso).
       - Aparecen pájaros negros en la pantalla grande. ¡Cuenta solo los negros!
