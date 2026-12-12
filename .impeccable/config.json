@@ -24,6 +24,15 @@
         "value": "cubic-bezier(0.34, 1.56, 0.64, 1)",
         "createdAt": "2026-10-19T21:05:30.280Z",
         "reason": "DESIGN.md already documents this spring curve for in-game badge pop-ins; reused as --ease-spring for pop-in reveals"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "app/javascript/controllers/draw_my_words_host_controller.js"
+        ],
+        "createdAt": "2026-12-12T22:11:37.169Z",
+        "reason": "Claude: flagged text-slate-950 (near-black) on emerald-500 done tick, high contrast; same tick as draw_impostor"
       }
     ]
   }

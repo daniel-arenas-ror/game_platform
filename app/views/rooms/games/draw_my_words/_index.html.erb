@@ -1,0 +1,137 @@
+<% is_host = session[:player_id].blank? %>
+
+<% if is_host %>
+  <%# ================================================================= %>
+  <%# HOST VIEW — TV: who's describing, the picture, the drawings, votes %>
+  <%# ================================================================= %>
+  <div data-controller="draw-my-words-host"
+       data-draw-my-words-host-room-code-value="<%= @room.code %>"
+       class="flex flex-col h-dvh bg-slate-950 text-white overflow-hidden">
+
+    <%# Header (right side kept short: the ⋯ menu sits in that corner) %>
+    <div class="flex items-center justify-between gap-6 px-6 pt-5 pb-3 pr-20">
+      <h1 class="text-2xl font-black tracking-widest uppercase text-sky-400"><%= t(".title") %></h1>
+      <p data-draw-my-words-host-target="roundLabel" class="font-bold text-lg text-slate-300"></p>
+      <div class="flex items-center gap-5">
+        <p data-draw-my-words-host-target="countdown" class="font-mono font-black text-4xl tabular-nums"></p>
+        <button type="button" data-action="draw-my-words-host#toggleSound" data-draw-my-words-host-target="soundButton"
+                class="rounded-full border border-slate-700 bg-slate-900 px-3 py-1 text-xs font-bold text-slate-300 hover:text-white cursor-pointer">
+          🔊 <%= t(".sound") %>
+        </button>
+        <p class="text-slate-500 text-xs font-mono tracking-widest">
+          <%= t("rooms.games.shared.room") %> <span class="text-white font-bold"><%= @room.code %></span>
+        </p>
+      </div>
+    </div>
+
+    <div class="px-6 text-center">
+      <p data-draw-my-words-host-target="headline" class="font-black text-4xl text-balance"><%= t(".get_ready") %></p>
+      <p data-draw-my-words-host-target="hint" class="text-slate-300 text-xl mt-1 text-balance"><%= t(".intro") %></p>
+    </div>
+
+    <%# The bottom margin keeps everything clear of the Players button %>
+    <div class="flex-1 min-h-0 px-6 pt-4 pb-16">
+      <%# Drawing: the describer, then one tile per artist, ticked when done %>
+      <div data-draw-my-words-host-target="drawingBoard" class="hidden h-full flex flex-col items-center justify-center gap-6">
+        <div data-draw-my-words-host-target="describer" class="flex items-center gap-4 rounded-3xl border-2 border-sky-400 bg-sky-400/10 px-8 py-4"></div>
+        <div data-draw-my-words-host-target="tiles" class="flex flex-wrap content-center items-center justify-center gap-4"></div>
+      </div>
+
+      <%# Vote and reveal: the picture next to the drawings %>
+      <div data-draw-my-words-host-target="board" class="hidden h-full flex gap-6">
+        <figure class="flex w-1/4 shrink-0 flex-col items-center justify-center gap-2">
+          <div data-draw-my-words-host-target="figure" class="w-full rounded-3xl bg-white p-4 shadow-lg [&>svg]:block [&>svg]:w-full [&>svg]:h-auto"></div>
+          <figcaption class="text-xl font-bold text-sky-300"><%= t(".original") %></figcaption>
+        </figure>
+        <div data-draw-my-words-host-target="drawings" class="flex-1 min-w-0 flex flex-wrap content-center justify-center gap-3"></div>
+      </div>
+    </div>
+
+    <button type="button" data-draw-my-words-host-target="skipButton" data-action="draw-my-words-host#skip"
+            class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 rounded-xl border border-slate-600 bg-slate-800 px-6 py-2 font-bold text-slate-200 hover:text-white cursor-pointer"><%= t(".next") %></button>
+
+    <%# Game over %>
+    <div data-draw-my-words-host-target="phaseGameOver"
+         class="hidden absolute inset-0 z-30 overflow-y-auto bg-slate-950 px-8 py-10">
+      <div class="flex flex-col items-center text-center">
+        <h2 data-draw-my-words-host-target="finalTitle" class="text-5xl font-black tracking-wide text-balance"></h2>
+        <p data-draw-my-words-host-target="finalHint" class="text-slate-300 text-2xl mt-2 text-balance"></p>
+        <ol data-draw-my-words-host-target="ranking" class="mt-6 w-full max-w-xl space-y-2"></ol>
+        <div class="flex flex-col items-center mt-6">
+          <button data-action="draw-my-words-host#restart"
+                  class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black px-10 py-3 rounded-xl uppercase tracking-widest text-lg transition-colors cursor-pointer">
+            <%= t("rooms.games.shared.play_again") %>
+          </button>
+          <%= render partial: "rooms/games/change_game", locals: { room: @room, games: @games } %>
+        </div>
+        <%= game_over_ad %>
+      </div>
+    </div>
+  </div>
+
+<% else %>
+  <%# ================================================================= %>
+  <%# PLAYER VIEW — phone: describe the picture, or draw, then vote      %>
+  <%# ================================================================= %>
+  <% current_player %>
+  <div data-controller="draw-my-words-player"
+       data-draw-my-words-player-room-code-value="<%= @room.code %>"
+       data-draw-my-words-player-player-id-value="<%= session[:player_id] %>"
+       class="flex flex-col min-h-dvh bg-slate-950 text-white overflow-x-hidden select-none [-webkit-touch-callout:none]">
+
+    <div class="flex items-center justify-between gap-3 px-4 pt-4 pb-2">
+      <p class="font-black text-lg leading-tight truncate"><%= session[:nickname] %></p>
+      <p data-draw-my-words-player-target="countdown" class="font-mono font-black text-2xl tabular-nums"></p>
+    </div>
+
+    <%# Messages (get ready, done, look at the TV, the reveal) %>
+    <div data-draw-my-words-player-target="panelMessage" class="flex-1 flex flex-col items-center justify-center px-6 pb-20 text-center">
+      <p data-draw-my-words-player-target="messageTitle" class="font-black text-3xl text-balance"><%= t(".get_ready") %></p>
+      <p data-draw-my-words-player-target="messageHint" class="text-slate-300 mt-2 text-balance"><%= t(".look_tv") %></p>
+    </div>
+
+    <%# Describing: the secret picture %>
+    <div data-draw-my-words-player-target="panelDescribe" class="hidden flex-1 flex flex-col items-center gap-4 px-6 pb-20 text-center">
+      <p class="font-black text-2xl text-balance"><%= t(".describe_title") %></p>
+      <div data-draw-my-words-player-target="myFigure" class="w-full max-w-sm rounded-3xl bg-white p-4 [&>svg]:block [&>svg]:w-full [&>svg]:h-auto"></div>
+      <p class="font-bold text-rose-300 text-balance"><%= t(".describe_hint") %></p>
+    </div>
+
+    <%# Drawing. The last row leaves the bottom-right corner to the reactions button. %>
+    <div data-draw-my-words-player-target="panelDraw" class="hidden flex-1 flex flex-col px-4 pb-4">
+      <p class="text-center text-slate-300 text-sm mb-2 text-balance"><%= t(".draw_hint") %></p>
+      <div class="mx-auto w-[min(100%,calc((100dvh-24rem)*4/3))] min-w-64 rounded-2xl overflow-hidden bg-white" style="aspect-ratio: 4 / 3;">
+        <canvas data-draw-my-words-player-target="canvas"
+                data-action="pointerdown->draw-my-words-player#penDown pointermove->draw-my-words-player#penMove pointerup->draw-my-words-player#penUp pointercancel->draw-my-words-player#penUp"
+                class="block w-full h-full touch-none"></canvas>
+      </div>
+      <div data-draw-my-words-player-target="colors" class="flex flex-wrap justify-center gap-2 mt-3"></div>
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-3">
+        <div data-draw-my-words-player-target="sizes" class="flex gap-2"></div>
+        <button type="button" data-action="draw-my-words-player#undo"
+                class="h-11 px-3 rounded-xl bg-slate-800 border border-slate-700 font-bold text-sm cursor-pointer active:scale-95 transition-transform"><%= t(".undo") %></button>
+        <button type="button" data-action="draw-my-words-player#clear"
+                class="h-11 px-3 rounded-xl bg-slate-800 border border-slate-700 font-bold text-sm cursor-pointer active:scale-95 transition-transform"><%= t(".clear") %></button>
+      </div>
+      <button type="button" data-action="draw-my-words-player#done" data-draw-my-words-player-target="doneButton"
+              class="mt-3 mr-16 rounded-2xl bg-sky-500 hover:bg-sky-400 py-3 text-lg font-black text-slate-950 cursor-pointer active:scale-95 transition-transform disabled:opacity-50"><%= t(".done") %></button>
+    </div>
+
+    <%# Vote: the picture, then the drawings by number %>
+    <div data-draw-my-words-player-target="panelVote" class="hidden flex-1 flex flex-col px-4 pb-20">
+      <p class="text-center font-black text-2xl mb-3"><%= t(".vote_title") %></p>
+      <div data-draw-my-words-player-target="voteFigure" class="mx-auto mb-3 w-32 rounded-2xl bg-white p-2 [&>svg]:block [&>svg]:w-full [&>svg]:h-auto"></div>
+      <div data-draw-my-words-player-target="voteGrid" class="grid grid-cols-2 gap-3"></div>
+      <button type="button" data-action="draw-my-words-player#vote" data-draw-my-words-player-target="voteButton" disabled
+              class="sticky bottom-20 mt-4 w-full rounded-2xl bg-sky-500 py-4 text-xl font-black text-slate-950 cursor-pointer disabled:bg-slate-700 disabled:text-slate-400"><%= t(".vote") %></button>
+    </div>
+
+    <%# Game over %>
+    <div data-draw-my-words-player-target="phaseGameOver"
+         class="hidden fixed inset-0 z-30 flex flex-col items-center justify-center gap-2 bg-slate-950 text-center px-6">
+      <p data-draw-my-words-player-target="gameOverTitle" class="font-black text-4xl tracking-wide text-balance"></p>
+      <p data-draw-my-words-player-target="gameOverHint" class="text-slate-300 font-bold text-xl text-balance"></p>
+      <p class="text-slate-600 text-xs mt-6 font-mono"><%= t("rooms.games.shared.waiting_restart") %></p>
+    </div>
+  </div>
+<% end %>

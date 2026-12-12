@@ -27,6 +27,25 @@ All detailed architecture and feature documentation is in the **`ARCHITECTURE/`*
 **Lost?**
 → Start at [ARCHITECTURE/README.md](ARCHITECTURE/README.md)
 
+## 🎮 Creating a New Game
+
+**Workflow:** Concept → Clarify → Plan → Review → Build → Docs
+
+When you pitch a new game idea, I automatically follow a structured 6-phase workflow:
+
+1. **CONCEPT** — You pitch the game
+2. **CLARIFY & SUGGEST** — I ask clarifying questions, suggest improvements, confirm lock-in
+3. **PLAN** — 5-phase implementation plan (Backend → Frontend → Tasks → Polish → Documentation) + Critical Decisions
+4. **REVIEW** — You review the plan
+5. **BUILD** — Execute the plan
+6. **DOCUMENTATION** — Create ARCHITECTURE/GAMES/{slug}.md + /games/{slug} SEO page
+
+**How to use:** Just pitch a game idea and I'll guide you through. The workflow is enforced by the `new-game-setup` skill (tested with TDD, holds up under pressure).
+
+**Example:** "New game idea: Dice Race—players roll dice, highest sum wins a point, first to 5 wins."
+
+See [game_development_workflow.md](/.claude/projects/-Users-pibox-Documents-projects-RoR-game-platform/memory/game_development_workflow.md) for details.
+
 ## Commands
 
 ### Development

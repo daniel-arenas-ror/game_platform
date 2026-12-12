@@ -17,6 +17,7 @@ This folder contains detailed rules, decisions, and technical specifications for
 | [Crowd Says](CROWD-SAYS.md) | Top-10 answers guessing game |
 | [Count Up](COUNT-UP.md) | Concentration grid race (find 1→N) |
 | [Draw Impostor](DRAW-IMPOSTOR.md) | Drawing + deduction game |
+| [Draw My Words](DRAW-MY-WORDS.md) | Describe a secret picture, others draw it, vote for the closest |
 
 ### Core/Original Games
 

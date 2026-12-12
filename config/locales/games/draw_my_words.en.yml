@@ -1,30 +1,70 @@
+# Draw My Words: in-game screens, settings and their JS.
 en:
-  games:
+  rooms:
+    games:
+      draw_my_words:
+        edit:
+          rounds: "ROUNDS"
+          rounds_hint: "Each round, every player describes one picture."
+          draw_time: "DRAWING TIME"
+          draw_time_option: "%{count} s"
+        index:
+          title: "Draw My Words"
+          get_ready: "Get ready!"
+          intro: "One player describes a secret picture. Everyone else draws what they hear."
+          look_tv: "Look at the TV"
+          sound: "Sound"
+          original: "The picture"
+          next: "Next"
+          describe_title: "Describe this picture out loud!"
+          describe_hint: "Don't show your screen."
+          draw_hint: "Draw what you hear."
+          undo: "Undo"
+          clear: "Clear"
+          done: "Done"
+          vote_title: "Which drawing is closest?"
+          vote: "Vote"
+  js:
     draw_my_words:
-      title: Draw My Words
-      description: Describe a secret figure. Others draw what they hear. Vote for the best match.
-      tagline: Describe. Draw. Vote.
-      phases:
-        waiting: "Waiting to start"
-        get_ready: "Get ready!"
-        describe: "Describing..."
-        vote: "Voting..."
-        reveal: "Revealing..."
-        game_over: "Game over!"
-      ui:
-        rounds_label: "Number of rounds"
-        time_label: "Time per turn (seconds)"
-        start_button: "Start Game"
-        done_button: "Done Drawing"
-        vote_button: "Submit Vote"
-        play_again: "Play Again"
-        dont_show: "DON'T SHOW!"
-        player_describing: "%{player} is describing..."
-        your_points: "Your points:"
-        total_rounds: "Round %{round} of %{total}"
-  ui:
-    waiting_for_description: "Waiting for someone to describe..."
-    tell_others_what_you_see: "Describe what you see to your teammates!"
-    vote_for_closest: "Vote for the closest drawing:"
-    eraser: "Eraser"
-    undo: "Undo"
+      get_ready: "Get ready!"
+      look_tv: "Look at the TV"
+      error: "Something went wrong. Start a new game."
+      round_of: "Round %{round} of %{rounds}"
+      describing: "%{name} is describing a picture"
+      draw_hint: "Listen and draw what you hear on your phone."
+      vote_title: "Which drawing is closest to the picture?"
+      voted_count: "%{done} of %{total} voted"
+      votes:
+        one: "%{count} vote"
+        other: "%{count} votes"
+      points:
+        one: "%{count} point"
+        other: "%{count} points"
+      best_match: "%{name}'s drawing is the closest!"
+      tie: "It's a tie for the closest drawing!"
+      no_votes: "Nobody voted"
+      no_drawings: "Nobody drew anything"
+      described_by: "Described by %{name}"
+      watching: "You're watching this turn"
+      next_turn: "You'll draw from the next turn."
+      done_wait: "Done!"
+      only_drawing: "Yours is the only drawing"
+      you_voted: "You voted for drawing %{number}"
+      wait_others: "Waiting for the others…"
+      your_votes:
+        one: "Your drawing got %{count} vote!"
+        other: "Your drawing got %{count} votes!"
+      thanks_describer: "Nice describing!"
+      results: "The results are on the TV"
+      wins: "%{name} wins!"
+      tie_win: "It's a tie!"
+      you_win: "You win!"
+      game_over: "Game over"
+      your_points:
+        one: "You got %{count} point"
+        other: "You got %{count} points"
+      too_few: "Too few players left to go on."
+      fill: "Paint bucket"
+      eraser: "Eraser"
+      color: "Color %{color}"
+      brush: "Brush size %{size}"

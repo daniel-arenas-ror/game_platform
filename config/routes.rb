@@ -66,12 +66,6 @@ Rails.application.routes.draw do
         delete "players/:player_id", action: :remove_player, as: :remove_player
         post "rating"
         patch "reactions"
-        # Draw My Words routes
-        post "draw-my-words/config", action: :config, controller: "games/draw_my_words_host"
-        post "draw-my-words/tick", action: :tick, controller: "games/draw_my_words_host"
-        post "draw-my-words/drawing", action: :drawing, controller: "games/draw_my_words_player"
-        post "draw-my-words/vote", action: :vote, controller: "games/draw_my_words_player"
-        post "draw-my-words/done", action: :done, controller: "games/draw_my_words_player"
       end
     end
 

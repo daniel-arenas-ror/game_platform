@@ -1,30 +1,70 @@
+# Dibuja Mis Palabras: pantallas del juego, ajustes y su JS.
 es:
-  games:
+  rooms:
+    games:
+      draw_my_words:
+        edit:
+          rounds: "RONDAS"
+          rounds_hint: "En cada ronda, cada jugador describe un dibujo."
+          draw_time: "TIEMPO PARA DIBUJAR"
+          draw_time_option: "%{count} s"
+        index:
+          title: "Dibuja Mis Palabras"
+          get_ready: "¡Prepárense!"
+          intro: "Un jugador describe un dibujo secreto. Los demás dibujan lo que escuchan."
+          look_tv: "Mira la TV"
+          sound: "Sonido"
+          original: "El dibujo"
+          next: "Siguiente"
+          describe_title: "¡Describe este dibujo en voz alta!"
+          describe_hint: "No muestres tu pantalla."
+          draw_hint: "Dibuja lo que escuchas."
+          undo: "Deshacer"
+          clear: "Borrar"
+          done: "Listo"
+          vote_title: "¿Qué dibujo se parece más?"
+          vote: "Votar"
+  js:
     draw_my_words:
-      title: Dibuja Mis Palabras
-      description: Describe una figura secreta. Otros dibujan lo que escuchan. Vota por la mejor coincidencia.
-      tagline: Describe. Dibuja. Vota.
-      phases:
-        waiting: "Esperando para comenzar"
-        get_ready: "¡Prepárate!"
-        describe: "Describiendo..."
-        vote: "Votando..."
-        reveal: "Revelando..."
-        game_over: "¡Fin del juego!"
-      ui:
-        rounds_label: "Número de rondas"
-        time_label: "Tiempo por turno (segundos)"
-        start_button: "Iniciar Juego"
-        done_button: "Dibujo Terminado"
-        vote_button: "Enviar Voto"
-        play_again: "Jugar de Nuevo"
-        dont_show: "¡NO MUESTRES!"
-        player_describing: "%{player} está describiendo..."
-        your_points: "Tus puntos:"
-        total_rounds: "Ronda %{round} de %{total}"
-  ui:
-    waiting_for_description: "Esperando a que alguien describa..."
-    tell_others_what_you_see: "¡Describe lo que ves a tus compañeros!"
-    vote_for_closest: "Vota por el dibujo más cercano:"
-    eraser: "Borrador"
-    undo: "Deshacer"
+      get_ready: "¡Prepárense!"
+      look_tv: "Mira la TV"
+      error: "Algo salió mal. Empiecen una partida nueva."
+      round_of: "Ronda %{round} de %{rounds}"
+      describing: "%{name} está describiendo un dibujo"
+      draw_hint: "Escucha y dibuja en tu celular lo que oyes."
+      vote_title: "¿Qué dibujo se parece más al original?"
+      voted_count: "%{done} de %{total} votaron"
+      votes:
+        one: "%{count} voto"
+        other: "%{count} votos"
+      points:
+        one: "%{count} punto"
+        other: "%{count} puntos"
+      best_match: "¡El dibujo de %{name} es el más parecido!"
+      tie: "¡Empate por el dibujo más parecido!"
+      no_votes: "Nadie votó"
+      no_drawings: "Nadie dibujó nada"
+      described_by: "Lo describió %{name}"
+      watching: "Este turno lo miras"
+      next_turn: "Dibujarás desde el próximo turno."
+      done_wait: "¡Listo!"
+      only_drawing: "El tuyo es el único dibujo"
+      you_voted: "Votaste por el dibujo %{number}"
+      wait_others: "Esperando a los demás…"
+      your_votes:
+        one: "¡Tu dibujo recibió %{count} voto!"
+        other: "¡Tu dibujo recibió %{count} votos!"
+      thanks_describer: "¡Buena descripción!"
+      results: "Los resultados están en la TV"
+      wins: "¡Gana %{name}!"
+      tie_win: "¡Empate!"
+      you_win: "¡Ganaste!"
+      game_over: "Fin del juego"
+      your_points:
+        one: "Conseguiste %{count} punto"
+        other: "Conseguiste %{count} puntos"
+      too_few: "Quedan muy pocos jugadores para seguir."
+      fill: "Balde de pintura"
+      eraser: "Borrador"
+      color: "Color %{color}"
+      brush: "Pincel tamaño %{size}"

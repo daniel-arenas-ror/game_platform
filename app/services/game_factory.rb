@@ -41,6 +41,8 @@ class GameFactory
       GameServices::CountUp.new(room)
     when "draw_impostor"
       GameServices::DrawImpostor.new(room)
+    when "draw_my_words"
+      GameServices::DrawMyWords.new(room)
     when 'impostor'
       ## TODO
     else
