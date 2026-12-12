@@ -179,3 +179,183 @@
     - { text: "10", correct: true }
     - { text: "12" }
     - { text: "8" }
+
+- text: "Which sport is played at Wimbledon?"
+  topic: "Sports"
+  points: 100
+  answers:
+    - { text: "Cricket" }
+    - { text: "Rugby" }
+    - { text: "Golf" }
+    - { text: "Tennis", correct: true }
+
+- text: "In which sport do players hit a ball over a high net with their hands?"
+  topic: "Sports"
+  points: 100
+  answers:
+    - { text: "Football" }
+    - { text: "Volleyball", correct: true }
+    - { text: "Baseball" }
+    - { text: "Hockey" }
+
+- text: "In which sport do you hit a 'home run'?"
+  topic: "Sports"
+  points: 200
+  answers:
+    - { text: "Golf" }
+    - { text: "Baseball", correct: true }
+    - { text: "Cricket" }
+    - { text: "Basketball" }
+
+- text: "What colour is the centre of an archery target?"
+  topic: "Sports"
+  points: 200
+  answers:
+    - { text: "Black" }
+    - { text: "Red" }
+    - { text: "Yellow (gold)", correct: true }
+    - { text: "Blue" }
+
+- text: "How many holes are there in a standard round of golf?"
+  topic: "Sports"
+  points: 300
+  answers:
+    - { text: "21" }
+    - { text: "12" }
+    - { text: "9" }
+    - { text: "18", correct: true }
+
+- text: "Which sport is played with a puck?"
+  topic: "Sports"
+  points: 300
+  answers:
+    - { text: "Curling" }
+    - { text: "Polo" }
+    - { text: "Lacrosse" }
+    - { text: "Ice hockey", correct: true }
+
+- text: "How many players does a baseball team have on the field when defending?"
+  topic: "Sports"
+  points: 400
+  answers:
+    - { text: "11" }
+    - { text: "10" }
+    - { text: "8" }
+    - { text: "9", correct: true }
+
+- text: "How long is an Olympic swimming pool?"
+  topic: "Sports"
+  points: 400
+  answers:
+    - { text: "25 m" }
+    - { text: "50 m", correct: true }
+    - { text: "100 m" }
+    - { text: "75 m" }
+
+- text: "In which sport is the Ryder Cup played?"
+  topic: "Sports"
+  points: 500
+  answers:
+    - { text: "Sailing" }
+    - { text: "Golf", correct: true }
+    - { text: "Tennis" }
+    - { text: "Polo" }
+
+- text: "How many players does a rugby union team have on the field?"
+  topic: "Sports"
+  points: 500
+  answers:
+    - { text: "11" }
+    - { text: "7" }
+    - { text: "15", correct: true }
+    - { text: "13" }
+
+- text: "Which city hosted the 2016 Summer Olympics?"
+  topic: "Sports"
+  points: 600
+  answers:
+    - { text: "Beijing" }
+    - { text: "Rio de Janeiro", correct: true }
+    - { text: "London" }
+    - { text: "Tokyo" }
+
+- text: "In chess, which piece can only move diagonally?"
+  topic: "Sports"
+  points: 600
+  answers:
+    - { text: "Rook" }
+    - { text: "Queen" }
+    - { text: "Knight" }
+    - { text: "Bishop", correct: true }
+
+- text: "Who holds the men's 100 m world record of 9.58 seconds?"
+  topic: "Sports"
+  points: 700
+  answers:
+    - { text: "Tyson Gay" }
+    - { text: "Usain Bolt", correct: true }
+    - { text: "Carl Lewis" }
+    - { text: "Yohan Blake" }
+
+- text: "In which country did cricket begin?"
+  topic: "Sports"
+  points: 700
+  answers:
+    - { text: "Australia" }
+    - { text: "England", correct: true }
+    - { text: "South Africa" }
+    - { text: "India" }
+
+- text: "How many minutes of playing time does an NBA game have, without overtime?"
+  topic: "Sports"
+  points: 800
+  answers:
+    - { text: "44" }
+    - { text: "40" }
+    - { text: "60" }
+    - { text: "48", correct: true }
+
+- text: "What is the maximum break in snooker?"
+  topic: "Sports"
+  points: 800
+  answers:
+    - { text: "155" }
+    - { text: "147", correct: true }
+    - { text: "100" }
+    - { text: "180" }
+
+- text: "Who invented basketball in 1891?"
+  topic: "Sports"
+  points: 900
+  answers:
+    - { text: "James Naismith", correct: true }
+    - { text: "Pierre de Coubertin" }
+    - { text: "Walter Camp" }
+    - { text: "Abner Doubleday" }
+
+- text: "Which Grand Slam tennis tournament is played on clay?"
+  topic: "Sports"
+  points: 900
+  answers:
+    - { text: "Roland Garros (French Open)", correct: true }
+    - { text: "US Open" }
+    - { text: "Australian Open" }
+    - { text: "Wimbledon" }
+
+- text: "In which city were the 1992 Summer Olympics held?"
+  topic: "Sports"
+  points: 1000
+  answers:
+    - { text: "Seoul" }
+    - { text: "Barcelona", correct: true }
+    - { text: "Atlanta" }
+    - { text: "Sydney" }
+
+- text: "How many players does each polo team have on the field?"
+  topic: "Sports"
+  points: 1000
+  answers:
+    - { text: "6" }
+    - { text: "5" }
+    - { text: "4", correct: true }
+    - { text: "3" }

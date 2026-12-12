@@ -224,3 +224,138 @@
     - { text: "Stephen Foster" }
     - { text: "Lowell Mason" }
     - { text: "James Lord Pierpont", correct: true }
+
+- text: "What colour is Santa Claus's suit usually?"
+  topic: "Traditions"
+  points: 100
+  answers:
+    - { text: "Purple" }
+    - { text: "Red", correct: true }
+    - { text: "Green" }
+    - { text: "Blue" }
+
+- text: "What is Frosty in the famous Christmas song?"
+  topic: "Songs"
+  points: 100
+  answers:
+    - { text: "A penguin" }
+    - { text: "An elf" }
+    - { text: "A snowman", correct: true }
+    - { text: "A reindeer" }
+
+- text: "What do people often put on top of the Christmas tree?"
+  topic: "Traditions"
+  points: 200
+  answers:
+    - { text: "A star", correct: true }
+    - { text: "A stocking" }
+    - { text: "A wreath" }
+    - { text: "A pine cone" }
+
+- text: "Where does Santa Claus live, according to tradition?"
+  topic: "Traditions"
+  points: 200
+  answers:
+    - { text: "Hawaii" }
+    - { text: "The Sahara" }
+    - { text: "The North Pole", correct: true }
+    - { text: "The South Pole" }
+
+- text: "Which green character tries to steal Christmas in the Dr. Seuss story?"
+  topic: "Books"
+  points: 300
+  answers:
+    - { text: "Shrek" }
+    - { text: "Kermit the Frog" }
+    - { text: "Yoda" }
+    - { text: "The Grinch", correct: true }
+
+- text: "What do children in the United States traditionally leave out for Santa on Christmas Eve?"
+  topic: "Food"
+  points: 300
+  answers:
+    - { text: "Juice and cake" }
+    - { text: "Coffee and doughnuts" }
+    - { text: "Tea and toast" }
+    - { text: "Milk and cookies", correct: true }
+
+- text: "Which plant with spiky leaves and red berries is a symbol of Christmas?"
+  topic: "Traditions"
+  points: 400
+  answers:
+    - { text: "Mistletoe" }
+    - { text: "Holly", correct: true }
+    - { text: "Ivy" }
+    - { text: "Fern" }
+
+- text: "Who sang 'White Christmas' in the 1942 film 'Holiday Inn'?"
+  topic: "Songs"
+  points: 400
+  answers:
+    - { text: "Elvis Presley" }
+    - { text: "Bing Crosby", correct: true }
+    - { text: "Dean Martin" }
+    - { text: "Frank Sinatra" }
+
+- text: "In Spain, what do people eat at each of the twelve chimes at midnight on New Year's Eve?"
+  topic: "Traditions"
+  points: 500
+  answers:
+    - { text: "Cherries" }
+    - { text: "Olives" }
+    - { text: "Grapes", correct: true }
+    - { text: "Almonds" }
+
+- text: "In Catalonia, which wooden log 'gives' children sweets and presents at Christmas?"
+  topic: "Traditions"
+  points: 500
+  answers:
+    - { text: "La Befana" }
+    - { text: "Tió de Nadal", correct: true }
+    - { text: "Olentzero" }
+    - { text: "Caganer" }
+
+- text: "In Italy, which old woman brings presents to children on the night of 5 January?"
+  topic: "Traditions"
+  points: 600
+  answers:
+    - { text: "Saint Lucy" }
+    - { text: "Olentzero" }
+    - { text: "La Befana", correct: true }
+    - { text: "Krampus" }
+
+- text: "In which language was the carol 'Silent Night' originally written?"
+  topic: "Songs"
+  points: 600
+  answers:
+    - { text: "German", correct: true }
+    - { text: "Latin" }
+    - { text: "English" }
+    - { text: "Dutch" }
+
+- text: "In which country did the tradition of decorating a Christmas tree begin?"
+  topic: "History"
+  points: 700
+  answers:
+    - { text: "Sweden" }
+    - { text: "Germany", correct: true }
+    - { text: "United States" }
+    - { text: "England" }
+
+- text: "In the Basque Country, which charcoal burner brings presents at Christmas?"
+  topic: "Traditions"
+  points: 800
+  answers:
+    - { text: "Tió de Nadal" }
+    - { text: "La Befana" }
+    - { text: "Olentzero", correct: true }
+    - { text: "Joulupukki" }
+
+- text: "In Venezuela, what is the Christmas dish of corn dough filled with stew and wrapped in plantain leaves called?"
+  topic: "Food"
+  points: 900
+  answers:
+    - { text: "Arepa" }
+    - { text: "Empanada" }
+    - { text: "Hallaca", correct: true }
+    - { text: "Cachapa" }

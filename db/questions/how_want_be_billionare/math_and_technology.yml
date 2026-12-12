@@ -179,3 +179,183 @@
     - { text: "5,000" }
     - { text: "10,100" }
     - { text: "5,050", correct: true }
+
+- text: "What is 7 + 8?"
+  topic: "Math"
+  points: 100
+  answers:
+    - { text: "16" }
+    - { text: "14" }
+    - { text: "15", correct: true }
+    - { text: "13" }
+
+- text: "How many sides does a square have?"
+  topic: "Math"
+  points: 100
+  answers:
+    - { text: "6" }
+    - { text: "4", correct: true }
+    - { text: "3" }
+    - { text: "5" }
+
+- text: "What is 9 × 6?"
+  topic: "Math"
+  points: 200
+  answers:
+    - { text: "56" }
+    - { text: "48" }
+    - { text: "54", correct: true }
+    - { text: "63" }
+
+- text: "How many centimetres are there in a metre?"
+  topic: "Math"
+  points: 200
+  answers:
+    - { text: "1000" }
+    - { text: "10" }
+    - { text: "50" }
+    - { text: "100", correct: true }
+
+- text: "How many degrees are there in a right angle?"
+  topic: "Math"
+  points: 300
+  answers:
+    - { text: "60" }
+    - { text: "45" }
+    - { text: "180" }
+    - { text: "90", correct: true }
+
+- text: "Which company makes the iPhone?"
+  topic: "Technology"
+  points: 300
+  answers:
+    - { text: "Google" }
+    - { text: "Microsoft" }
+    - { text: "Apple", correct: true }
+    - { text: "Samsung" }
+
+- text: "What is 3 cubed (3³)?"
+  topic: "Math"
+  points: 400
+  answers:
+    - { text: "27", correct: true }
+    - { text: "81" }
+    - { text: "9" }
+    - { text: "12" }
+
+- text: "What does 'USB' stand for?"
+  topic: "Technology"
+  points: 400
+  answers:
+    - { text: "Universal Signal Box" }
+    - { text: "United System Board" }
+    - { text: "Unified Serial Bridge" }
+    - { text: "Universal Serial Bus", correct: true }
+
+- text: "How many seconds are there in an hour?"
+  topic: "Math"
+  points: 500
+  answers:
+    - { text: "6000" }
+    - { text: "1200" }
+    - { text: "360" }
+    - { text: "3600", correct: true }
+
+- text: "Which of these numbers is a perfect square?"
+  topic: "Math"
+  points: 500
+  answers:
+    - { text: "50" }
+    - { text: "49", correct: true }
+    - { text: "51" }
+    - { text: "48" }
+
+- text: "Which Roman numeral stands for 50?"
+  topic: "Math"
+  points: 600
+  answers:
+    - { text: "D" }
+    - { text: "L", correct: true }
+    - { text: "X" }
+    - { text: "C" }
+
+- text: "Who founded Microsoft together with Paul Allen?"
+  topic: "Technology"
+  points: 600
+  answers:
+    - { text: "Bill Gates", correct: true }
+    - { text: "Mark Zuckerberg" }
+    - { text: "Larry Page" }
+    - { text: "Steve Jobs" }
+
+- text: "What does 'HTML' stand for?"
+  topic: "Technology"
+  points: 700
+  answers:
+    - { text: "High Tech Modern Language" }
+    - { text: "Home Tool Markup Language" }
+    - { text: "Hyperlink Text Management Logic" }
+    - { text: "HyperText Markup Language", correct: true }
+
+- text: "What is the area of a rectangle 8 m long and 5 m wide?"
+  topic: "Math"
+  points: 700
+  answers:
+    - { text: "13 m²" }
+    - { text: "40 m²", correct: true }
+    - { text: "26 m²" }
+    - { text: "45 m²" }
+
+- text: "How many edges does a cube have?"
+  topic: "Math"
+  points: 800
+  answers:
+    - { text: "8" }
+    - { text: "6" }
+    - { text: "10" }
+    - { text: "12", correct: true }
+
+- text: "What is the only even prime number?"
+  topic: "Math"
+  points: 800
+  answers:
+    - { text: "0" }
+    - { text: "2", correct: true }
+    - { text: "4" }
+    - { text: "6" }
+
+- text: "Which British mathematician helped break the Enigma code and is called a father of computer science?"
+  topic: "Technology"
+  points: 900
+  answers:
+    - { text: "Stephen Hawking" }
+    - { text: "Alan Turing", correct: true }
+    - { text: "Charles Babbage" }
+    - { text: "Isaac Newton" }
+
+- text: "How many zeros does a googol have?"
+  topic: "Math"
+  points: 900
+  answers:
+    - { text: "1000000" }
+    - { text: "100", correct: true }
+    - { text: "10" }
+    - { text: "1000" }
+
+- text: "In which year was the first iPhone released?"
+  topic: "Technology"
+  points: 1000
+  answers:
+    - { text: "2005" }
+    - { text: "2008" }
+    - { text: "2007", correct: true }
+    - { text: "2010" }
+
+- text: "What is 0! (zero factorial) equal to?"
+  topic: "Math"
+  points: 1000
+  answers:
+    - { text: "Infinity" }
+    - { text: "Undefined" }
+    - { text: "1", correct: true }
+    - { text: "0" }

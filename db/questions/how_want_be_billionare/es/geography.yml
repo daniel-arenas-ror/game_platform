@@ -179,3 +179,183 @@
     - { text: "Cotopaxi" }
     - { text: "Chimborazo" }
     - { text: "Aconcagua", correct: true }
+
+- text: "¿Cuál es la capital de España?"
+  topic: "Geografía"
+  points: 100
+  answers:
+    - { text: "Sevilla" }
+    - { text: "Valencia" }
+    - { text: "Madrid", correct: true }
+    - { text: "Barcelona" }
+
+- text: "¿En qué continente está Brasil?"
+  topic: "Geografía"
+  points: 100
+  answers:
+    - { text: "Europa" }
+    - { text: "África" }
+    - { text: "América del Sur", correct: true }
+    - { text: "Asia" }
+
+- text: "¿Cuál es el río más largo de África?"
+  topic: "Geografía"
+  points: 200
+  answers:
+    - { text: "Níger" }
+    - { text: "Congo" }
+    - { text: "Zambeze" }
+    - { text: "Nilo", correct: true }
+
+- text: "¿Cuál es la capital de Japón?"
+  topic: "Geografía"
+  points: 200
+  answers:
+    - { text: "Kioto" }
+    - { text: "Tokio", correct: true }
+    - { text: "Osaka" }
+    - { text: "Pekín" }
+
+- text: "¿Cuál es la capital de Argentina?"
+  topic: "Geografía"
+  points: 300
+  answers:
+    - { text: "Montevideo" }
+    - { text: "Córdoba" }
+    - { text: "Buenos Aires", correct: true }
+    - { text: "Santiago" }
+
+- text: "¿Qué océano está entre África y Australia?"
+  topic: "Geografía"
+  points: 300
+  answers:
+    - { text: "Atlántico" }
+    - { text: "Índico", correct: true }
+    - { text: "Pacífico" }
+    - { text: "Ártico" }
+
+- text: "¿Cuál es la capital de Perú?"
+  topic: "Geografía"
+  points: 400
+  answers:
+    - { text: "Lima", correct: true }
+    - { text: "La Paz" }
+    - { text: "Quito" }
+    - { text: "Bogotá" }
+
+- text: "¿Qué país africano tiene más habitantes?"
+  topic: "Geografía"
+  points: 400
+  answers:
+    - { text: "Nigeria", correct: true }
+    - { text: "Etiopía" }
+    - { text: "Egipto" }
+    - { text: "Sudáfrica" }
+
+- text: "¿Cuáles de estos países tienen frontera con México?"
+  topic: "Geografía"
+  points: 500
+  answers:
+    - { text: "Colombia" }
+    - { text: "Estados Unidos", correct: true }
+    - { text: "Guatemala", correct: true }
+    - { text: "Honduras" }
+
+- text: "¿Cuál es la capital de Brasil?"
+  topic: "Geografía"
+  points: 500
+  answers:
+    - { text: "Salvador" }
+    - { text: "São Paulo" }
+    - { text: "Río de Janeiro" }
+    - { text: "Brasilia", correct: true }
+
+- text: "¿Cuál es el desierto no polar más seco del mundo?"
+  topic: "Geografía"
+  points: 600
+  answers:
+    - { text: "Sahara" }
+    - { text: "Atacama", correct: true }
+    - { text: "Kalahari" }
+    - { text: "Gobi" }
+
+- text: "¿Cuál es la capital de Nueva Zelanda?"
+  topic: "Geografía"
+  points: 600
+  answers:
+    - { text: "Sídney" }
+    - { text: "Auckland" }
+    - { text: "Wellington", correct: true }
+    - { text: "Christchurch" }
+
+- text: "¿Cuál es el río más largo de Europa?"
+  topic: "Geografía"
+  points: 700
+  answers:
+    - { text: "Volga", correct: true }
+    - { text: "Rin" }
+    - { text: "Dniéper" }
+    - { text: "Danubio" }
+
+- text: "¿Cuál es la isla más grande del mundo?"
+  topic: "Geografía"
+  points: 700
+  answers:
+    - { text: "Madagascar" }
+    - { text: "Nueva Guinea" }
+    - { text: "Groenlandia", correct: true }
+    - { text: "Borneo" }
+
+- text: "¿Cuál es la capital de Vietnam?"
+  topic: "Geografía"
+  points: 800
+  answers:
+    - { text: "Da Nang" }
+    - { text: "Ciudad Ho Chi Minh" }
+    - { text: "Hanói", correct: true }
+    - { text: "Hué" }
+
+- text: "¿Qué dos países comparten la frontera internacional más larga?"
+  topic: "Geografía"
+  points: 800
+  answers:
+    - { text: "Rusia y China" }
+    - { text: "Canadá y Estados Unidos", correct: true }
+    - { text: "Rusia y Kazajistán" }
+    - { text: "Argentina y Chile" }
+
+- text: "¿Cuál es la capital de Kazajistán?"
+  topic: "Geografía"
+  points: 900
+  answers:
+    - { text: "Biskek" }
+    - { text: "Taskent" }
+    - { text: "Almaty" }
+    - { text: "Astana", correct: true }
+
+- text: "¿Cuál es la cascada más alta del mundo?"
+  topic: "Geografía"
+  points: 900
+  answers:
+    - { text: "Cataratas Victoria" }
+    - { text: "Salto Ángel", correct: true }
+    - { text: "Cataratas del Niágara" }
+    - { text: "Cataratas del Iguazú" }
+
+- text: "¿Qué país africano se llamaba antes Abisinia?"
+  topic: "Geografía"
+  points: 1000
+  answers:
+    - { text: "Etiopía", correct: true }
+    - { text: "Sudán" }
+    - { text: "Somalia" }
+    - { text: "Eritrea" }
+
+- text: "¿Cuál es la capital de Bután?"
+  topic: "Geografía"
+  points: 1000
+  answers:
+    - { text: "Paro" }
+    - { text: "Timbu", correct: true }
+    - { text: "Katmandú" }
+    - { text: "Daca" }

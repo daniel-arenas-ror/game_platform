@@ -224,3 +224,138 @@
     - { text: "Stephen Foster" }
     - { text: "Lowell Mason" }
     - { text: "James Lord Pierpont", correct: true }
+
+- text: "¿De qué color suele ser el traje de Papá Noel?"
+  topic: "Tradiciones"
+  points: 100
+  answers:
+    - { text: "Morado" }
+    - { text: "Rojo", correct: true }
+    - { text: "Verde" }
+    - { text: "Azul" }
+
+- text: "¿Qué es Frosty en la famosa canción navideña?"
+  topic: "Canciones"
+  points: 100
+  answers:
+    - { text: "Un pingüino" }
+    - { text: "Un duende" }
+    - { text: "Un muñeco de nieve", correct: true }
+    - { text: "Un reno" }
+
+- text: "¿Qué se suele poner en la punta del árbol de Navidad?"
+  topic: "Tradiciones"
+  points: 200
+  answers:
+    - { text: "Una estrella", correct: true }
+    - { text: "Un calcetín" }
+    - { text: "Una corona" }
+    - { text: "Una piña" }
+
+- text: "Según la tradición, ¿dónde vive Papá Noel?"
+  topic: "Tradiciones"
+  points: 200
+  answers:
+    - { text: "Hawái" }
+    - { text: "El Sahara" }
+    - { text: "El Polo Norte", correct: true }
+    - { text: "El Polo Sur" }
+
+- text: "¿Qué personaje verde intenta robar la Navidad en el cuento del Dr. Seuss?"
+  topic: "Libros"
+  points: 300
+  answers:
+    - { text: "Shrek" }
+    - { text: "La rana René" }
+    - { text: "Yoda" }
+    - { text: "El Grinch", correct: true }
+
+- text: "¿Qué le dejan tradicionalmente los niños de Estados Unidos a Santa Claus en Nochebuena?"
+  topic: "Comida"
+  points: 300
+  answers:
+    - { text: "Jugo y pastel" }
+    - { text: "Café y donas" }
+    - { text: "Té y tostadas" }
+    - { text: "Leche y galletas", correct: true }
+
+- text: "¿Qué planta de hojas puntiagudas y bayas rojas es un símbolo de la Navidad?"
+  topic: "Tradiciones"
+  points: 400
+  answers:
+    - { text: "Muérdago" }
+    - { text: "Acebo", correct: true }
+    - { text: "Hiedra" }
+    - { text: "Helecho" }
+
+- text: "¿Quién cantó 'White Christmas' en la película 'Holiday Inn' de 1942?"
+  topic: "Canciones"
+  points: 400
+  answers:
+    - { text: "Elvis Presley" }
+    - { text: "Bing Crosby", correct: true }
+    - { text: "Dean Martin" }
+    - { text: "Frank Sinatra" }
+
+- text: "En España, ¿qué se come con cada una de las doce campanadas de Nochevieja?"
+  topic: "Tradiciones"
+  points: 500
+  answers:
+    - { text: "Cerezas" }
+    - { text: "Aceitunas" }
+    - { text: "Uvas", correct: true }
+    - { text: "Almendras" }
+
+- text: "En Cataluña, ¿qué tronco de madera les 'da' dulces y regalos a los niños en Navidad?"
+  topic: "Tradiciones"
+  points: 500
+  answers:
+    - { text: "La Befana" }
+    - { text: "Tió de Nadal", correct: true }
+    - { text: "Olentzero" }
+    - { text: "Caganer" }
+
+- text: "En Italia, ¿qué anciana les trae regalos a los niños la noche del 5 de enero?"
+  topic: "Tradiciones"
+  points: 600
+  answers:
+    - { text: "Santa Lucía" }
+    - { text: "Olentzero" }
+    - { text: "La Befana", correct: true }
+    - { text: "Krampus" }
+
+- text: "¿En qué idioma se escribió originalmente el villancico 'Noche de paz'?"
+  topic: "Canciones"
+  points: 600
+  answers:
+    - { text: "Alemán", correct: true }
+    - { text: "Latín" }
+    - { text: "Inglés" }
+    - { text: "Neerlandés" }
+
+- text: "¿En qué país comenzó la tradición de decorar un árbol de Navidad?"
+  topic: "Historia"
+  points: 700
+  answers:
+    - { text: "Suecia" }
+    - { text: "Alemania", correct: true }
+    - { text: "Estados Unidos" }
+    - { text: "Inglaterra" }
+
+- text: "En el País Vasco, ¿qué carbonero trae los regalos en Navidad?"
+  topic: "Tradiciones"
+  points: 800
+  answers:
+    - { text: "Tió de Nadal" }
+    - { text: "La Befana" }
+    - { text: "Olentzero", correct: true }
+    - { text: "Joulupukki" }
+
+- text: "En Venezuela, ¿cómo se llama el plato navideño de masa de maíz rellena de guiso y envuelta en hojas de plátano?"
+  topic: "Comida"
+  points: 900
+  answers:
+    - { text: "Arepa" }
+    - { text: "Empanada" }
+    - { text: "Hallaca", correct: true }
+    - { text: "Cachapa" }

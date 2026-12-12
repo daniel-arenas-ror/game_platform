@@ -179,3 +179,183 @@
     - { text: "Geoffrey Chaucer", correct: true }
     - { text: "Edmund Spenser" }
     - { text: "John Milton" }
+
+- text: "Who wrote the 'Harry Potter' books?"
+  topic: "Literature"
+  points: 100
+  answers:
+    - { text: "Roald Dahl" }
+    - { text: "J. K. Rowling", correct: true }
+    - { text: "J. R. R. Tolkien" }
+    - { text: "C. S. Lewis" }
+
+- text: "In the fairy tale, who meets a wolf on the way to her grandmother's house?"
+  topic: "Literature"
+  points: 100
+  answers:
+    - { text: "Goldilocks" }
+    - { text: "Little Red Riding Hood", correct: true }
+    - { text: "Cinderella" }
+    - { text: "Snow White" }
+
+- text: "How many dwarfs live with Snow White?"
+  topic: "Literature"
+  points: 200
+  answers:
+    - { text: "8" }
+    - { text: "6" }
+    - { text: "5" }
+    - { text: "7", correct: true }
+
+- text: "Which boy never grows up and lives in Neverland?"
+  topic: "Literature"
+  points: 200
+  answers:
+    - { text: "Peter Pan", correct: true }
+    - { text: "Tom Sawyer" }
+    - { text: "Oliver Twist" }
+    - { text: "Pinocchio" }
+
+- text: "Who wrote 'The Hobbit'?"
+  topic: "Literature"
+  points: 300
+  answers:
+    - { text: "C. S. Lewis" }
+    - { text: "George R. R. Martin" }
+    - { text: "J. K. Rowling" }
+    - { text: "J. R. R. Tolkien", correct: true }
+
+- text: "Who wrote 'Charlie and the Chocolate Factory'?"
+  topic: "Literature"
+  points: 300
+  answers:
+    - { text: "Roald Dahl", correct: true }
+    - { text: "Lewis Carroll" }
+    - { text: "J. K. Rowling" }
+    - { text: "Dr. Seuss" }
+
+- text: "Who wrote 'The Adventures of Tom Sawyer'?"
+  topic: "Literature"
+  points: 400
+  answers:
+    - { text: "Mark Twain", correct: true }
+    - { text: "Ernest Hemingway" }
+    - { text: "Jack London" }
+    - { text: "John Steinbeck" }
+
+- text: "Who wrote 'Around the World in Eighty Days'?"
+  topic: "Literature"
+  points: 400
+  answers:
+    - { text: "Jules Verne", correct: true }
+    - { text: "Alexandre Dumas" }
+    - { text: "Robert Louis Stevenson" }
+    - { text: "H. G. Wells" }
+
+- text: "Who wrote 'The Old Man and the Sea'?"
+  topic: "Literature"
+  points: 500
+  answers:
+    - { text: "William Faulkner" }
+    - { text: "Ernest Hemingway", correct: true }
+    - { text: "John Steinbeck" }
+    - { text: "F. Scott Fitzgerald" }
+
+- text: "Who wrote 'Treasure Island'?"
+  topic: "Literature"
+  points: 500
+  answers:
+    - { text: "Jonathan Swift" }
+    - { text: "Jules Verne" }
+    - { text: "Daniel Defoe" }
+    - { text: "Robert Louis Stevenson", correct: true }
+
+- text: "Who wrote 'Robinson Crusoe'?"
+  topic: "Literature"
+  points: 600
+  answers:
+    - { text: "Henry Fielding" }
+    - { text: "Walter Scott" }
+    - { text: "Jonathan Swift" }
+    - { text: "Daniel Defoe", correct: true }
+
+- text: "In 'Don Quixote', what is the name of Don Quixote's squire?"
+  topic: "Literature"
+  points: 600
+  answers:
+    - { text: "Sancho Panza", correct: true }
+    - { text: "Dulcinea" }
+    - { text: "Lazarillo" }
+    - { text: "Rocinante" }
+
+- text: "Who wrote 'The Great Gatsby'?"
+  topic: "Literature"
+  points: 700
+  answers:
+    - { text: "John Steinbeck" }
+    - { text: "F. Scott Fitzgerald", correct: true }
+    - { text: "William Faulkner" }
+    - { text: "Ernest Hemingway" }
+
+- text: "Who wrote 'The Metamorphosis', where a man wakes up as a giant insect?"
+  topic: "Literature"
+  points: 700
+  answers:
+    - { text: "Rainer Maria Rilke" }
+    - { text: "Franz Kafka", correct: true }
+    - { text: "Hermann Hesse" }
+    - { text: "Thomas Mann" }
+
+- text: "Which Chilean poet won the Nobel Prize in Literature in 1971?"
+  topic: "Literature"
+  points: 800
+  answers:
+    - { text: "Vicente Huidobro" }
+    - { text: "Gabriela Mistral" }
+    - { text: "Nicanor Parra" }
+    - { text: "Pablo Neruda", correct: true }
+
+- text: "Who wrote 'Ficciones' and 'The Aleph'?"
+  topic: "Literature"
+  points: 800
+  answers:
+    - { text: "Ernesto Sabato" }
+    - { text: "Julio Cortázar" }
+    - { text: "Adolfo Bioy Casares" }
+    - { text: "Jorge Luis Borges", correct: true }
+
+- text: "Who wrote 'The Name of the Rose'?"
+  topic: "Literature"
+  points: 900
+  answers:
+    - { text: "Alberto Moravia" }
+    - { text: "Italo Calvino" }
+    - { text: "Luigi Pirandello" }
+    - { text: "Umberto Eco", correct: true }
+
+- text: "Which Spanish poet wrote 'Gypsy Ballads' (Romancero gitano)?"
+  topic: "Literature"
+  points: 900
+  answers:
+    - { text: "Miguel Hernández" }
+    - { text: "Federico García Lorca", correct: true }
+    - { text: "Antonio Machado" }
+    - { text: "Rafael Alberti" }
+
+- text: "Which Mexican writer wrote the novel 'Pedro Páramo'?"
+  topic: "Literature"
+  points: 1000
+  answers:
+    - { text: "Octavio Paz" }
+    - { text: "Juan José Arreola" }
+    - { text: "Carlos Fuentes" }
+    - { text: "Juan Rulfo", correct: true }
+
+- text: "Who wrote 'In Search of Lost Time'?"
+  topic: "Literature"
+  points: 1000
+  answers:
+    - { text: "Émile Zola" }
+    - { text: "Marcel Proust", correct: true }
+    - { text: "Honoré de Balzac" }
+    - { text: "Gustave Flaubert" }

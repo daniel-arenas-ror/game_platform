@@ -179,3 +179,183 @@
     - { text: "Húngaro", correct: true }
     - { text: "Persa" }
     - { text: "Griego" }
+
+- text: "¿Qué significa la palabra inglesa 'hello'?"
+  topic: "Lenguaje"
+  points: 100
+  answers:
+    - { text: "Adiós" }
+    - { text: "Hola", correct: true }
+    - { text: "Gracias" }
+    - { text: "Por favor" }
+
+- text: "¿Qué criatura mitológica escupe fuego?"
+  topic: "Mitología"
+  points: 100
+  answers:
+    - { text: "Sirena" }
+    - { text: "Unicornio" }
+    - { text: "Centauro" }
+    - { text: "Dragón", correct: true }
+
+- text: "¿Cómo se llama el caballo alado de la mitología griega?"
+  topic: "Mitología"
+  points: 200
+  answers:
+    - { text: "Pegaso", correct: true }
+    - { text: "Cerbero" }
+    - { text: "Minotauro" }
+    - { text: "Quirón" }
+
+- text: "Además del inglés, ¿qué idioma se habla mucho en Quebec, Canadá?"
+  topic: "Lenguaje"
+  points: 200
+  answers:
+    - { text: "Español" }
+    - { text: "Francés", correct: true }
+    - { text: "Italiano" }
+    - { text: "Alemán" }
+
+- text: "¿Quién es el dios nórdico del trueno?"
+  topic: "Mitología"
+  points: 300
+  answers:
+    - { text: "Odín" }
+    - { text: "Loki" }
+    - { text: "Thor", correct: true }
+    - { text: "Freyr" }
+
+- text: "¿En qué idioma 'danke' significa 'gracias'?"
+  topic: "Lenguaje"
+  points: 300
+  answers:
+    - { text: "Danés" }
+    - { text: "Sueco" }
+    - { text: "Neerlandés" }
+    - { text: "Alemán", correct: true }
+
+- text: "¿Qué puede significar la palabra italiana 'ciao'?"
+  topic: "Lenguaje"
+  points: 400
+  answers:
+    - { text: "Buenas noches" }
+    - { text: "Por favor" }
+    - { text: "Gracias" }
+    - { text: "Hola o adiós", correct: true }
+
+- text: "¿Quién es la diosa griega de la sabiduría?"
+  topic: "Mitología"
+  points: 400
+  answers:
+    - { text: "Atenea", correct: true }
+    - { text: "Afrodita" }
+    - { text: "Hera" }
+    - { text: "Artemisa" }
+
+- text: "¿Qué perro de tres cabezas guarda el inframundo en la mitología griega?"
+  topic: "Mitología"
+  points: 500
+  answers:
+    - { text: "Hidra" }
+    - { text: "Cerbero", correct: true }
+    - { text: "Ortro" }
+    - { text: "Quimera" }
+
+- text: "¿Cuántas letras tiene el alfabeto español?"
+  topic: "Lenguaje"
+  points: 500
+  answers:
+    - { text: "27", correct: true }
+    - { text: "29" }
+    - { text: "28" }
+    - { text: "26" }
+
+- text: "En la mitología griega, ¿quién robó el fuego a los dioses para dárselo a los humanos?"
+  topic: "Mitología"
+  points: 600
+  answers:
+    - { text: "Prometeo", correct: true }
+    - { text: "Ícaro" }
+    - { text: "Hermes" }
+    - { text: "Atlas" }
+
+- text: "¿Qué dios azteca es conocido como la Serpiente Emplumada?"
+  topic: "Mitología"
+  points: 600
+  answers:
+    - { text: "Tezcatlipoca" }
+    - { text: "Tláloc" }
+    - { text: "Quetzalcóatl", correct: true }
+    - { text: "Huitzilopochtli" }
+
+- text: "¿Quién abrió una vasija que liberó todos los males en el mundo?"
+  topic: "Mitología"
+  points: 700
+  answers:
+    - { text: "Medusa" }
+    - { text: "Perséfone" }
+    - { text: "Helena" }
+    - { text: "Pandora", correct: true }
+
+- text: "¿De qué idioma viene la palabra 'chocolate'?"
+  topic: "Lenguaje"
+  points: 700
+  answers:
+    - { text: "Quechua" }
+    - { text: "Náhuatl", correct: true }
+    - { text: "Árabe" }
+    - { text: "Latín" }
+
+- text: "En la mitología griega, ¿quién voló demasiado cerca del sol con alas de cera?"
+  topic: "Mitología"
+  points: 800
+  answers:
+    - { text: "Dédalo" }
+    - { text: "Ícaro", correct: true }
+    - { text: "Perseo" }
+    - { text: "Teseo" }
+
+- text: "¿Qué idioma es la lengua materna de más personas en la India?"
+  topic: "Lenguaje"
+  points: 800
+  answers:
+    - { text: "Hindi", correct: true }
+    - { text: "Bengalí" }
+    - { text: "Urdu" }
+    - { text: "Tamil" }
+
+- text: "¿Cómo se llama la diosa andina de la tierra?"
+  topic: "Mitología"
+  points: 900
+  answers:
+    - { text: "Mama Quilla" }
+    - { text: "Inti" }
+    - { text: "Viracocha" }
+    - { text: "Pachamama", correct: true }
+
+- text: "¿De qué idioma viene la palabra 'álgebra'?"
+  topic: "Lenguaje"
+  points: 900
+  answers:
+    - { text: "Griego" }
+    - { text: "Persa" }
+    - { text: "Latín" }
+    - { text: "Árabe", correct: true }
+
+- text: "En la mitología nórdica, ¿cómo se llama el árbol gigante que une los nueve mundos?"
+  topic: "Mitología"
+  points: 1000
+  answers:
+    - { text: "Yggdrasil", correct: true }
+    - { text: "Midgard" }
+    - { text: "Bifröst" }
+    - { text: "Asgard" }
+
+- text: "¿Con qué lengua conocida está emparentado el euskera (vasco)?"
+  topic: "Lenguaje"
+  points: 1000
+  answers:
+    - { text: "Ninguna: es una lengua aislada", correct: true }
+    - { text: "El español" }
+    - { text: "El finés" }
+    - { text: "El irlandés" }

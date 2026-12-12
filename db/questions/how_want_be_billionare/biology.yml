@@ -179,3 +179,183 @@
     - { text: "Liver" }
     - { text: "Pancreas", correct: true }
     - { text: "Spleen" }
+
+- text: "What do bees make?"
+  topic: "Biology"
+  points: 100
+  answers:
+    - { text: "Butter" }
+    - { text: "Honey", correct: true }
+    - { text: "Milk" }
+    - { text: "Silk" }
+
+- text: "Which animal is known as the 'king of the jungle'?"
+  topic: "Biology"
+  points: 100
+  answers:
+    - { text: "Lion", correct: true }
+    - { text: "Elephant" }
+    - { text: "Gorilla" }
+    - { text: "Tiger" }
+
+- text: "What does a caterpillar turn into?"
+  topic: "Biology"
+  points: 200
+  answers:
+    - { text: "A spider" }
+    - { text: "A beetle" }
+    - { text: "A bee" }
+    - { text: "A butterfly", correct: true }
+
+- text: "Which is the fastest land animal?"
+  topic: "Biology"
+  points: 200
+  answers:
+    - { text: "Cheetah", correct: true }
+    - { text: "Horse" }
+    - { text: "Gazelle" }
+    - { text: "Lion" }
+
+- text: "Which organs do humans use to breathe?"
+  topic: "Biology"
+  points: 300
+  answers:
+    - { text: "Lungs", correct: true }
+    - { text: "Liver" }
+    - { text: "Kidneys" }
+    - { text: "Stomach" }
+
+- text: "Which of these animals is a mammal?"
+  topic: "Biology"
+  points: 300
+  answers:
+    - { text: "Tuna" }
+    - { text: "Salmon" }
+    - { text: "Shark" }
+    - { text: "Dolphin", correct: true }
+
+- text: "How many teeth does an adult human usually have, wisdom teeth included?"
+  topic: "Biology"
+  points: 400
+  answers:
+    - { text: "32", correct: true }
+    - { text: "36" }
+    - { text: "28" }
+    - { text: "24" }
+
+- text: "What do giant pandas mostly eat?"
+  topic: "Biology"
+  points: 400
+  answers:
+    - { text: "Eucalyptus" }
+    - { text: "Fish" }
+    - { text: "Bamboo", correct: true }
+    - { text: "Grass" }
+
+- text: "What is the process plants use to make food from sunlight called?"
+  topic: "Biology"
+  points: 500
+  answers:
+    - { text: "Pollination" }
+    - { text: "Respiration" }
+    - { text: "Germination" }
+    - { text: "Photosynthesis", correct: true }
+
+- text: "Which of these animals are amphibians?"
+  topic: "Biology"
+  points: 500
+  answers:
+    - { text: "Lizard" }
+    - { text: "Salamander", correct: true }
+    - { text: "Frog", correct: true }
+    - { text: "Snake" }
+
+- text: "Which vitamin does your skin make when it's in the sun?"
+  topic: "Biology"
+  points: 600
+  answers:
+    - { text: "Vitamin B12" }
+    - { text: "Vitamin C" }
+    - { text: "Vitamin A" }
+    - { text: "Vitamin D", correct: true }
+
+- text: "What is the longest bone in the human body?"
+  topic: "Biology"
+  points: 600
+  answers:
+    - { text: "Tibia" }
+    - { text: "Fibula" }
+    - { text: "Femur", correct: true }
+    - { text: "Humerus" }
+
+- text: "What is the pigment that makes plants green called?"
+  topic: "Biology"
+  points: 700
+  answers:
+    - { text: "Haemoglobin" }
+    - { text: "Melanin" }
+    - { text: "Carotene" }
+    - { text: "Chlorophyll", correct: true }
+
+- text: "How many chambers does the human heart have?"
+  topic: "Biology"
+  points: 700
+  answers:
+    - { text: "4", correct: true }
+    - { text: "2" }
+    - { text: "6" }
+    - { text: "3" }
+
+- text: "Which part of the brain mainly controls balance and coordination?"
+  topic: "Biology"
+  points: 800
+  answers:
+    - { text: "Cerebellum", correct: true }
+    - { text: "Hypothalamus" }
+    - { text: "Hippocampus" }
+    - { text: "Frontal lobe" }
+
+- text: "What is the largest living bird?"
+  topic: "Biology"
+  points: 800
+  answers:
+    - { text: "Emu" }
+    - { text: "Andean condor" }
+    - { text: "Albatross" }
+    - { text: "Ostrich", correct: true }
+
+- text: "What shape does a DNA molecule have?"
+  topic: "Biology"
+  points: 900
+  answers:
+    - { text: "A single straight strand" }
+    - { text: "A double helix", correct: true }
+    - { text: "A triple spiral" }
+    - { text: "A ring" }
+
+- text: "Which are the only mammals that can truly fly?"
+  topic: "Biology"
+  points: 900
+  answers:
+    - { text: "Sugar gliders" }
+    - { text: "Flying squirrels" }
+    - { text: "Flying lemurs" }
+    - { text: "Bats", correct: true }
+
+- text: "Which scientist developed the theory of evolution by natural selection after his voyage on the Beagle?"
+  topic: "Biology"
+  points: 1000
+  answers:
+    - { text: "Gregor Mendel" }
+    - { text: "Alfred Russel Wallace" }
+    - { text: "Jean-Baptiste Lamarck" }
+    - { text: "Charles Darwin", correct: true }
+
+- text: "Which element makes up the largest share of the human body by mass?"
+  topic: "Biology"
+  points: 1000
+  answers:
+    - { text: "Hydrogen" }
+    - { text: "Oxygen", correct: true }
+    - { text: "Nitrogen" }
+    - { text: "Carbon" }

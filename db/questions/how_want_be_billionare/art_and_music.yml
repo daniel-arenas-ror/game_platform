@@ -179,3 +179,183 @@
     - { text: "Jan van Eyck" }
     - { text: "Pieter Bruegel the Elder" }
     - { text: "Hieronymus Bosch", correct: true }
+
+- text: "What colour do you get by mixing red and white paint?"
+  topic: "Art History"
+  points: 100
+  answers:
+    - { text: "Orange" }
+    - { text: "Pink", correct: true }
+    - { text: "Purple" }
+    - { text: "Brown" }
+
+- text: "Which of these is a string instrument?"
+  topic: "Music"
+  points: 100
+  answers:
+    - { text: "Guitar", correct: true }
+    - { text: "Trumpet" }
+    - { text: "Drum" }
+    - { text: "Flute" }
+
+- text: "Which Dutch painter cut off part of his own ear?"
+  topic: "Art History"
+  points: 200
+  answers:
+    - { text: "Johannes Vermeer" }
+    - { text: "Piet Mondrian" }
+    - { text: "Rembrandt" }
+    - { text: "Vincent van Gogh", correct: true }
+
+- text: "Which country does flamenco come from?"
+  topic: "Music"
+  points: 200
+  answers:
+    - { text: "Mexico" }
+    - { text: "Argentina" }
+    - { text: "Spain", correct: true }
+    - { text: "Portugal" }
+
+- text: "In which city is the Prado Museum?"
+  topic: "Art History"
+  points: 300
+  answers:
+    - { text: "Lisbon" }
+    - { text: "Madrid", correct: true }
+    - { text: "Barcelona" }
+    - { text: "Seville" }
+
+- text: "Which singer is known as the 'King of Pop'?"
+  topic: "Music"
+  points: 300
+  answers:
+    - { text: "Michael Jackson", correct: true }
+    - { text: "Freddie Mercury" }
+    - { text: "Elvis Presley" }
+    - { text: "Prince" }
+
+- text: "Which artist is famous for his paintings of Campbell's soup cans?"
+  topic: "Art History"
+  points: 400
+  answers:
+    - { text: "Roy Lichtenstein" }
+    - { text: "Keith Haring" }
+    - { text: "Andy Warhol", correct: true }
+    - { text: "Jackson Pollock" }
+
+- text: "Which instrument did Jimi Hendrix famously play?"
+  topic: "Music"
+  points: 400
+  answers:
+    - { text: "Piano" }
+    - { text: "Drums" }
+    - { text: "Electric guitar", correct: true }
+    - { text: "Saxophone" }
+
+- text: "Who painted 'Girl with a Pearl Earring'?"
+  topic: "Art History"
+  points: 500
+  answers:
+    - { text: "Rembrandt" }
+    - { text: "Johannes Vermeer", correct: true }
+    - { text: "Peter Paul Rubens" }
+    - { text: "Jan van Eyck" }
+
+- text: "How many lines does a musical staff have?"
+  topic: "Music"
+  points: 500
+  answers:
+    - { text: "4" }
+    - { text: "7" }
+    - { text: "5", correct: true }
+    - { text: "6" }
+
+- text: "Claude Monet was a founder of which art movement?"
+  topic: "Art History"
+  points: 600
+  answers:
+    - { text: "Romanticism" }
+    - { text: "Impressionism", correct: true }
+    - { text: "Cubism" }
+    - { text: "Baroque" }
+
+- text: "Which of these are brass instruments?"
+  topic: "Music"
+  points: 600
+  answers:
+    - { text: "Cello" }
+    - { text: "Oboe" }
+    - { text: "Trombone", correct: true }
+    - { text: "Trumpet", correct: true }
+
+- text: "Who painted 'The Birth of Venus'?"
+  topic: "Art History"
+  points: 700
+  answers:
+    - { text: "Raphael" }
+    - { text: "Titian" }
+    - { text: "Caravaggio" }
+    - { text: "Sandro Botticelli", correct: true }
+
+- text: "Who composed the music for the ballet 'Swan Lake'?"
+  topic: "Music"
+  points: 700
+  answers:
+    - { text: "Sergei Prokofiev" }
+    - { text: "Sergei Rachmaninoff" }
+    - { text: "Pyotr Ilyich Tchaikovsky", correct: true }
+    - { text: "Igor Stravinsky" }
+
+- text: "Which architect designed the Sagrada Família in Barcelona?"
+  topic: "Art History"
+  points: 800
+  answers:
+    - { text: "Rafael Moneo" }
+    - { text: "Antoni Gaudí", correct: true }
+    - { text: "Joan Miró" }
+    - { text: "Santiago Calatrava" }
+
+- text: "In which city was Wolfgang Amadeus Mozart born?"
+  topic: "Music"
+  points: 800
+  answers:
+    - { text: "Salzburg", correct: true }
+    - { text: "Prague" }
+    - { text: "Munich" }
+    - { text: "Vienna" }
+
+- text: "Which artist founded Cubism together with Pablo Picasso?"
+  topic: "Art History"
+  points: 900
+  answers:
+    - { text: "Joan Miró" }
+    - { text: "Paul Cézanne" }
+    - { text: "Georges Braque", correct: true }
+    - { text: "Henri Matisse" }
+
+- text: "Which Argentine musician is famous for creating 'nuevo tango'?"
+  topic: "Music"
+  points: 900
+  answers:
+    - { text: "Astor Piazzolla", correct: true }
+    - { text: "Mercedes Sosa" }
+    - { text: "Atahualpa Yupanqui" }
+    - { text: "Carlos Gardel" }
+
+- text: "Who painted 'The Night Watch'?"
+  topic: "Art History"
+  points: 1000
+  answers:
+    - { text: "Rembrandt", correct: true }
+    - { text: "Frans Hals" }
+    - { text: "Peter Paul Rubens" }
+    - { text: "Johannes Vermeer" }
+
+- text: "Which composer wrote the 'Boléro', first performed in 1928?"
+  topic: "Music"
+  points: 1000
+  answers:
+    - { text: "Claude Debussy" }
+    - { text: "Manuel de Falla" }
+    - { text: "Erik Satie" }
+    - { text: "Maurice Ravel", correct: true }

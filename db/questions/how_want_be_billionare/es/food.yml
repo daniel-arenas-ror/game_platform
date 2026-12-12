@@ -179,3 +179,183 @@
     - { text: "Toscana" }
     - { text: "Sicilia" }
     - { text: "Lombardía" }
+
+- text: "¿De qué color es un plátano maduro?"
+  topic: "Comida"
+  points: 100
+  answers:
+    - { text: "Amarillo", correct: true }
+    - { text: "Morado" }
+    - { text: "Azul" }
+    - { text: "Rojo" }
+
+- text: "¿De qué animal viene el tocino?"
+  topic: "Comida"
+  points: 100
+  answers:
+    - { text: "Pollo" }
+    - { text: "Oveja" }
+    - { text: "Cerdo", correct: true }
+    - { text: "Vaca" }
+
+- text: "¿Cuál es el ingrediente principal de una tortilla francesa (omelette)?"
+  topic: "Comida"
+  points: 200
+  answers:
+    - { text: "Leche" }
+    - { text: "Huevos", correct: true }
+    - { text: "Arroz" }
+    - { text: "Harina" }
+
+- text: "¿Qué fruta tiene las semillas por fuera?"
+  topic: "Comida"
+  points: 200
+  answers:
+    - { text: "Fresa", correct: true }
+    - { text: "Kiwi" }
+    - { text: "Durazno" }
+    - { text: "Cereza" }
+
+- text: "¿Qué país es famoso por los tacos?"
+  topic: "Comida"
+  points: 300
+  answers:
+    - { text: "México", correct: true }
+    - { text: "España" }
+    - { text: "Perú" }
+    - { text: "Brasil" }
+
+- text: "¿Cuál es el ingrediente principal del gazpacho tradicional?"
+  topic: "Comida"
+  points: 300
+  answers:
+    - { text: "Calabaza" }
+    - { text: "Papa" }
+    - { text: "Tomate", correct: true }
+    - { text: "Lentejas" }
+
+- text: "¿Qué verdura suele hacer llorar al cortarla?"
+  topic: "Comida"
+  points: 400
+  answers:
+    - { text: "Cebolla", correct: true }
+    - { text: "Zanahoria" }
+    - { text: "Pimiento" }
+    - { text: "Pepino" }
+
+- text: "¿Cómo se llama el plato japonés de finas láminas de pescado crudo, servido sin arroz?"
+  topic: "Comida"
+  points: 400
+  answers:
+    - { text: "Tempura" }
+    - { text: "Udon" }
+    - { text: "Ramen" }
+    - { text: "Sashimi", correct: true }
+
+- text: "¿De qué país es el pad thai?"
+  topic: "Comida"
+  points: 500
+  answers:
+    - { text: "Vietnam" }
+    - { text: "Indonesia" }
+    - { text: "China" }
+    - { text: "Tailandia", correct: true }
+
+- text: "¿Qué pasta tiene forma de pequeños moños?"
+  topic: "Comida"
+  points: 500
+  answers:
+    - { text: "Fusilli" }
+    - { text: "Rigatoni" }
+    - { text: "Penne" }
+    - { text: "Farfalle", correct: true }
+
+- text: "¿De qué dos países son una comida tradicional las arepas?"
+  topic: "Comida"
+  points: 600
+  answers:
+    - { text: "Venezuela", correct: true }
+    - { text: "Chile" }
+    - { text: "Colombia", correct: true }
+    - { text: "México" }
+
+- text: "¿Qué frutos secos lleva el pesto genovés tradicional?"
+  topic: "Comida"
+  points: 600
+  answers:
+    - { text: "Piñones", correct: true }
+    - { text: "Cacahuates" }
+    - { text: "Almendras" }
+    - { text: "Nueces" }
+
+- text: "¿De qué planta se hace el tequila?"
+  topic: "Comida"
+  points: 700
+  answers:
+    - { text: "Maíz" }
+    - { text: "Caña de azúcar" }
+    - { text: "Agave azul", correct: true }
+    - { text: "Nopal" }
+
+- text: "¿Cuál es el término italiano para la pasta cocida que aún está firme al morderla?"
+  topic: "Comida"
+  points: 700
+  answers:
+    - { text: "Al fresco" }
+    - { text: "Al dente", correct: true }
+    - { text: "Allegro" }
+    - { text: "Al forno" }
+
+- text: "¿De qué país son típicas las empanadillas llamadas pierogi?"
+  topic: "Comida"
+  points: 800
+  answers:
+    - { text: "Hungría" }
+    - { text: "Suecia" }
+    - { text: "Grecia" }
+    - { text: "Polonia", correct: true }
+
+- text: "¿Qué especia se hace con los botones florales secos de un árbol?"
+  topic: "Comida"
+  points: 800
+  answers:
+    - { text: "Pimienta negra" }
+    - { text: "Nuez moscada" }
+    - { text: "Canela" }
+    - { text: "Clavo de olor", correct: true }
+
+- text: "¿Qué país es el mayor productor de aguacates del mundo?"
+  topic: "Comida"
+  points: 900
+  answers:
+    - { text: "Kenia" }
+    - { text: "México", correct: true }
+    - { text: "España" }
+    - { text: "Perú" }
+
+- text: "¿De qué está hecho el miso, que da nombre a la sopa japonesa?"
+  topic: "Comida"
+  points: 900
+  answers:
+    - { text: "Pescado seco" }
+    - { text: "Harina de arroz" }
+    - { text: "Soya fermentada", correct: true }
+    - { text: "Algas" }
+
+- text: "¿De qué país es el queso Roquefort?"
+  topic: "Comida"
+  points: 1000
+  answers:
+    - { text: "Suiza" }
+    - { text: "Italia" }
+    - { text: "Francia", correct: true }
+    - { text: "España" }
+
+- text: "¿De qué país era el científico que identificó por primera vez el umami, el quinto sabor básico?"
+  topic: "Comida"
+  points: 1000
+  answers:
+    - { text: "China" }
+    - { text: "Francia" }
+    - { text: "Japón", correct: true }
+    - { text: "Corea del Sur" }

@@ -179,3 +179,183 @@
     - { text: "10", correct: true }
     - { text: "12" }
     - { text: "8" }
+
+- text: "¿Qué deporte se juega en Wimbledon?"
+  topic: "Deportes"
+  points: 100
+  answers:
+    - { text: "Críquet" }
+    - { text: "Rugby" }
+    - { text: "Golf" }
+    - { text: "Tenis", correct: true }
+
+- text: "¿En qué deporte los jugadores pasan un balón por encima de una red alta con las manos?"
+  topic: "Deportes"
+  points: 100
+  answers:
+    - { text: "Fútbol" }
+    - { text: "Voleibol", correct: true }
+    - { text: "Béisbol" }
+    - { text: "Hockey" }
+
+- text: "¿En qué deporte se batea un 'jonrón'?"
+  topic: "Deportes"
+  points: 200
+  answers:
+    - { text: "Golf" }
+    - { text: "Béisbol", correct: true }
+    - { text: "Críquet" }
+    - { text: "Baloncesto" }
+
+- text: "¿De qué color es el centro de una diana de tiro con arco?"
+  topic: "Deportes"
+  points: 200
+  answers:
+    - { text: "Negro" }
+    - { text: "Rojo" }
+    - { text: "Amarillo (oro)", correct: true }
+    - { text: "Azul" }
+
+- text: "¿Cuántos hoyos tiene un recorrido estándar de golf?"
+  topic: "Deportes"
+  points: 300
+  answers:
+    - { text: "21" }
+    - { text: "12" }
+    - { text: "9" }
+    - { text: "18", correct: true }
+
+- text: "¿Qué deporte se juega con un disco (puck)?"
+  topic: "Deportes"
+  points: 300
+  answers:
+    - { text: "Curling" }
+    - { text: "Polo" }
+    - { text: "Lacrosse" }
+    - { text: "Hockey sobre hielo", correct: true }
+
+- text: "¿Cuántos jugadores tiene un equipo de béisbol en el campo cuando defiende?"
+  topic: "Deportes"
+  points: 400
+  answers:
+    - { text: "11" }
+    - { text: "10" }
+    - { text: "8" }
+    - { text: "9", correct: true }
+
+- text: "¿Cuánto mide una piscina olímpica?"
+  topic: "Deportes"
+  points: 400
+  answers:
+    - { text: "25 m" }
+    - { text: "50 m", correct: true }
+    - { text: "100 m" }
+    - { text: "75 m" }
+
+- text: "¿En qué deporte se juega la Ryder Cup?"
+  topic: "Deportes"
+  points: 500
+  answers:
+    - { text: "Vela" }
+    - { text: "Golf", correct: true }
+    - { text: "Tenis" }
+    - { text: "Polo" }
+
+- text: "¿Cuántos jugadores tiene un equipo de rugby union en el campo?"
+  topic: "Deportes"
+  points: 500
+  answers:
+    - { text: "11" }
+    - { text: "7" }
+    - { text: "15", correct: true }
+    - { text: "13" }
+
+- text: "¿Qué ciudad organizó los Juegos Olímpicos de verano de 2016?"
+  topic: "Deportes"
+  points: 600
+  answers:
+    - { text: "Pekín" }
+    - { text: "Río de Janeiro", correct: true }
+    - { text: "Londres" }
+    - { text: "Tokio" }
+
+- text: "En el ajedrez, ¿qué pieza solo se puede mover en diagonal?"
+  topic: "Deportes"
+  points: 600
+  answers:
+    - { text: "La torre" }
+    - { text: "La dama" }
+    - { text: "El caballo" }
+    - { text: "El alfil", correct: true }
+
+- text: "¿Quién tiene el récord mundial masculino de 100 m, con 9,58 segundos?"
+  topic: "Deportes"
+  points: 700
+  answers:
+    - { text: "Tyson Gay" }
+    - { text: "Usain Bolt", correct: true }
+    - { text: "Carl Lewis" }
+    - { text: "Yohan Blake" }
+
+- text: "¿En qué país nació el críquet?"
+  topic: "Deportes"
+  points: 700
+  answers:
+    - { text: "Australia" }
+    - { text: "Inglaterra", correct: true }
+    - { text: "Sudáfrica" }
+    - { text: "India" }
+
+- text: "¿Cuántos minutos de juego tiene un partido de la NBA, sin prórroga?"
+  topic: "Deportes"
+  points: 800
+  answers:
+    - { text: "44" }
+    - { text: "40" }
+    - { text: "60" }
+    - { text: "48", correct: true }
+
+- text: "¿Cuál es la tacada máxima en snooker?"
+  topic: "Deportes"
+  points: 800
+  answers:
+    - { text: "155" }
+    - { text: "147", correct: true }
+    - { text: "100" }
+    - { text: "180" }
+
+- text: "¿Quién inventó el baloncesto en 1891?"
+  topic: "Deportes"
+  points: 900
+  answers:
+    - { text: "James Naismith", correct: true }
+    - { text: "Pierre de Coubertin" }
+    - { text: "Walter Camp" }
+    - { text: "Abner Doubleday" }
+
+- text: "¿Qué torneo de tenis del Grand Slam se juega en tierra batida?"
+  topic: "Deportes"
+  points: 900
+  answers:
+    - { text: "Roland Garros", correct: true }
+    - { text: "US Open" }
+    - { text: "Abierto de Australia" }
+    - { text: "Wimbledon" }
+
+- text: "¿En qué ciudad se celebraron los Juegos Olímpicos de verano de 1992?"
+  topic: "Deportes"
+  points: 1000
+  answers:
+    - { text: "Seúl" }
+    - { text: "Barcelona", correct: true }
+    - { text: "Atlanta" }
+    - { text: "Sídney" }
+
+- text: "¿Cuántos jugadores tiene cada equipo de polo en el campo?"
+  topic: "Deportes"
+  points: 1000
+  answers:
+    - { text: "6" }
+    - { text: "5" }
+    - { text: "4", correct: true }
+    - { text: "3" }

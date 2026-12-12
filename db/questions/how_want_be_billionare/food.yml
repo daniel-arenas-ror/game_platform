@@ -179,3 +179,183 @@
     - { text: "Tuscany" }
     - { text: "Sicily" }
     - { text: "Lombardy" }
+
+- text: "What colour is a ripe banana?"
+  topic: "Food"
+  points: 100
+  answers:
+    - { text: "Yellow", correct: true }
+    - { text: "Purple" }
+    - { text: "Blue" }
+    - { text: "Red" }
+
+- text: "Which animal does bacon come from?"
+  topic: "Food"
+  points: 100
+  answers:
+    - { text: "Chicken" }
+    - { text: "Sheep" }
+    - { text: "Pig", correct: true }
+    - { text: "Cow" }
+
+- text: "What is the main ingredient of an omelette?"
+  topic: "Food"
+  points: 200
+  answers:
+    - { text: "Milk" }
+    - { text: "Eggs", correct: true }
+    - { text: "Rice" }
+    - { text: "Flour" }
+
+- text: "Which fruit has its seeds on the outside?"
+  topic: "Food"
+  points: 200
+  answers:
+    - { text: "Strawberry", correct: true }
+    - { text: "Kiwi" }
+    - { text: "Peach" }
+    - { text: "Cherry" }
+
+- text: "Which country is famous for tacos?"
+  topic: "Food"
+  points: 300
+  answers:
+    - { text: "Mexico", correct: true }
+    - { text: "Spain" }
+    - { text: "Peru" }
+    - { text: "Brazil" }
+
+- text: "What is the main ingredient of a traditional gazpacho?"
+  topic: "Food"
+  points: 300
+  answers:
+    - { text: "Pumpkin" }
+    - { text: "Potato" }
+    - { text: "Tomato", correct: true }
+    - { text: "Lentils" }
+
+- text: "Which vegetable often makes people cry when they cut it?"
+  topic: "Food"
+  points: 400
+  answers:
+    - { text: "Onion", correct: true }
+    - { text: "Carrot" }
+    - { text: "Pepper" }
+    - { text: "Cucumber" }
+
+- text: "What is the Japanese dish of thin slices of raw fish, served without rice, called?"
+  topic: "Food"
+  points: 400
+  answers:
+    - { text: "Tempura" }
+    - { text: "Udon" }
+    - { text: "Ramen" }
+    - { text: "Sashimi", correct: true }
+
+- text: "Which country does pad thai come from?"
+  topic: "Food"
+  points: 500
+  answers:
+    - { text: "Vietnam" }
+    - { text: "Indonesia" }
+    - { text: "China" }
+    - { text: "Thailand", correct: true }
+
+- text: "Which pasta is shaped like little bow ties?"
+  topic: "Food"
+  points: 500
+  answers:
+    - { text: "Fusilli" }
+    - { text: "Rigatoni" }
+    - { text: "Penne" }
+    - { text: "Farfalle", correct: true }
+
+- text: "Arepas are a traditional food of which two countries?"
+  topic: "Food"
+  points: 600
+  answers:
+    - { text: "Venezuela", correct: true }
+    - { text: "Chile" }
+    - { text: "Colombia", correct: true }
+    - { text: "Mexico" }
+
+- text: "Which nuts are used in traditional pesto alla genovese?"
+  topic: "Food"
+  points: 600
+  answers:
+    - { text: "Pine nuts", correct: true }
+    - { text: "Peanuts" }
+    - { text: "Almonds" }
+    - { text: "Walnuts" }
+
+- text: "Which plant is tequila made from?"
+  topic: "Food"
+  points: 700
+  answers:
+    - { text: "Corn" }
+    - { text: "Sugar cane" }
+    - { text: "Blue agave", correct: true }
+    - { text: "Prickly pear cactus" }
+
+- text: "What is the Italian term for pasta cooked so it's still firm to the bite?"
+  topic: "Food"
+  points: 700
+  answers:
+    - { text: "Al fresco" }
+    - { text: "Al dente", correct: true }
+    - { text: "Allegro" }
+    - { text: "Al forno" }
+
+- text: "Pierogi are traditional dumplings from which country?"
+  topic: "Food"
+  points: 800
+  answers:
+    - { text: "Hungary" }
+    - { text: "Sweden" }
+    - { text: "Greece" }
+    - { text: "Poland", correct: true }
+
+- text: "Which spice is made from the dried flower buds of a tree?"
+  topic: "Food"
+  points: 800
+  answers:
+    - { text: "Black pepper" }
+    - { text: "Nutmeg" }
+    - { text: "Cinnamon" }
+    - { text: "Cloves", correct: true }
+
+- text: "Which country is the world's largest producer of avocados?"
+  topic: "Food"
+  points: 900
+  answers:
+    - { text: "Kenya" }
+    - { text: "Mexico", correct: true }
+    - { text: "Spain" }
+    - { text: "Peru" }
+
+- text: "What is miso, used in the Japanese soup of the same name, made from?"
+  topic: "Food"
+  points: 900
+  answers:
+    - { text: "Dried fish" }
+    - { text: "Rice flour" }
+    - { text: "Fermented soybeans", correct: true }
+    - { text: "Seaweed" }
+
+- text: "Which country does Roquefort cheese come from?"
+  topic: "Food"
+  points: 1000
+  answers:
+    - { text: "Switzerland" }
+    - { text: "Italy" }
+    - { text: "France", correct: true }
+    - { text: "Spain" }
+
+- text: "Umami, the fifth basic taste, was first identified by a scientist from which country?"
+  topic: "Food"
+  points: 1000
+  answers:
+    - { text: "China" }
+    - { text: "France" }
+    - { text: "Japan", correct: true }
+    - { text: "South Korea" }

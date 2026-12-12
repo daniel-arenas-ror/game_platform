@@ -179,3 +179,183 @@
     - { text: "Fotón" }
     - { text: "Electrón" }
     - { text: "Neutrón", correct: true }
+
+- text: "¿Cuál es la estrella en el centro de nuestro sistema solar?"
+  topic: "Astronomía"
+  points: 100
+  answers:
+    - { text: "El Sol", correct: true }
+    - { text: "La estrella Polar" }
+    - { text: "Sirio" }
+    - { text: "La Luna" }
+
+- text: "¿Qué gas necesitamos respirar los humanos para vivir?"
+  topic: "Biología"
+  points: 100
+  answers:
+    - { text: "Oxígeno", correct: true }
+    - { text: "Hidrógeno" }
+    - { text: "Helio" }
+    - { text: "Dióxido de carbono" }
+
+- text: "¿Cuántos planetas hay en el sistema solar?"
+  topic: "Astronomía"
+  points: 200
+  answers:
+    - { text: "7" }
+    - { text: "10" }
+    - { text: "8", correct: true }
+    - { text: "9" }
+
+- text: "¿Cuál de estos materiales atrae un imán?"
+  topic: "Física"
+  points: 200
+  answers:
+    - { text: "Vidrio" }
+    - { text: "Plástico" }
+    - { text: "Madera" }
+    - { text: "Hierro", correct: true }
+
+- text: "¿Cuál es la estrella más cercana a la Tierra?"
+  topic: "Astronomía"
+  points: 300
+  answers:
+    - { text: "El Sol", correct: true }
+    - { text: "Próxima Centauri" }
+    - { text: "La estrella Polar" }
+    - { text: "Sirio" }
+
+- text: "¿Cuál es el símbolo químico del oxígeno?"
+  topic: "Química"
+  points: 300
+  answers:
+    - { text: "Ox" }
+    - { text: "Om" }
+    - { text: "Og" }
+    - { text: "O", correct: true }
+
+- text: "¿Qué planeta es famoso por sus grandes y brillantes anillos?"
+  topic: "Astronomía"
+  points: 400
+  answers:
+    - { text: "Saturno", correct: true }
+    - { text: "Urano" }
+    - { text: "Neptuno" }
+    - { text: "Júpiter" }
+
+- text: "¿A qué temperatura se congela el agua en la escala Fahrenheit?"
+  topic: "Física"
+  points: 400
+  answers:
+    - { text: "32 °F", correct: true }
+    - { text: "0 °F" }
+    - { text: "100 °F" }
+    - { text: "212 °F" }
+
+- text: "¿Cuál es el símbolo químico del sodio?"
+  topic: "Química"
+  points: 500
+  answers:
+    - { text: "Na", correct: true }
+    - { text: "So" }
+    - { text: "Sd" }
+    - { text: "S" }
+
+- text: "¿Cuál es la unidad del SI de la corriente eléctrica?"
+  topic: "Física"
+  points: 500
+  answers:
+    - { text: "Ohmio" }
+    - { text: "Amperio", correct: true }
+    - { text: "Voltio" }
+    - { text: "Vatio" }
+
+- text: "¿Cómo se llama el centro de un átomo?"
+  topic: "Química"
+  points: 600
+  answers:
+    - { text: "La capa" }
+    - { text: "La órbita" }
+    - { text: "El electrón" }
+    - { text: "El núcleo", correct: true }
+
+- text: "¿Qué planeta gira de lado, inclinado unos 98°?"
+  topic: "Astronomía"
+  points: 600
+  answers:
+    - { text: "Venus" }
+    - { text: "Urano", correct: true }
+    - { text: "Neptuno" }
+    - { text: "Saturno" }
+
+- text: "¿Cuál es el pH del agua pura a 25 °C?"
+  topic: "Química"
+  points: 700
+  answers:
+    - { text: "14" }
+    - { text: "0" }
+    - { text: "7", correct: true }
+    - { text: "5" }
+
+- text: "¿Qué astrónomo defendió en 1543 que la Tierra gira alrededor del Sol?"
+  topic: "Astronomía"
+  points: 700
+  answers:
+    - { text: "Nicolás Copérnico", correct: true }
+    - { text: "Johannes Kepler" }
+    - { text: "Ptolomeo" }
+    - { text: "Galileo Galilei" }
+
+- text: "¿Cuál es el planeta más caliente del sistema solar?"
+  topic: "Astronomía"
+  points: 800
+  answers:
+    - { text: "Venus", correct: true }
+    - { text: "Marte" }
+    - { text: "Júpiter" }
+    - { text: "Mercurio" }
+
+- text: "¿Cuál es el símbolo químico del potasio?"
+  topic: "Química"
+  points: 800
+  answers:
+    - { text: "Pt" }
+    - { text: "K", correct: true }
+    - { text: "P" }
+    - { text: "Po" }
+
+- text: "¿Cuánto tarda aproximadamente la luz del Sol en llegar a la Tierra?"
+  topic: "Física"
+  points: 900
+  answers:
+    - { text: "Unos 8 segundos" }
+    - { text: "Un día" }
+    - { text: "Una hora" }
+    - { text: "Unos 8 minutos", correct: true }
+
+- text: "¿Quién descubrió la radiactividad en 1896?"
+  topic: "Física"
+  points: 900
+  answers:
+    - { text: "Marie Curie" }
+    - { text: "Wilhelm Röntgen" }
+    - { text: "Henri Becquerel", correct: true }
+    - { text: "Ernest Rutherford" }
+
+- text: "¿Cuánto es el cero absoluto en grados Celsius, aproximadamente?"
+  topic: "Física"
+  points: 1000
+  answers:
+    - { text: "−100 °C" }
+    - { text: "−459 °C" }
+    - { text: "−273 °C", correct: true }
+    - { text: "0 °C" }
+
+- text: "¿Quién publicó en 1869 la primera tabla periódica de los elementos ampliamente reconocida?"
+  topic: "Química"
+  points: 1000
+  answers:
+    - { text: "Antoine Lavoisier" }
+    - { text: "Niels Bohr" }
+    - { text: "Dmitri Mendeléyev", correct: true }
+    - { text: "John Dalton" }

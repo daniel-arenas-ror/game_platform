@@ -179,3 +179,183 @@
     - { text: "1453", correct: true }
     - { text: "1529" }
     - { text: "1492" }
+
+- text: "What did the Wright brothers invent?"
+  topic: "History"
+  points: 100
+  answers:
+    - { text: "The telephone" }
+    - { text: "The aeroplane", correct: true }
+    - { text: "The car" }
+    - { text: "The light bulb" }
+
+- text: "In which country were the ancient Olympic Games first held?"
+  topic: "History"
+  points: 100
+  answers:
+    - { text: "Egypt" }
+    - { text: "Greece", correct: true }
+    - { text: "Italy" }
+    - { text: "Turkey" }
+
+- text: "Who led India's independence movement using non-violent protest?"
+  topic: "History"
+  points: 200
+  answers:
+    - { text: "The Dalai Lama" }
+    - { text: "Jawaharlal Nehru" }
+    - { text: "Mahatma Gandhi", correct: true }
+    - { text: "Nelson Mandela" }
+
+- text: "Which empire built the Colosseum in Rome?"
+  topic: "History"
+  points: 200
+  answers:
+    - { text: "The Greek Empire" }
+    - { text: "The Byzantine Empire" }
+    - { text: "The Ottoman Empire" }
+    - { text: "The Roman Empire", correct: true }
+
+- text: "Who was the first human to travel into space?"
+  topic: "History"
+  points: 300
+  answers:
+    - { text: "Neil Armstrong" }
+    - { text: "Buzz Aldrin" }
+    - { text: "Yuri Gagarin", correct: true }
+    - { text: "John Glenn" }
+
+- text: "Which South African leader spent 27 years in prison before becoming president?"
+  topic: "History"
+  points: 300
+  answers:
+    - { text: "F. W. de Klerk" }
+    - { text: "Nelson Mandela", correct: true }
+    - { text: "Desmond Tutu" }
+    - { text: "Thabo Mbeki" }
+
+- text: "In which year did the French Revolution begin?"
+  topic: "History"
+  points: 400
+  answers:
+    - { text: "1776" }
+    - { text: "1815" }
+    - { text: "1789", correct: true }
+    - { text: "1848" }
+
+- text: "From which country did the United States declare independence in 1776?"
+  topic: "History"
+  points: 400
+  answers:
+    - { text: "Great Britain", correct: true }
+    - { text: "Spain" }
+    - { text: "France" }
+    - { text: "The Netherlands" }
+
+- text: "Who gave the famous 'I Have a Dream' speech in 1963?"
+  topic: "History"
+  points: 500
+  answers:
+    - { text: "Martin Luther King Jr.", correct: true }
+    - { text: "Malcolm X" }
+    - { text: "Barack Obama" }
+    - { text: "John F. Kennedy" }
+
+- text: "Which civilization built the city of Chichén Itzá?"
+  topic: "History"
+  points: 500
+  answers:
+    - { text: "The Aztecs" }
+    - { text: "The Incas" }
+    - { text: "The Olmecs" }
+    - { text: "The Maya", correct: true }
+
+- text: "Which independence leader gave his name to Bolivia?"
+  topic: "History"
+  points: 600
+  answers:
+    - { text: "Bernardo O'Higgins" }
+    - { text: "Antonio José de Sucre" }
+    - { text: "Simón Bolívar", correct: true }
+    - { text: "José de San Martín" }
+
+- text: "In which year did the Soviet Union break up?"
+  topic: "History"
+  points: 600
+  answers:
+    - { text: "1989" }
+    - { text: "1993" }
+    - { text: "1991", correct: true }
+    - { text: "1985" }
+
+- text: "Who was the British prime minister for most of World War II?"
+  topic: "History"
+  points: 700
+  answers:
+    - { text: "David Lloyd George" }
+    - { text: "Winston Churchill", correct: true }
+    - { text: "Clement Attlee" }
+    - { text: "Neville Chamberlain" }
+
+- text: "Which wonder of the ancient world stood at the harbour of Rhodes?"
+  topic: "History"
+  points: 700
+  answers:
+    - { text: "The Hanging Gardens" }
+    - { text: "The Colossus", correct: true }
+    - { text: "The Lighthouse" }
+    - { text: "The Mausoleum" }
+
+- text: "Which Spanish conquistador led the conquest of the Aztec Empire?"
+  topic: "History"
+  points: 800
+  answers:
+    - { text: "Francisco Pizarro" }
+    - { text: "Pedro de Valdivia" }
+    - { text: "Vasco Núñez de Balboa" }
+    - { text: "Hernán Cortés", correct: true }
+
+- text: "In which year did the Spanish Civil War begin?"
+  topic: "History"
+  points: 800
+  answers:
+    - { text: "1936", correct: true }
+    - { text: "1931" }
+    - { text: "1945" }
+    - { text: "1939" }
+
+- text: "Which emperor made Christianity legal in the Roman Empire with the Edict of Milan in 313?"
+  topic: "History"
+  points: 900
+  answers:
+    - { text: "Augustus" }
+    - { text: "Theodosius" }
+    - { text: "Constantine", correct: true }
+    - { text: "Nero" }
+
+- text: "Which two cities were hit by atomic bombs in 1945?"
+  topic: "History"
+  points: 900
+  answers:
+    - { text: "Tokyo and Osaka" }
+    - { text: "Hiroshima and Nagasaki", correct: true }
+    - { text: "Nagoya and Yokohama" }
+    - { text: "Kyoto and Kobe" }
+
+- text: "Which queen ruled England when the Spanish Armada was defeated in 1588?"
+  topic: "History"
+  points: 1000
+  answers:
+    - { text: "Victoria" }
+    - { text: "Elizabeth I", correct: true }
+    - { text: "Anne" }
+    - { text: "Mary I" }
+
+- text: "Which was the first country to give women the vote in national elections, in 1893?"
+  topic: "History"
+  points: 1000
+  answers:
+    - { text: "New Zealand", correct: true }
+    - { text: "United States" }
+    - { text: "Finland" }
+    - { text: "United Kingdom" }

@@ -179,3 +179,183 @@
     - { text: "Hungarian", correct: true }
     - { text: "Persian" }
     - { text: "Greek" }
+
+- text: "What does the Spanish word 'hola' mean?"
+  topic: "Language"
+  points: 100
+  answers:
+    - { text: "Goodbye" }
+    - { text: "Hello", correct: true }
+    - { text: "Thank you" }
+    - { text: "Please" }
+
+- text: "Which mythical creature breathes fire?"
+  topic: "Mythology"
+  points: 100
+  answers:
+    - { text: "Mermaid" }
+    - { text: "Unicorn" }
+    - { text: "Centaur" }
+    - { text: "Dragon", correct: true }
+
+- text: "What is the name of the winged horse of Greek mythology?"
+  topic: "Mythology"
+  points: 200
+  answers:
+    - { text: "Pegasus", correct: true }
+    - { text: "Cerberus" }
+    - { text: "Minotaur" }
+    - { text: "Chiron" }
+
+- text: "Besides English, which language is widely spoken in Quebec, Canada?"
+  topic: "Language"
+  points: 200
+  answers:
+    - { text: "Spanish" }
+    - { text: "French", correct: true }
+    - { text: "Italian" }
+    - { text: "German" }
+
+- text: "Who is the Norse god of thunder?"
+  topic: "Mythology"
+  points: 300
+  answers:
+    - { text: "Odin" }
+    - { text: "Loki" }
+    - { text: "Thor", correct: true }
+    - { text: "Freyr" }
+
+- text: "In which language does 'danke' mean 'thank you'?"
+  topic: "Language"
+  points: 300
+  answers:
+    - { text: "Danish" }
+    - { text: "Swedish" }
+    - { text: "Dutch" }
+    - { text: "German", correct: true }
+
+- text: "What can the Italian word 'ciao' mean?"
+  topic: "Language"
+  points: 400
+  answers:
+    - { text: "Good night" }
+    - { text: "Please" }
+    - { text: "Thank you" }
+    - { text: "Hello or goodbye", correct: true }
+
+- text: "Who is the Greek goddess of wisdom?"
+  topic: "Mythology"
+  points: 400
+  answers:
+    - { text: "Athena", correct: true }
+    - { text: "Aphrodite" }
+    - { text: "Hera" }
+    - { text: "Artemis" }
+
+- text: "Which three-headed dog guards the underworld in Greek mythology?"
+  topic: "Mythology"
+  points: 500
+  answers:
+    - { text: "Hydra" }
+    - { text: "Cerberus", correct: true }
+    - { text: "Orthrus" }
+    - { text: "Chimera" }
+
+- text: "How many letters does the Spanish alphabet have?"
+  topic: "Language"
+  points: 500
+  answers:
+    - { text: "27", correct: true }
+    - { text: "29" }
+    - { text: "28" }
+    - { text: "26" }
+
+- text: "In Greek mythology, who stole fire from the gods and gave it to humans?"
+  topic: "Mythology"
+  points: 600
+  answers:
+    - { text: "Prometheus", correct: true }
+    - { text: "Icarus" }
+    - { text: "Hermes" }
+    - { text: "Atlas" }
+
+- text: "Which Aztec god is known as the Feathered Serpent?"
+  topic: "Mythology"
+  points: 600
+  answers:
+    - { text: "Tezcatlipoca" }
+    - { text: "Tlaloc" }
+    - { text: "Quetzalcoatl", correct: true }
+    - { text: "Huitzilopochtli" }
+
+- text: "Who opened a jar that released all the evils into the world?"
+  topic: "Mythology"
+  points: 700
+  answers:
+    - { text: "Medusa" }
+    - { text: "Persephone" }
+    - { text: "Helen" }
+    - { text: "Pandora", correct: true }
+
+- text: "The word 'chocolate' comes from which language?"
+  topic: "Language"
+  points: 700
+  answers:
+    - { text: "Quechua" }
+    - { text: "Nahuatl", correct: true }
+    - { text: "Arabic" }
+    - { text: "Latin" }
+
+- text: "In Greek mythology, who flew too close to the sun on wings of wax?"
+  topic: "Mythology"
+  points: 800
+  answers:
+    - { text: "Daedalus" }
+    - { text: "Icarus", correct: true }
+    - { text: "Perseus" }
+    - { text: "Theseus" }
+
+- text: "Which language is the first language of the most people in India?"
+  topic: "Language"
+  points: 800
+  answers:
+    - { text: "Hindi", correct: true }
+    - { text: "Bengali" }
+    - { text: "Urdu" }
+    - { text: "Tamil" }
+
+- text: "What is the name of the Andean goddess of the earth?"
+  topic: "Mythology"
+  points: 900
+  answers:
+    - { text: "Mama Quilla" }
+    - { text: "Inti" }
+    - { text: "Viracocha" }
+    - { text: "Pachamama", correct: true }
+
+- text: "The word 'algebra' comes from which language?"
+  topic: "Language"
+  points: 900
+  answers:
+    - { text: "Greek" }
+    - { text: "Persian" }
+    - { text: "Latin" }
+    - { text: "Arabic", correct: true }
+
+- text: "In Norse mythology, what is the giant tree that connects the nine worlds called?"
+  topic: "Mythology"
+  points: 1000
+  answers:
+    - { text: "Yggdrasil", correct: true }
+    - { text: "Midgard" }
+    - { text: "Bifröst" }
+    - { text: "Asgard" }
+
+- text: "Which known language is Basque (Euskara) related to?"
+  topic: "Language"
+  points: 1000
+  answers:
+    - { text: "None: it's a language isolate", correct: true }
+    - { text: "Spanish" }
+    - { text: "Finnish" }
+    - { text: "Irish" }

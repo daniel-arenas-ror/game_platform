@@ -179,3 +179,183 @@
     - { text: "Photon" }
     - { text: "Electron" }
     - { text: "Neutron", correct: true }
+
+- text: "What is the star at the centre of our Solar System?"
+  topic: "Astronomy"
+  points: 100
+  answers:
+    - { text: "The Sun", correct: true }
+    - { text: "Polaris" }
+    - { text: "Sirius" }
+    - { text: "The Moon" }
+
+- text: "Which gas do humans need to breathe in to stay alive?"
+  topic: "Biology"
+  points: 100
+  answers:
+    - { text: "Oxygen", correct: true }
+    - { text: "Hydrogen" }
+    - { text: "Helium" }
+    - { text: "Carbon dioxide" }
+
+- text: "How many planets are there in the Solar System?"
+  topic: "Astronomy"
+  points: 200
+  answers:
+    - { text: "7" }
+    - { text: "10" }
+    - { text: "8", correct: true }
+    - { text: "9" }
+
+- text: "Which of these materials does a magnet attract?"
+  topic: "Physics"
+  points: 200
+  answers:
+    - { text: "Glass" }
+    - { text: "Plastic" }
+    - { text: "Wood" }
+    - { text: "Iron", correct: true }
+
+- text: "Which is the closest star to Earth?"
+  topic: "Astronomy"
+  points: 300
+  answers:
+    - { text: "The Sun", correct: true }
+    - { text: "Proxima Centauri" }
+    - { text: "Polaris" }
+    - { text: "Sirius" }
+
+- text: "What is the chemical symbol for oxygen?"
+  topic: "Chemistry"
+  points: 300
+  answers:
+    - { text: "Ox" }
+    - { text: "Om" }
+    - { text: "Og" }
+    - { text: "O", correct: true }
+
+- text: "Which planet is famous for its large, bright rings?"
+  topic: "Astronomy"
+  points: 400
+  answers:
+    - { text: "Saturn", correct: true }
+    - { text: "Uranus" }
+    - { text: "Neptune" }
+    - { text: "Jupiter" }
+
+- text: "At what temperature does water freeze on the Fahrenheit scale?"
+  topic: "Physics"
+  points: 400
+  answers:
+    - { text: "32 °F", correct: true }
+    - { text: "0 °F" }
+    - { text: "100 °F" }
+    - { text: "212 °F" }
+
+- text: "What is the chemical symbol for sodium?"
+  topic: "Chemistry"
+  points: 500
+  answers:
+    - { text: "Na", correct: true }
+    - { text: "So" }
+    - { text: "Sd" }
+    - { text: "S" }
+
+- text: "What is the SI unit of electric current?"
+  topic: "Physics"
+  points: 500
+  answers:
+    - { text: "Ohm" }
+    - { text: "Ampere", correct: true }
+    - { text: "Volt" }
+    - { text: "Watt" }
+
+- text: "What is the centre of an atom called?"
+  topic: "Chemistry"
+  points: 600
+  answers:
+    - { text: "The shell" }
+    - { text: "The orbit" }
+    - { text: "The electron" }
+    - { text: "The nucleus", correct: true }
+
+- text: "Which planet rotates on its side, tilted about 98°?"
+  topic: "Astronomy"
+  points: 600
+  answers:
+    - { text: "Venus" }
+    - { text: "Uranus", correct: true }
+    - { text: "Neptune" }
+    - { text: "Saturn" }
+
+- text: "What is the pH of pure water at 25 °C?"
+  topic: "Chemistry"
+  points: 700
+  answers:
+    - { text: "14" }
+    - { text: "0" }
+    - { text: "7", correct: true }
+    - { text: "5" }
+
+- text: "Which astronomer argued in 1543 that the Earth goes around the Sun?"
+  topic: "Astronomy"
+  points: 700
+  answers:
+    - { text: "Nicolaus Copernicus", correct: true }
+    - { text: "Johannes Kepler" }
+    - { text: "Ptolemy" }
+    - { text: "Galileo Galilei" }
+
+- text: "Which is the hottest planet in the Solar System?"
+  topic: "Astronomy"
+  points: 800
+  answers:
+    - { text: "Venus", correct: true }
+    - { text: "Mars" }
+    - { text: "Jupiter" }
+    - { text: "Mercury" }
+
+- text: "What is the chemical symbol for potassium?"
+  topic: "Chemistry"
+  points: 800
+  answers:
+    - { text: "Pt" }
+    - { text: "K", correct: true }
+    - { text: "P" }
+    - { text: "Po" }
+
+- text: "Roughly how long does sunlight take to reach Earth?"
+  topic: "Physics"
+  points: 900
+  answers:
+    - { text: "About 8 seconds" }
+    - { text: "About 1 day" }
+    - { text: "About 1 hour" }
+    - { text: "About 8 minutes", correct: true }
+
+- text: "Who discovered radioactivity in 1896?"
+  topic: "Physics"
+  points: 900
+  answers:
+    - { text: "Marie Curie" }
+    - { text: "Wilhelm Röntgen" }
+    - { text: "Henri Becquerel", correct: true }
+    - { text: "Ernest Rutherford" }
+
+- text: "What is absolute zero in degrees Celsius, approximately?"
+  topic: "Physics"
+  points: 1000
+  answers:
+    - { text: "−100 °C" }
+    - { text: "−459 °C" }
+    - { text: "−273 °C", correct: true }
+    - { text: "0 °C" }
+
+- text: "Who published the first widely recognised periodic table of the elements, in 1869?"
+  topic: "Chemistry"
+  points: 1000
+  answers:
+    - { text: "Antoine Lavoisier" }
+    - { text: "Niels Bohr" }
+    - { text: "Dmitri Mendeleev", correct: true }
+    - { text: "John Dalton" }

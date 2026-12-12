@@ -179,3 +179,183 @@
     - { text: "Jan van Eyck" }
     - { text: "Pieter Brueghel el Viejo" }
     - { text: "El Bosco", correct: true }
+
+- text: "¿Qué color obtienes al mezclar pintura roja y blanca?"
+  topic: "Historia del arte"
+  points: 100
+  answers:
+    - { text: "Naranja" }
+    - { text: "Rosa", correct: true }
+    - { text: "Morado" }
+    - { text: "Marrón" }
+
+- text: "¿Cuál de estos es un instrumento de cuerda?"
+  topic: "Música"
+  points: 100
+  answers:
+    - { text: "Guitarra", correct: true }
+    - { text: "Trompeta" }
+    - { text: "Tambor" }
+    - { text: "Flauta" }
+
+- text: "¿Qué pintor neerlandés se cortó parte de su propia oreja?"
+  topic: "Historia del arte"
+  points: 200
+  answers:
+    - { text: "Johannes Vermeer" }
+    - { text: "Piet Mondrian" }
+    - { text: "Rembrandt" }
+    - { text: "Vincent van Gogh", correct: true }
+
+- text: "¿De qué país es originario el flamenco?"
+  topic: "Música"
+  points: 200
+  answers:
+    - { text: "México" }
+    - { text: "Argentina" }
+    - { text: "España", correct: true }
+    - { text: "Portugal" }
+
+- text: "¿En qué ciudad está el Museo del Prado?"
+  topic: "Historia del arte"
+  points: 300
+  answers:
+    - { text: "Lisboa" }
+    - { text: "Madrid", correct: true }
+    - { text: "Barcelona" }
+    - { text: "Sevilla" }
+
+- text: "¿Qué cantante es conocido como el 'Rey del Pop'?"
+  topic: "Música"
+  points: 300
+  answers:
+    - { text: "Michael Jackson", correct: true }
+    - { text: "Freddie Mercury" }
+    - { text: "Elvis Presley" }
+    - { text: "Prince" }
+
+- text: "¿Qué artista es famoso por sus cuadros de latas de sopa Campbell's?"
+  topic: "Historia del arte"
+  points: 400
+  answers:
+    - { text: "Roy Lichtenstein" }
+    - { text: "Keith Haring" }
+    - { text: "Andy Warhol", correct: true }
+    - { text: "Jackson Pollock" }
+
+- text: "¿Qué instrumento tocaba Jimi Hendrix?"
+  topic: "Música"
+  points: 400
+  answers:
+    - { text: "Piano" }
+    - { text: "Batería" }
+    - { text: "Guitarra eléctrica", correct: true }
+    - { text: "Saxofón" }
+
+- text: "¿Quién pintó 'La joven de la perla'?"
+  topic: "Historia del arte"
+  points: 500
+  answers:
+    - { text: "Rembrandt" }
+    - { text: "Johannes Vermeer", correct: true }
+    - { text: "Peter Paul Rubens" }
+    - { text: "Jan van Eyck" }
+
+- text: "¿Cuántas líneas tiene un pentagrama?"
+  topic: "Música"
+  points: 500
+  answers:
+    - { text: "4" }
+    - { text: "7" }
+    - { text: "5", correct: true }
+    - { text: "6" }
+
+- text: "¿De qué movimiento artístico fue uno de los fundadores Claude Monet?"
+  topic: "Historia del arte"
+  points: 600
+  answers:
+    - { text: "Romanticismo" }
+    - { text: "Impresionismo", correct: true }
+    - { text: "Cubismo" }
+    - { text: "Barroco" }
+
+- text: "¿Cuáles de estos son instrumentos de metal?"
+  topic: "Música"
+  points: 600
+  answers:
+    - { text: "Violonchelo" }
+    - { text: "Oboe" }
+    - { text: "Trombón", correct: true }
+    - { text: "Trompeta", correct: true }
+
+- text: "¿Quién pintó 'El nacimiento de Venus'?"
+  topic: "Historia del arte"
+  points: 700
+  answers:
+    - { text: "Rafael" }
+    - { text: "Tiziano" }
+    - { text: "Caravaggio" }
+    - { text: "Sandro Botticelli", correct: true }
+
+- text: "¿Quién compuso la música del ballet 'El lago de los cisnes'?"
+  topic: "Música"
+  points: 700
+  answers:
+    - { text: "Serguéi Prokófiev" }
+    - { text: "Serguéi Rajmáninov" }
+    - { text: "Piotr Ilich Chaikovski", correct: true }
+    - { text: "Ígor Stravinski" }
+
+- text: "¿Qué arquitecto diseñó la Sagrada Familia de Barcelona?"
+  topic: "Historia del arte"
+  points: 800
+  answers:
+    - { text: "Rafael Moneo" }
+    - { text: "Antoni Gaudí", correct: true }
+    - { text: "Joan Miró" }
+    - { text: "Santiago Calatrava" }
+
+- text: "¿En qué ciudad nació Wolfgang Amadeus Mozart?"
+  topic: "Música"
+  points: 800
+  answers:
+    - { text: "Salzburgo", correct: true }
+    - { text: "Praga" }
+    - { text: "Múnich" }
+    - { text: "Viena" }
+
+- text: "¿Qué artista fundó el cubismo junto con Pablo Picasso?"
+  topic: "Historia del arte"
+  points: 900
+  answers:
+    - { text: "Joan Miró" }
+    - { text: "Paul Cézanne" }
+    - { text: "Georges Braque", correct: true }
+    - { text: "Henri Matisse" }
+
+- text: "¿Qué músico argentino es famoso por crear el 'nuevo tango'?"
+  topic: "Música"
+  points: 900
+  answers:
+    - { text: "Astor Piazzolla", correct: true }
+    - { text: "Mercedes Sosa" }
+    - { text: "Atahualpa Yupanqui" }
+    - { text: "Carlos Gardel" }
+
+- text: "¿Quién pintó 'La ronda de noche'?"
+  topic: "Historia del arte"
+  points: 1000
+  answers:
+    - { text: "Rembrandt", correct: true }
+    - { text: "Frans Hals" }
+    - { text: "Peter Paul Rubens" }
+    - { text: "Johannes Vermeer" }
+
+- text: "¿Qué compositor escribió el 'Bolero', estrenado en 1928?"
+  topic: "Música"
+  points: 1000
+  answers:
+    - { text: "Claude Debussy" }
+    - { text: "Manuel de Falla" }
+    - { text: "Erik Satie" }
+    - { text: "Maurice Ravel", correct: true }

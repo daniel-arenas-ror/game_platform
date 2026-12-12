@@ -179,3 +179,183 @@
     - { text: "1453", correct: true }
     - { text: "1529" }
     - { text: "1492" }
+
+- text: "¿Qué inventaron los hermanos Wright?"
+  topic: "Historia"
+  points: 100
+  answers:
+    - { text: "El teléfono" }
+    - { text: "El avión", correct: true }
+    - { text: "El automóvil" }
+    - { text: "La bombilla" }
+
+- text: "¿En qué país se celebraron por primera vez los antiguos Juegos Olímpicos?"
+  topic: "Historia"
+  points: 100
+  answers:
+    - { text: "Egipto" }
+    - { text: "Grecia", correct: true }
+    - { text: "Italia" }
+    - { text: "Turquía" }
+
+- text: "¿Quién lideró el movimiento de independencia de la India con protestas no violentas?"
+  topic: "Historia"
+  points: 200
+  answers:
+    - { text: "El Dalái Lama" }
+    - { text: "Jawaharlal Nehru" }
+    - { text: "Mahatma Gandhi", correct: true }
+    - { text: "Nelson Mandela" }
+
+- text: "¿Qué imperio construyó el Coliseo de Roma?"
+  topic: "Historia"
+  points: 200
+  answers:
+    - { text: "El Imperio griego" }
+    - { text: "El Imperio bizantino" }
+    - { text: "El Imperio otomano" }
+    - { text: "El Imperio romano", correct: true }
+
+- text: "¿Quién fue el primer ser humano en viajar al espacio?"
+  topic: "Historia"
+  points: 300
+  answers:
+    - { text: "Neil Armstrong" }
+    - { text: "Buzz Aldrin" }
+    - { text: "Yuri Gagarin", correct: true }
+    - { text: "John Glenn" }
+
+- text: "¿Qué líder sudafricano pasó 27 años en prisión antes de ser presidente?"
+  topic: "Historia"
+  points: 300
+  answers:
+    - { text: "F. W. de Klerk" }
+    - { text: "Nelson Mandela", correct: true }
+    - { text: "Desmond Tutu" }
+    - { text: "Thabo Mbeki" }
+
+- text: "¿En qué año comenzó la Revolución francesa?"
+  topic: "Historia"
+  points: 400
+  answers:
+    - { text: "1776" }
+    - { text: "1815" }
+    - { text: "1789", correct: true }
+    - { text: "1848" }
+
+- text: "¿De qué país declaró su independencia Estados Unidos en 1776?"
+  topic: "Historia"
+  points: 400
+  answers:
+    - { text: "Gran Bretaña", correct: true }
+    - { text: "España" }
+    - { text: "Francia" }
+    - { text: "Países Bajos" }
+
+- text: "¿Quién dio el famoso discurso 'Tengo un sueño' en 1963?"
+  topic: "Historia"
+  points: 500
+  answers:
+    - { text: "Martin Luther King Jr.", correct: true }
+    - { text: "Malcolm X" }
+    - { text: "Barack Obama" }
+    - { text: "John F. Kennedy" }
+
+- text: "¿Qué civilización construyó la ciudad de Chichén Itzá?"
+  topic: "Historia"
+  points: 500
+  answers:
+    - { text: "Los aztecas" }
+    - { text: "Los incas" }
+    - { text: "Los olmecas" }
+    - { text: "Los mayas", correct: true }
+
+- text: "¿Qué líder de la independencia le dio su nombre a Bolivia?"
+  topic: "Historia"
+  points: 600
+  answers:
+    - { text: "Bernardo O'Higgins" }
+    - { text: "Antonio José de Sucre" }
+    - { text: "Simón Bolívar", correct: true }
+    - { text: "José de San Martín" }
+
+- text: "¿En qué año se disolvió la Unión Soviética?"
+  topic: "Historia"
+  points: 600
+  answers:
+    - { text: "1989" }
+    - { text: "1993" }
+    - { text: "1991", correct: true }
+    - { text: "1985" }
+
+- text: "¿Quién fue el primer ministro británico durante la mayor parte de la Segunda Guerra Mundial?"
+  topic: "Historia"
+  points: 700
+  answers:
+    - { text: "David Lloyd George" }
+    - { text: "Winston Churchill", correct: true }
+    - { text: "Clement Attlee" }
+    - { text: "Neville Chamberlain" }
+
+- text: "¿Qué maravilla del mundo antiguo estaba en el puerto de Rodas?"
+  topic: "Historia"
+  points: 700
+  answers:
+    - { text: "Los Jardines Colgantes" }
+    - { text: "El Coloso", correct: true }
+    - { text: "El Faro" }
+    - { text: "El Mausoleo" }
+
+- text: "¿Qué conquistador español dirigió la conquista del Imperio azteca?"
+  topic: "Historia"
+  points: 800
+  answers:
+    - { text: "Francisco Pizarro" }
+    - { text: "Pedro de Valdivia" }
+    - { text: "Vasco Núñez de Balboa" }
+    - { text: "Hernán Cortés", correct: true }
+
+- text: "¿En qué año comenzó la Guerra Civil española?"
+  topic: "Historia"
+  points: 800
+  answers:
+    - { text: "1936", correct: true }
+    - { text: "1931" }
+    - { text: "1945" }
+    - { text: "1939" }
+
+- text: "¿Qué emperador legalizó el cristianismo en el Imperio romano con el Edicto de Milán en el 313?"
+  topic: "Historia"
+  points: 900
+  answers:
+    - { text: "Augusto" }
+    - { text: "Teodosio" }
+    - { text: "Constantino", correct: true }
+    - { text: "Nerón" }
+
+- text: "¿Qué dos ciudades fueron atacadas con bombas atómicas en 1945?"
+  topic: "Historia"
+  points: 900
+  answers:
+    - { text: "Tokio y Osaka" }
+    - { text: "Hiroshima y Nagasaki", correct: true }
+    - { text: "Nagoya y Yokohama" }
+    - { text: "Kioto y Kobe" }
+
+- text: "¿Qué reina gobernaba Inglaterra cuando fue derrotada la Armada Invencible en 1588?"
+  topic: "Historia"
+  points: 1000
+  answers:
+    - { text: "Victoria" }
+    - { text: "Isabel I", correct: true }
+    - { text: "Ana" }
+    - { text: "María I" }
+
+- text: "¿Cuál fue el primer país en dar a las mujeres el voto en elecciones nacionales, en 1893?"
+  topic: "Historia"
+  points: 1000
+  answers:
+    - { text: "Nueva Zelanda", correct: true }
+    - { text: "Estados Unidos" }
+    - { text: "Finlandia" }
+    - { text: "Reino Unido" }

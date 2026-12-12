@@ -179,3 +179,183 @@
     - { text: "Hígado" }
     - { text: "Páncreas", correct: true }
     - { text: "Bazo" }
+
+- text: "¿Qué producen las abejas?"
+  topic: "Biología"
+  points: 100
+  answers:
+    - { text: "Mantequilla" }
+    - { text: "Miel", correct: true }
+    - { text: "Leche" }
+    - { text: "Seda" }
+
+- text: "¿Qué animal es conocido como el 'rey de la selva'?"
+  topic: "Biología"
+  points: 100
+  answers:
+    - { text: "León", correct: true }
+    - { text: "Elefante" }
+    - { text: "Gorila" }
+    - { text: "Tigre" }
+
+- text: "¿En qué se convierte una oruga?"
+  topic: "Biología"
+  points: 200
+  answers:
+    - { text: "Una araña" }
+    - { text: "Un escarabajo" }
+    - { text: "Una abeja" }
+    - { text: "Una mariposa", correct: true }
+
+- text: "¿Cuál es el animal terrestre más rápido?"
+  topic: "Biología"
+  points: 200
+  answers:
+    - { text: "Guepardo", correct: true }
+    - { text: "Caballo" }
+    - { text: "Gacela" }
+    - { text: "León" }
+
+- text: "¿Qué órganos usamos los humanos para respirar?"
+  topic: "Biología"
+  points: 300
+  answers:
+    - { text: "Pulmones", correct: true }
+    - { text: "Hígado" }
+    - { text: "Riñones" }
+    - { text: "Estómago" }
+
+- text: "¿Cuál de estos animales es un mamífero?"
+  topic: "Biología"
+  points: 300
+  answers:
+    - { text: "Atún" }
+    - { text: "Salmón" }
+    - { text: "Tiburón" }
+    - { text: "Delfín", correct: true }
+
+- text: "¿Cuántos dientes tiene normalmente un adulto, contando las muelas del juicio?"
+  topic: "Biología"
+  points: 400
+  answers:
+    - { text: "32", correct: true }
+    - { text: "36" }
+    - { text: "28" }
+    - { text: "24" }
+
+- text: "¿Qué comen principalmente los pandas gigantes?"
+  topic: "Biología"
+  points: 400
+  answers:
+    - { text: "Eucalipto" }
+    - { text: "Pescado" }
+    - { text: "Bambú", correct: true }
+    - { text: "Hierba" }
+
+- text: "¿Cómo se llama el proceso con el que las plantas fabrican alimento con la luz del sol?"
+  topic: "Biología"
+  points: 500
+  answers:
+    - { text: "Polinización" }
+    - { text: "Respiración" }
+    - { text: "Germinación" }
+    - { text: "Fotosíntesis", correct: true }
+
+- text: "¿Cuáles de estos animales son anfibios?"
+  topic: "Biología"
+  points: 500
+  answers:
+    - { text: "Lagartija" }
+    - { text: "Salamandra", correct: true }
+    - { text: "Rana", correct: true }
+    - { text: "Serpiente" }
+
+- text: "¿Qué vitamina produce tu piel cuando le da el sol?"
+  topic: "Biología"
+  points: 600
+  answers:
+    - { text: "Vitamina B12" }
+    - { text: "Vitamina C" }
+    - { text: "Vitamina A" }
+    - { text: "Vitamina D", correct: true }
+
+- text: "¿Cuál es el hueso más largo del cuerpo humano?"
+  topic: "Biología"
+  points: 600
+  answers:
+    - { text: "Tibia" }
+    - { text: "Peroné" }
+    - { text: "Fémur", correct: true }
+    - { text: "Húmero" }
+
+- text: "¿Cómo se llama el pigmento que hace verdes a las plantas?"
+  topic: "Biología"
+  points: 700
+  answers:
+    - { text: "Hemoglobina" }
+    - { text: "Melanina" }
+    - { text: "Caroteno" }
+    - { text: "Clorofila", correct: true }
+
+- text: "¿Cuántas cavidades tiene el corazón humano?"
+  topic: "Biología"
+  points: 700
+  answers:
+    - { text: "4", correct: true }
+    - { text: "2" }
+    - { text: "6" }
+    - { text: "3" }
+
+- text: "¿Qué parte del cerebro controla principalmente el equilibrio y la coordinación?"
+  topic: "Biología"
+  points: 800
+  answers:
+    - { text: "Cerebelo", correct: true }
+    - { text: "Hipotálamo" }
+    - { text: "Hipocampo" }
+    - { text: "Lóbulo frontal" }
+
+- text: "¿Cuál es el ave viva más grande?"
+  topic: "Biología"
+  points: 800
+  answers:
+    - { text: "Emú" }
+    - { text: "Cóndor andino" }
+    - { text: "Albatros" }
+    - { text: "Avestruz", correct: true }
+
+- text: "¿Qué forma tiene una molécula de ADN?"
+  topic: "Biología"
+  points: 900
+  answers:
+    - { text: "Una sola hebra recta" }
+    - { text: "Una doble hélice", correct: true }
+    - { text: "Una triple espiral" }
+    - { text: "Un anillo" }
+
+- text: "¿Cuáles son los únicos mamíferos que pueden volar de verdad?"
+  topic: "Biología"
+  points: 900
+  answers:
+    - { text: "Petauros del azúcar" }
+    - { text: "Ardillas voladoras" }
+    - { text: "Lémures voladores" }
+    - { text: "Murciélagos", correct: true }
+
+- text: "¿Qué científico desarrolló la teoría de la evolución por selección natural tras su viaje en el Beagle?"
+  topic: "Biología"
+  points: 1000
+  answers:
+    - { text: "Gregor Mendel" }
+    - { text: "Alfred Russel Wallace" }
+    - { text: "Jean-Baptiste Lamarck" }
+    - { text: "Charles Darwin", correct: true }
+
+- text: "¿Qué elemento forma la mayor parte de la masa del cuerpo humano?"
+  topic: "Biología"
+  points: 1000
+  answers:
+    - { text: "Hidrógeno" }
+    - { text: "Oxígeno", correct: true }
+    - { text: "Nitrógeno" }
+    - { text: "Carbono" }
