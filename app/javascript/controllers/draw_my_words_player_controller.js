@@ -175,3 +175,27 @@ export default class extends Controller {
     clearInterval(this.syncInterval)
   }
 }
+
+  selectDrawing(e) {
+    this.selectedDrawingId = e.currentTarget.dataset.drawingId
+    document.querySelectorAll('.drawing-option').forEach(el => {
+      el.classList.remove('selected')
+    })
+    e.currentTarget.classList.add('selected')
+  }
+
+  submitVote() {
+    if (!this.selectedDrawingId) {
+      alert('Please select a drawing to vote for')
+      return
+    }
+    
+    fetch(`/rooms/${this.roomId}/draw-my-words/vote`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': document.querySelector('meta[name=csrf-token]').content
+      },
+      body: JSON.stringify({ drawing_player_id: this.selectedDrawingId })
+    }).catch(e => console.error('Vote failed', e))
+  }
