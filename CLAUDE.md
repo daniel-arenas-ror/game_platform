@@ -53,24 +53,24 @@ A real-time multiplayer game platform. A host creates a **Room**, shares a QR co
 
 | Code | Name | Notes |
 |------|------|-------|
-| `fisherman` | The Fisherman | Social deduction with roles. See `CLAUDE.GAME-FISHERMAN.md` |
-| `how_want_be_billionare` | How Want Be Billionaire | Timed trivia with streaks and helps. See `CLAUDE.GAME-BILLIONAIRE.md` |
-| `battle_city` | Battle City | Tactical turn-based game. See `CLAUDE.GAME-BATTLE-CITY.md` |
-| `guess_the_color` | Guess The Color | Color-matching with sliders. See `CLAUDE.GAME-GUESS-THE-COLOR.md` |
-| `count_birds` | Count Birds | Counting game. See `CLAUDE.GAME-COUNT-BIRDS.md` |
-| `sequence_memory` | Sequence Memory | Repeat growing grid sequence. See `CLAUDE.GAME-SEQUENCE-MEMORY.md` |
-| `submarine_combat` | Submarine Combat | Ship placement + battle. See `CLAUDE.GAME-SUBMARINE-COMBAT.md` |
-| `mind_match` | Mind Match | Word-matching telepathy game. See `CLAUDE.GAME-MIND-MATCH.md` |
-| `soup_of_numbers` | Soup of Numbers | Digit word-search race. See `CLAUDE.GAME-SOUP-OF-NUMBERS.md` |
-| `doodle_dash` | Doodle Dash | Pictionary-style: artist draws on phone, TV sees it only. See `CLAUDE.GAME-DOODLE-DASH.md` |
-| `haunted_house` | Haunted House | Halloween Werewolf-style with ghosts, Medium. See `CLAUDE.GAME-HAUNTED-HOUSE.md` |
-| `monster_mash` | Monster Mash | Halloween drawing relay (head→body→legs). See `CLAUDE.GAME-MONSTER-MASH.md` |
-| `tug_of_war` | Tug of War | Team math race with rope. See `CLAUDE.GAME-TUG-OF-WAR.md` |
-| `color_chain` | Color Chain | Colour-sequence memory game. See `CLAUDE.GAME-COLOR-CHAIN.md` |
-| `letter_wheel` | Letter Wheel | Alphabet clue game (Pasapalabra-style). See `CLAUDE.GAME-LETTER-WHEEL.md` |
-| `crowd_says` | Crowd Says | Top-10 answers guessing game. See `CLAUDE.GAME-CROWD-SAYS.md` |
-| `count_up` | Count Up | Concentration race (find 1→N). See `CLAUDE.GAME-COUNT-UP.md` |
-| `draw_impostor` | Draw Impostor | Drawing + deduction (find the impostor). See `CLAUDE.GAME-DRAW-IMPOSTOR.md` |
+| `fisherman` | The Fisherman | Social deduction with roles. See `CLAUDE.GAMES/FISHERMAN.md` |
+| `how_want_be_billionare` | How Want Be Billionaire | Timed trivia with streaks and helps. See `CLAUDE.GAMES/BILLIONAIRE.md` |
+| `battle_city` | Battle City | Tactical turn-based game. See `CLAUDE.GAMES/BATTLE-CITY.md` |
+| `guess_the_color` | Guess The Color | Color-matching with sliders. See `CLAUDE.GAMES/GUESS-THE-COLOR.md` |
+| `count_birds` | Count Birds | Counting game. See `CLAUDE.GAMES/COUNT-BIRDS.md` |
+| `sequence_memory` | Sequence Memory | Repeat growing grid sequence. See `CLAUDE.GAMES/SEQUENCE-MEMORY.md` |
+| `submarine_combat` | Submarine Combat | Ship placement + battle. See `CLAUDE.GAMES/SUBMARINE-COMBAT.md` |
+| `mind_match` | Mind Match | Word-matching telepathy game. See `CLAUDE.GAMES/MIND-MATCH.md` |
+| `soup_of_numbers` | Soup of Numbers | Digit word-search race. See `CLAUDE.GAMES/SOUP-OF-NUMBERS.md` |
+| `doodle_dash` | Doodle Dash | Pictionary-style: artist draws on phone, TV sees it only. See `CLAUDE.GAMES/DOODLE-DASH.md` |
+| `haunted_house` | Haunted House | Halloween Werewolf-style with ghosts, Medium. See `CLAUDE.GAMES/HAUNTED-HOUSE.md` |
+| `monster_mash` | Monster Mash | Halloween drawing relay (head→body→legs). See `CLAUDE.GAMES/MONSTER-MASH.md` |
+| `tug_of_war` | Tug of War | Team math race with rope. See `CLAUDE.GAMES/TUG-OF-WAR.md` |
+| `color_chain` | Color Chain | Colour-sequence memory game. See `CLAUDE.GAMES/COLOR-CHAIN.md` |
+| `letter_wheel` | Letter Wheel | Alphabet clue game (Pasapalabra-style). See `CLAUDE.GAMES/LETTER-WHEEL.md` |
+| `crowd_says` | Crowd Says | Top-10 answers guessing game. See `CLAUDE.GAMES/CROWD-SAYS.md` |
+| `count_up` | Count Up | Concentration race (find 1→N). See `CLAUDE.GAMES/COUNT-UP.md` |
+| `draw_impostor` | Draw Impostor | Drawing + deduction (find the impostor). See `CLAUDE.GAMES/DRAW-IMPOSTOR.md` |
 | `impostor` | Impostor | TODO stub in GameFactory |
 
 FIFA World Cup has data models only (no game logic).
