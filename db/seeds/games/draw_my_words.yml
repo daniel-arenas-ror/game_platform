@@ -1,0 +1,20 @@
+code: draw_my_words
+name: Draw My Words
+description: Describe a secret figure. Others draw what they hear. Vote for the best match.
+tagline: Describe. Draw. Vote.
+min_players: 2
+max_players: 100
+players_note: Works with any size group; faster with 3–8 players.
+duration_minutes: 15
+age: 7
+category: Drawing
+how_to_play:
+  - "Host picks rounds and time per turn."
+  - "One player gets a secret drawing on their phone."
+  - "Everyone else draws what they hear."
+  - "Vote on the closest match."
+  - "Most votes = most points."
+perfect_for:
+  - party
+  - family
+listed: false

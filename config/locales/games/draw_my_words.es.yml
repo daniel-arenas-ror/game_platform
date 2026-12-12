@@ -1,0 +1,24 @@
+es:
+  games:
+    draw_my_words:
+      title: Dibuja Mis Palabras
+      description: Describe una figura secreta. Otros dibujan lo que escuchan. Vota por la mejor coincidencia.
+      tagline: Describe. Dibuja. Vota.
+      phases:
+        waiting: "Esperando para comenzar"
+        get_ready: "¡Prepárate!"
+        describe: "Describiendo..."
+        vote: "Votando..."
+        reveal: "Revelando..."
+        game_over: "¡Fin del juego!"
+      ui:
+        rounds_label: "Número de rondas"
+        time_label: "Tiempo por turno (segundos)"
+        start_button: "Iniciar Juego"
+        done_button: "Dibujo Terminado"
+        vote_button: "Enviar Voto"
+        play_again: "Jugar de Nuevo"
+        dont_show: "¡NO MUESTRES!"
+        player_describing: "%{player} está describiendo..."
+        your_points: "Tus puntos:"
+        total_rounds: "Ronda %{round} de %{total}"
