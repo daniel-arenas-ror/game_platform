@@ -136,4 +136,27 @@ class Games::MillionaireChannelTest < ActionCable::Channel::TestCase
     assert_includes %w[send_question reveal_answer], @room.game_state["screen"]["action"]
     unsubscribe
   end
+
+  test "50:50 and spy show on the TV; only the spy's phone sees the answer" do
+    ana  = @room.players.first
+    beto = @room.players.create!(nickname: "Beto", connected: true)
+    @room.update!(status: "playing")
+    @room.atomic_set("game_state.screen" => { "action" => "send_question", "ends_at" => Time.current.to_f + 20 })
+    GameServices::HowWantBeBillionare.new(@room).add_answer(beto.id, 1)
+
+    subscribe(room_code: @room.code, player_id: ana.id.to_s)
+    perform :spy_list
+    assert_equal [ [ "Beto", true ] ], transmissions.last["players"].map { _1.values_at("name", "answered") }
+
+    perform :use_spy, target_id: beto.id.to_s
+    assert_equal [ "spy_result", 1, "Beto" ], transmissions.last.values_at("action", "choice", "name")
+    help = actions.find { |a| a["action"] == "help_used" }
+    assert_equal [ "spy", "Ana", "Beto" ], help.values_at("kind", "name", "target_name")
+    assert_not help.key?("choice"), "the TV never learns the answer"
+
+    perform :use_fifty
+    assert(actions.any? { |a| a["action"] == "help_used" && a["kind"] == "fifty" })
+  ensure
+    beto&.delete
+  end
 end

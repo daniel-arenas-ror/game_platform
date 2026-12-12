@@ -197,6 +197,81 @@ class HowWantBeBillionareTest < ActiveSupport::TestCase
     assert_equal [ "c", 4, 2 ], awards["comeback"].values_at("player_id", "from", "to")
   end
 
+  test "spy: once per game, before answering, only on a player who already answered" do
+    beto = @room.players.create!(nickname: "Beto", connected: true)
+    svc  = GameServices::HowWantBeBillionare.new(@room)
+    svc.setup_game!
+
+    assert_equal [ [ "Beto", false ] ], svc.spy_targets(@ana.id).map { _1.values_at("name", "answered") }
+    assert_equal :not_yet, svc.use_spy!(@ana.id, beto.id), "nothing to see yet, and it isn't spent"
+    assert_nil svc.use_spy!(@ana.id, @ana.id), "not on yourself"
+
+    svc.add_answer(beto.id, 1)
+    assert_equal 1, svc.use_spy!(@ana.id, beto.id)
+    assert_equal [ beto.id.to_s, 1 ], svc.spy_result(@ana.id).values_at("target", "choice")
+    assert_nil svc.use_spy!(@ana.id, beto.id), "only once"
+
+    svc.add_answer(@ana.id, 0)
+    assert_nil svc.use_spy!(beto.id, @ana.id), "not after answering"
+  ensure
+    beto&.delete
+  end
+
+  test "the reveal's callouts: nobody got it, a quick wrong answer, the last one in, and who used a help" do
+    beto = @room.players.create!(nickname: "Beto")
+    svc  = GameServices::HowWantBeBillionare.new(@room)
+    svc.setup_game!
+    q = @questions.first
+    @room.atomic_set("game_state.question_id" => q.id, "game_state.question_duration" => 20,
+                     "game_state.answers_history.#{q.id}" => { @ana.id.to_s => 1, beto.id.to_s => 1 },
+                     "game_state.answer_seconds.#{q.id}"  => { @ana.id.to_s => 0.4, beto.id.to_s => 19 },
+                     "game_state.fifty.#{beto.id}" => { "question_id" => q.id.to_s, "removed" => [] })
+
+    result   = svc.score_round!(0)
+    callouts = result[:callouts].index_by { _1["key"] }
+    assert callouts["nobody"]
+    assert_equal [ @ana.id.to_s, 0.4 ], callouts["fast_wrong"].values_at("player_id", "seconds")
+    assert_equal [ beto.id.to_s, false ], callouts["slowest"].values_at("player_id", "correct")
+    assert_equal({ beto.id.to_s => [ "fifty" ] }, result[:round_helps])
+
+    @room.atomic_set("game_state.answers_history.#{q.id}" => { @ana.id.to_s => 0, beto.id.to_s => 0 },
+                     "game_state.answer_seconds.#{q.id}"  => { @ana.id.to_s => 8, beto.id.to_s => 9 })
+    assert_equal [ "everyone" ], svc.score_round!(0)[:callouts].map { _1["key"] }
+  ensure
+    beto&.delete
+  end
+
+  test "funny awards: confidently wrong, slowest finger, lucky guesser, no help needed" do
+    svc = GameServices::HowWantBeBillionare.new(@room)
+    svc.setup_game!
+    @room.atomic_set("game_state.fastest_wrong" => { "a" => 1.2, "b" => 0.3 },
+                     "game_state.answer_times" => { "a" => { "sum" => 30, "count" => 3 }, "b" => { "sum" => 12, "count" => 3 },
+                                                    "c" => { "sum" => 19, "count" => 1 } },
+                     "game_state.last_second" => { "a" => 2 },
+                     "game_state.fifty" => { "a" => { "question_id" => "x", "removed" => [] } },
+                     "game_state.user_points" => { "a" => 900, "b" => 300, "c" => 400 })
+
+    awards = svc.awards.index_by { _1["key"] }
+    assert_equal [ "b", 0.3 ], awards["confident_wrong"].values_at("player_id", "seconds")
+    assert_equal [ "a", 10.0 ], awards["slowest"].values_at("player_id", "seconds"), "c answered too few"
+    assert_equal [ "a", 2 ], awards["lucky"].values_at("player_id", "count")
+    assert_equal "c", awards["no_help"]["player_id"], "a used a help; c beats b"
+  end
+
+  test "the round's answers feed the funny awards" do
+    svc = GameServices::HowWantBeBillionare.new(@room)
+    svc.setup_game!
+    q = @questions.first
+    @room.atomic_set("game_state.question_id" => q.id, "game_state.question_duration" => 20,
+                     "game_state.answers_history.#{q.id}" => { @ana.id.to_s => 0 },
+                     "game_state.answer_seconds.#{q.id}"  => { @ana.id.to_s => 18 })
+    svc.score_round!(0)
+
+    state = @room.reload.game_state
+    assert_equal 1, state.dig("last_second", @ana.id.to_s)
+    assert_equal({ "sum" => 18.0, "count" => 1 }, state.dig("answer_times", @ana.id.to_s))
+  end
+
   test "a picked pack only asks its questions" do
     xmas = HowWantBeBillionare::Question.create!(text: "Xmas #{SecureRandom.hex(3)}?", points: 100, topic: "T", pack: "christmas",
                                                  answers: [ { text: "A", correct: true }, { text: "B", correct: false } ])

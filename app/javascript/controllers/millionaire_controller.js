@@ -4,10 +4,12 @@ import { celebrateWin, isTopScore, pop } from "controllers/shared/celebration"
 import { t, num } from "controllers/shared/i18n"
 import { escapeHtml } from "controllers/shared/html"
 import { avatarHtml } from "controllers/shared/avatar"
-import { soundFile } from "controllers/shared/sound"
+import { soundFile, audioContext, canPlay } from "controllers/shared/sound"
 
 const SUSPENSE_MS  = 1500 // answer counts on screen before the right answer lights up
 const STANDINGS_MS = 1300 // then the standings slide into their new order (TV)
+const HELP_SHOWN_MS = 4500 // how long "Ana used 50:50" stays on the TV
+const HELP_ICONS    = { fifty: "✂️", spy: "🕵️" }
 
 export default class extends Controller {
   static targets = [
@@ -41,6 +43,8 @@ export default class extends Controller {
     // bets (final question) and 50:50
     "betProgress", "betPoints", "betOptions", "betStatus",
     "fiftyButton",
+    "spyButton", "spySheet", "spyList", "spyHint", "spyMark", // spy (phone)
+    "helpFeed", "revealCallouts",                              // TV
     // leaderboard
     "leaderboardList",
     "awards"
@@ -108,6 +112,8 @@ export default class extends Controller {
 
     if (this.hasLockedMessageTarget) this.lockedMessageTarget.classList.remove("hidden")
     if (this.hasLockLabelTarget)     this.lockLabelTarget.classList.add("hidden")
+    if (this.hasSpyButtonTarget)     this.spyButtonTarget.classList.add("hidden")
+    this.closeSpy()
   }
 
   // 1.234 → "1.2" (or "1,2" in Spanish)
@@ -154,6 +160,10 @@ export default class extends Controller {
       case "bet_placed":       this.onBetPlaced(data);      break
       case "bets_progress":    this.onBetsProgress(data);   break
       case "fifty_fifty":      this.applyFifty(data.removed); break
+      case "spy_list":         this.renderSpyList(data.players); break
+      case "spy_wait":         this.onSpyWait(data);        break
+      case "spy_result":       this.applySpy(data);         break
+      case "help_used":        this.onHelpUsed(data);       break
       case "reveal_answer":    this.onRevealAnswer(data);   break
       case "show_leaderboard": this.onShowLeaderboard(data); break
       case "player_presence":  break
@@ -177,7 +187,11 @@ export default class extends Controller {
       btn.classList.add("border-blue-800")
     })
     if (data.fifty_used) this.fiftyUsed = true
+    if (data.spy_used) this.spyUsed = true
     if (this.hasFiftyButtonTarget) this.fiftyButtonTarget.classList.toggle("hidden", !!this.fiftyUsed)
+    if (this.hasSpyButtonTarget) this.spyButtonTarget.classList.toggle("hidden", !!this.spyUsed)
+    this.closeSpy()
+    this.spyMarkTargets.forEach(el => { el.classList.add("hidden"); el.innerHTML = "" })
     if (this.hasLockedMessageTarget) this.lockedMessageTarget.classList.add("hidden")
     if (this.hasLockLabelTarget)     this.lockLabelTarget.classList.remove("hidden")
 
@@ -204,6 +218,7 @@ export default class extends Controller {
     // Reconnected after answering this question (sent with the current screen on connect).
     const picked = [...this.optionButtons()].find(btn => parseInt(btn.dataset.option, 10) === data.my_choice)
     if (data.fifty_removed) this.applyFifty(data.fifty_removed)
+    if (data.spy_result) this.applySpy(data.spy_result)
     if (picked) this.lockChoice(picked)
   }
 
@@ -223,6 +238,131 @@ export default class extends Controller {
       if (!removed.includes(parseInt(btn.dataset.option, 10))) return
       btn.disabled = true
       btn.classList.add("opacity-10", "cursor-not-allowed")
+    })
+  }
+
+  // ── Spy (once per game, this phone only) ──────────────────────────────────
+  // Pick a player who already answered and see their pick. The TV tells everyone.
+
+  openSpy() {
+    if (this.spyUsed || this.answered || !this.hasSpySheetTarget) return
+    this.spyHintTarget.textContent = t("how_want_be_billionare.spy_hint")
+    this.spyListTarget.innerHTML = ""
+    this.spySheetTarget.classList.remove("hidden")
+    this.channel.perform("spy_list", {})
+  }
+
+  closeSpy() {
+    if (this.hasSpySheetTarget) this.spySheetTarget.classList.add("hidden")
+  }
+
+  renderSpyList(players) {
+    if (!this.hasSpyListTarget) return
+    if (!players.length) {
+      this.spyListTarget.innerHTML = `<p class="text-sm text-slate-400">${t("how_want_be_billionare.spy_nobody")}</p>`
+      return
+    }
+    // Who has answered goes first; the others can't be picked yet.
+    const sorted = [ ...players ].sort((a, b) => Number(b.answered) - Number(a.answered))
+    this.spyListTarget.innerHTML = sorted.map(p => `
+      <button type="button" data-target-id="${escapeHtml(p.id)}" data-action="millionaire#useSpy" ${p.answered ? "" : "disabled"}
+              class="flex items-center gap-3 rounded-xl border-2 px-3 py-2 text-left font-bold active:scale-[0.98] transition-transform
+                     ${p.answered ? "border-blue-700 bg-blue-950 text-slate-100" : "border-slate-800 bg-slate-900 text-slate-500 cursor-not-allowed"}">
+        ${avatarHtml(p.name, "size-9 shrink-0")}
+        <span class="min-w-0 flex-1 truncate">${escapeHtml(p.name)}</span>
+        <span class="text-xs">${t(p.answered ? "how_want_be_billionare.spy_answered" : "how_want_be_billionare.spy_thinking")}</span>
+      </button>`).join("")
+  }
+
+  useSpy(event) {
+    if (this.spyUsed || this.answered) return
+    this.spyListTarget.querySelectorAll("button").forEach(b => { b.disabled = true })
+    this.channel.perform("use_spy", { target_id: event.currentTarget.dataset.targetId })
+  }
+
+  // The player picked hasn't answered yet: the spy isn't spent; the list comes again to pick another.
+  onSpyWait({ name }) {
+    if (!this.hasSpyHintTarget) return
+    this.spyHintTarget.textContent = t("how_want_be_billionare.spy_wait", { name })
+    this.channel.perform("spy_list", {})
+  }
+
+  // Their avatar and name go on the answer they picked.
+  applySpy({ choice, name }) {
+    this.spyUsed = true
+    this.closeSpy()
+    if (this.hasSpyButtonTarget) this.spyButtonTarget.classList.add("hidden")
+    const mark = this.spyMarkTargets[choice]
+    if (!mark || !name) return
+    mark.innerHTML = `${avatarHtml(name, "size-8")}<span class="max-w-20 truncate">${escapeHtml(name)}</span>`
+    mark.classList.remove("hidden")
+    if (!this.calm) pop(mark)
+  }
+
+  // ── TV: helps as they're used, and the reveal's callouts ──────────────────
+
+  onHelpUsed({ kind, name, target_name }) {
+    if (this.playerIdValue !== "" || !this.hasHelpFeedTarget || !name) return
+    const text = kind === "spy"
+      ? t("how_want_be_billionare.help_spy", { name, target: target_name || "?" })
+      : t("how_want_be_billionare.help_fifty", { name })
+    const toast = document.createElement("div")
+    toast.className = "flex items-center gap-3 rounded-full border-2 border-yellow-400 bg-slate-900/95 py-2 pl-2 pr-5 text-lg font-black text-yellow-200 shadow-lg"
+    toast.innerHTML = `${avatarHtml(name, "size-10 shrink-0")}<span>${HELP_ICONS[kind] || ""} ${escapeHtml(text)}</span>`
+    this.helpFeedTarget.appendChild(toast)
+    if (!this.calm) toast.animate([ { transform: "translateY(-16px) scale(.9)", opacity: 0 }, { transform: "none", opacity: 1 } ],
+                                  { duration: 300, easing: "cubic-bezier(.2,.8,.2,1)" })
+    this.playTones(kind === "spy" ? [ [ 660, 0, .1 ], [ 990, .1, .18 ] ] : [ [ 880, 0, .08 ], [ 440, .08, .14 ] ], "triangle", .25)
+    setTimeout(() => {
+      const fade = this.calm ? null : toast.animate([ { opacity: 1 }, { opacity: 0 } ], { duration: 300 })
+      fade ? (fade.onfinish = () => toast.remove()) : toast.remove()
+    }, HELP_SHOWN_MS)
+  }
+
+  showCallouts(callouts, nicknames) {
+    if (!this.hasRevealCalloutsTarget) return
+    const name  = (id) => nicknames?.[id]
+    const lines = callouts.map(c => {
+      switch (c.key) {
+        case "nobody":     return t("how_want_be_billionare.callout_nobody")
+        case "everyone":   return t("how_want_be_billionare.callout_everyone")
+        case "fast_wrong": return name(c.player_id) && t("how_want_be_billionare.callout_fast_wrong", { name: name(c.player_id), seconds: this.seconds(c.seconds) })
+        case "slowest":    return name(c.player_id) && t(c.correct ? "how_want_be_billionare.callout_slowest_right" : "how_want_be_billionare.callout_slowest",
+                                                         { name: name(c.player_id), seconds: this.seconds(c.seconds) })
+      }
+    }).filter(Boolean)
+    this.revealCalloutsTarget.innerHTML = lines.map(line =>
+      `<p class="rounded-full border border-slate-600 bg-slate-900/90 px-5 py-2 text-center text-xl font-black text-slate-100">${escapeHtml(line)}</p>`).join("")
+    this.revealCalloutsTarget.classList.toggle("hidden", !lines.length)
+    if (!lines.length) return
+    if (!this.calm) [ ...this.revealCalloutsTarget.children ].forEach((el, i) => setTimeout(() => pop(el), i * 250))
+
+    const keys = callouts.map(c => c.key)
+    if (keys.includes("nobody")) this.sadTrombone()
+    else if (keys.includes("everyone")) this.playTones([ [ 523, 0, .12 ], [ 659, .1, .12 ], [ 784, .2, .25 ] ], "triangle", .25)
+    else if (keys.includes("fast_wrong")) this.playTones([ [ 300, 0, .25, 900 ], [ 900, .25, .25, 300 ] ], "sine", .25) // boing-boing
+  }
+
+  // A falling "wah wah wah waaah" for a question nobody got.
+  sadTrombone() {
+    this.playTones([ [ 392, 0, .3 ], [ 370, .32, .3 ], [ 349, .64, .3 ], [ 330, .96, .9, 300 ] ], "sawtooth", .12)
+  }
+
+  // tones: [frequency, start (s), length (s), slide-to frequency?]
+  playTones(tones, type, volume) {
+    if (!canPlay()) return
+    const ctx = audioContext(), now = ctx.currentTime
+    tones.forEach(([ freq, start, length, slideTo ]) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain()
+      osc.type = type
+      osc.frequency.setValueAtTime(freq, now + start)
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + start + length)
+      gain.gain.setValueAtTime(0.0001, now + start)
+      gain.gain.exponentialRampToValueAtTime(volume, now + start + 0.02)
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + start + length)
+      osc.connect(gain).connect(ctx.destination)
+      osc.start(now + start)
+      osc.stop(now + start + length + 0.05)
     })
   }
 
@@ -295,6 +435,7 @@ export default class extends Controller {
     this.revealPlayerResultTarget.classList.add("hidden")
     this.revealHostScoresTarget.classList.add("hidden")
     this.revealLeaderTarget.classList.add("hidden")
+    if (this.hasRevealCalloutsTarget) this.revealCalloutsTarget.classList.add("hidden")
     this.statusValue = "reveal"
 
     this.revealTimers.push(setTimeout(() => this.showRoundResult(data), SUSPENSE_MS))
@@ -371,11 +512,12 @@ export default class extends Controller {
       const order  = (points) => Object.keys(nicknames).sort((a, b) => (points[b] || 0) - (points[a] || 0))
       this.revealHostScoresTarget.innerHTML = order(before).map(pid => this.hostRow(pid, data, details, streaks)).join("")
       this.revealHostScoresTarget.classList.remove("hidden")
+      this.showCallouts(data.callouts || [], nicknames)
       this.revealTimers.push(setTimeout(() => this.moveStandings(order(user_points), before, user_points, data.new_leader, nicknames), STANDINGS_MS))
     }
   }
 
-  hostRow(pid, { nicknames, round_scores, user_points }, details, streaks) {
+  hostRow(pid, { nicknames, round_scores, user_points, round_helps }, details, streaks) {
     const avatar   = avatarHtml(nicknames[pid] || pid, "size-8 shrink-0")
     const name     = escapeHtml(nicknames[pid] || pid)
     const earned   = round_scores[pid] || 0
@@ -387,13 +529,14 @@ export default class extends Controller {
     const speed    = scored && info.seconds != null
       ? `<span class="text-slate-500 ml-2">${this.seconds(info.seconds)} s</span>` : ""
     const bonus    = info.multiplier > 1 ? `<span class="text-orange-400 ml-1">×${num(info.multiplier)}</span>` : ""
+    const helps    = (round_helps?.[pid] || []).map(kind => HELP_ICONS[kind] || "").join("")
     const bet      = info.bet
       ? `<span class="ml-2 ${info.bet > 0 ? "text-yellow-300" : "text-red-400"}">🎲${info.bet > 0 ? "+" : "−"}${num(Math.abs(info.bet))}</span>` : ""
 
     return `
       <div data-pid="${escapeHtml(pid)}" class="flex items-center justify-between p-3 rounded-xl border
                   ${scored ? "border-green-700/50 bg-green-900/10" : "border-slate-800 bg-slate-900/30"}">
-        <span class="flex items-center gap-2 min-w-0 font-bold text-sm ${scored ? "text-green-300" : "text-slate-500"}">${avatar}<span class="truncate">${name}</span>${fire}<span data-move class="font-mono text-xs"></span></span>
+        <span class="flex items-center gap-2 min-w-0 font-bold text-sm ${scored ? "text-green-300" : "text-slate-500"}">${avatar}<span class="truncate">${name}</span>${helps}${fire}<span data-move class="font-mono text-xs"></span></span>
         <div class="text-right font-mono text-xs">
           <span class="${scored ? "text-green-400 font-black" : "text-slate-600"}">
             ${scored ? "+" + num(earned) : "+0"}
@@ -531,7 +674,11 @@ export default class extends Controller {
     const details = {
       fastest:  (a) => t("how_want_be_billionare.award_fastest_detail", { seconds: this.seconds(a.seconds) }),
       streak:   (a) => t("how_want_be_billionare.award_streak_detail", { count: a.count }),
-      comeback: (a) => t("how_want_be_billionare.award_comeback_detail", { from: a.from, to: a.to })
+      comeback: (a) => t("how_want_be_billionare.award_comeback_detail", { from: a.from, to: a.to }),
+      confident_wrong: (a) => t("how_want_be_billionare.award_confident_wrong_detail", { seconds: this.seconds(a.seconds) }),
+      slowest:  (a) => t("how_want_be_billionare.award_slowest_detail", { seconds: this.seconds(a.seconds) }),
+      lucky:    (a) => t("how_want_be_billionare.award_lucky_detail", { count: a.count }),
+      no_help:  () => t("how_want_be_billionare.award_no_help_detail")
     }
     const shown = awards.filter(a => details[a.key] && nicknames[a.player_id])
     this.awardsTarget.classList.toggle("hidden", !shown.length)

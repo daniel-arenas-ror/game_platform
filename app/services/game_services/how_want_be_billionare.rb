@@ -7,6 +7,10 @@ module GameServices
     FINAL_MULTIPLIER = 2                     # the last question is worth double
     POINTS_LADDER    = (100..1000).step(100).to_a.freeze
     BET_FRACTIONS    = [ 0, 0.25, 0.5, 1 ].freeze # share of your points you can bet on the final question
+    FAST_WRONG_SHARE = 0.3 # TV callout "answered in 0.4 s… wrong": a wrong answer within this share of the time
+    SLOW_SHARE       = 0.7 # TV callout "last one to answer": the last answer, after this share of the time
+    LAST_SECOND_SHARE = 0.8 # Lucky guesser award: right answers after this share of the time
+    SLOWEST_MIN_ANSWERS = 3 # Slowest finger award: only players who answered at least this many
     # Question packs (the import's file names) the host can pick from; nil = all of them.
     PACKS = %w[christmas general_knowledge history geography science biology food sports literature
                art_and_music math_and_technology mythology_and_language].freeze
@@ -30,6 +34,10 @@ module GameServices
         'game_state.streaks'            => {},
         'game_state.bets'               => {},
         'game_state.fifty'              => {},
+        'game_state.spies'              => {},
+        'game_state.fastest_wrong'      => {},
+        'game_state.answer_times'       => {},
+        'game_state.last_second'        => {},
         'game_state.fastest'            => {},
         'game_state.best_streaks'       => {},
         'game_state.worst_ranks'        => {},
@@ -123,6 +131,39 @@ module GameServices
       used['removed'] if used && used['question_id'] == @room.game_state['question_id'].to_s
     end
 
+    # ── Spy ───────────────────────────────────────────────────────────────
+    # Once per game a player can see what another player answered on this question, before
+    # answering themselves. Only a player who already answered can be spied on, so waiting for
+    # someone costs time; picking one who hasn't answered yet doesn't spend it.
+
+    # The other players, and whether each has answered this question yet.
+    def spy_targets(player_id)
+      @room.reload
+      answered = @room.game_state.dig('answers_history', @room.game_state['question_id'].to_s) || {}
+      @room.players.where(connected: true).reject { |p| p.id.to_s == player_id.to_s }
+           .map { |p| { 'id' => p.id.to_s, 'name' => p.nickname, 'answered' => answered.key?(p.id.to_s) } }
+    end
+
+    # The target's answer index; :not_yet when they haven't answered; nil when it can't be used.
+    def use_spy!(player_id, target_id)
+      @room.reload
+      id, target  = player_id.to_s, target_id.to_s
+      question_id = @room.game_state['question_id'].to_s
+      answers     = @room.game_state.dig('answers_history', question_id) || {}
+      return if id == target || @room.game_state.dig('spies', id) || !answers[id].nil?
+      return unless @room.players.where(id: target).exists?
+      return :not_yet if answers[target].nil?
+
+      @room.atomic_set("game_state.spies.#{id}" => { 'question_id' => question_id, 'target' => target, 'choice' => answers[target] })
+      answers[target]
+    end
+
+    # What this player spied on the current question (for a phone that reconnects).
+    def spy_result(player_id)
+      used = @room.game_state.dig('spies', player_id.to_s)
+      used if used && used['question_id'] == @room.game_state['question_id'].to_s
+    end
+
     # ── Awards (game over) ──────────────────────────────────────────────────
 
     def awards
@@ -143,7 +184,7 @@ module GameServices
         list << { 'key' => 'comeback', 'player_id' => comeback[0],
                   'from' => state['worst_ranks'][comeback[0]], 'to' => rank_of(points, comeback[0]) }
       end
-      list
+      list + funny_awards(state, points)
     end
 
     # Score the current round; returns reveal data for broadcasting.
@@ -170,6 +211,61 @@ module GameServices
     end
 
     private
+
+    # 🤡 the fastest wrong answer, 🐢 the slowest on average, 🎲 most right answers in the last
+    # seconds, 🙈 the best placed player who never used a help (only when someone else did).
+    def funny_awards(state, points)
+      list = []
+
+      wrong = (state['fastest_wrong'] || {}).min_by { |_, seconds| seconds.to_f }
+      list << { 'key' => 'confident_wrong', 'player_id' => wrong[0], 'seconds' => wrong[1] } if wrong
+
+      averages = (state['answer_times'] || {}).filter_map do |id, t|
+        [ id, (t['sum'].to_f / t['count']).round(1) ] if t['count'].to_i >= SLOWEST_MIN_ANSWERS
+      end
+      slowest = averages.max_by(&:last)
+      list << { 'key' => 'slowest', 'player_id' => slowest[0], 'seconds' => slowest[1] } if slowest && averages.size >= 2
+
+      lucky = (state['last_second'] || {}).max_by { |_, count| count.to_i }
+      list << { 'key' => 'lucky', 'player_id' => lucky[0], 'count' => lucky[1] } if lucky && lucky[1].to_i.positive?
+
+      helped = (state['fifty'] || {}).keys | (state['spies'] || {}).keys
+      no_help = points.reject { |id, p| helped.include?(id) || p.to_i <= 0 }.max_by { |_, p| p.to_i }
+      list << { 'key' => 'no_help', 'player_id' => no_help[0] } if no_help && helped.any?
+      list
+    end
+
+    # The TV's lines at the reveal: nobody / everyone got it, a quick wrong answer, the last one in.
+    def callouts(answers, seconds, right, duration)
+      return [] if answers.empty?
+
+      list = []
+      if right.empty?
+        list << { 'key' => 'nobody' }
+      elsif right.size == answers.size && answers.size >= 2
+        list << { 'key' => 'everyone' }
+      end
+      return list unless duration.positive?
+
+      timed      = answers.keys.filter_map { |id| [ id, seconds[id].to_f ] if seconds[id] }
+      fast_wrong = timed.reject { |id, _| right.include?(id) }.min_by(&:last)
+      if fast_wrong && fast_wrong[1] <= duration * FAST_WRONG_SHARE
+        list << { 'key' => 'fast_wrong', 'player_id' => fast_wrong[0], 'seconds' => fast_wrong[1] }
+      end
+      slowest = timed.max_by(&:last)
+      if slowest && timed.size >= 2 && slowest[1] >= duration * SLOW_SHARE
+        list << { 'key' => 'slowest', 'player_id' => slowest[0], 'seconds' => slowest[1], 'correct' => right.include?(slowest[0]) }
+      end
+      list
+    end
+
+    # Who used which help on this question, for the TV's reveal rows.
+    def round_helps(question_id)
+      helps = Hash.new { |h, k| h[k] = [] }
+      (@room.game_state['fifty'] || {}).each { |id, used| helps[id] << 'fifty' if used['question_id'] == question_id }
+      (@room.game_state['spies'] || {}).each { |id, used| helps[id] << 'spy' if used['question_id'] == question_id }
+      helps.to_h
+    end
 
     def connected_ids
       @room.players.where(connected: true).pluck(:id).map(&:to_s)
@@ -255,6 +351,9 @@ module GameServices
       bets             = final_round?(round) ? (@room.game_state['bets'] || {}) : {}
       fastest          = @room.game_state['fastest'] || {}
       best_streaks     = @room.game_state['best_streaks'] || {}
+      fastest_wrong    = @room.game_state['fastest_wrong'] || {}
+      answer_times     = @room.game_state['answer_times'] || {}
+      last_second      = @room.game_state['last_second'] || {}
       worth            = question_points(round)
       previous_points  = user_points.dup
       round_scores     = {}
@@ -263,6 +362,20 @@ module GameServices
       correct_indices = question.answers.each_with_index
                         .select { |a, _| a['correct'] }
                         .map    { |_, i| i }
+
+      right = question_answers.select { |_, a| correct_indices.include?(a.to_i) }.keys
+      question_answers.each_key do |player_id|
+        seconds = answer_seconds[player_id]
+        next unless seconds
+
+        times = answer_times[player_id] || { 'sum' => 0, 'count' => 0 }
+        answer_times[player_id] = { 'sum' => (times['sum'].to_f + seconds.to_f).round(2), 'count' => times['count'].to_i + 1 }
+        if !right.include?(player_id)
+          fastest_wrong[player_id] = [ fastest_wrong[player_id], seconds ].compact.map(&:to_f).min
+        elsif duration.positive? && seconds.to_f >= duration * LAST_SECOND_SHARE
+          last_second[player_id] = last_second[player_id].to_i + 1
+        end
+      end
 
       (user_points.keys | question_answers.keys).each do |player_id|
         answer = question_answers[player_id]
@@ -299,7 +412,8 @@ module GameServices
 
       @room.atomic_set('game_state.user_points' => user_points, 'game_state.streaks' => streaks,
                        'game_state.fastest' => fastest, 'game_state.best_streaks' => best_streaks,
-                       'game_state.worst_ranks' => worst_ranks)
+                       'game_state.worst_ranks' => worst_ranks, 'game_state.fastest_wrong' => fastest_wrong,
+                       'game_state.answer_times' => answer_times, 'game_state.last_second' => last_second)
 
       {
         answer_counts:          question.answers.each_index.map { |i| question_answers.values.count { |a| a.to_i == i } },
@@ -310,7 +424,9 @@ module GameServices
         streaks:                streaks,
         user_points:            user_points,
         correct_answer_indices: correct_indices,
-        question_points:        worth
+        question_points:        worth,
+        callouts:               callouts(question_answers, answer_seconds, right, duration),
+        round_helps:            round_helps(question_id)
       }
     end
   end

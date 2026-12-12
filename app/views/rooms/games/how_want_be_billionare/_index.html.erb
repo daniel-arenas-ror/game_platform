@@ -43,12 +43,19 @@
 
     <%# The label and the "locked" message share one line so locking in doesn't move the answers. %>
     <div class="flex items-center justify-between gap-3 px-1">
-      <p data-millionaire-target="lockLabel" class="text-xs font-black tracking-widest text-blue-400 uppercase"><%= t(".lock_in") %></p>
-      <%# Once per game: takes away up to two wrong answers on this phone. %>
-      <button type="button" data-millionaire-target="fiftyButton" data-action="millionaire#useFifty"
-              class="shrink-0 rounded-full border-2 border-yellow-400 px-3 py-1 text-sm font-black text-yellow-400 active:scale-95 transition-transform">
-        50:50
-      </button>
+      <p data-millionaire-target="lockLabel" class="min-w-0 truncate text-xs font-black tracking-widest text-blue-400 uppercase"><%= t(".lock_in") %></p>
+      <div class="flex shrink-0 gap-2">
+        <%# Once per game: takes away up to two wrong answers on this phone. %>
+        <button type="button" data-millionaire-target="fiftyButton" data-action="millionaire#useFifty"
+                class="rounded-full border-2 border-yellow-400 px-3 py-1 text-sm font-black text-yellow-400 active:scale-95 transition-transform">
+          50:50
+        </button>
+        <%# Once per game: see what another player answered. %>
+        <button type="button" data-millionaire-target="spyButton" data-action="millionaire#openSpy"
+                class="rounded-full border-2 border-yellow-400 px-3 py-1 text-sm font-black text-yellow-400 active:scale-95 transition-transform">
+          🕵️ <%= t(".spy") %>
+        </button>
+      </div>
       <p data-millionaire-target="lockedMessage"
          class="hidden text-green-400 font-black tracking-widest text-xs uppercase">
         <%= t(".locked") %>
@@ -63,11 +70,30 @@
                        transition-all duration-200 hover:border-yellow-400 active:scale-[0.99] flex items-center gap-4 group">
           <span class="text-yellow-400 font-mono font-black text-2xl sm:text-3xl shrink-0"><%= letter %>:</span>
           <span data-millionaire-target="option<%= letter %>"
-                class="font-bold text-xl sm:text-2xl leading-snug text-slate-100 group-hover:text-white line-clamp-3"></span>
+                class="flex-1 font-bold text-xl sm:text-2xl leading-snug text-slate-100 group-hover:text-white line-clamp-3"></span>
+          <%# The spied player's pick: their avatar on this answer. %>
+          <span data-millionaire-target="spyMark" class="hidden shrink-0 flex flex-col items-center gap-0.5 text-xs font-bold text-yellow-300"></span>
         </button>
       <% end %>
     </div>
+
+    <%# Spy: pick a player who already answered to see their answer. %>
+    <div data-millionaire-target="spySheet" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-950/80 p-3">
+      <div class="w-full max-w-md rounded-2xl border border-yellow-400/60 bg-slate-900 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <p class="text-lg font-black text-yellow-300">🕵️ <%= t(".spy_title") %></p>
+          <button type="button" data-action="millionaire#closeSpy" class="rounded-full px-3 py-1 text-sm font-bold text-slate-300 border border-slate-600"><%= t(".close") %></button>
+        </div>
+        <p data-millionaire-target="spyHint" class="text-sm text-slate-300"><%= t(".spy_hint") %></p>
+        <div data-millionaire-target="spyList" class="grid gap-2 max-h-[50vh] overflow-y-auto"></div>
+      </div>
+    </div>
   </div>
+
+  <%# TV: "Ana used 50:50", "Ana is spying on Carlos" as they happen. %>
+  <% if session[:player_id].blank? %>
+    <div data-millionaire-target="helpFeed" class="pointer-events-none fixed inset-x-0 top-4 z-30 flex flex-col items-center gap-2 px-4"></div>
+  <% end %>
 
   <!-- ================================================================= -->
   <!-- SECTION 3b: BETS — before the final question                       -->
@@ -118,6 +144,9 @@
 
     <%# "👑 Ana takes the lead!" (host, when the leader changes) %>
     <p data-millionaire-target="revealLeader" class="hidden text-center text-2xl font-black text-yellow-300"></p>
+
+    <%# TV: "Nobody got it 💀", "Carlos answered in 0.4 s… wrong 🤡", "Last one in 🐢" %>
+    <div data-millionaire-target="revealCallouts" class="hidden w-full flex flex-col items-center gap-2"></div>
 
     <%# Host round scores (shown for host, hidden for players) %>
     <div data-millionaire-target="revealHostScores"

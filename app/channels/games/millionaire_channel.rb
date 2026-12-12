@@ -101,6 +101,8 @@ class Games::MillionaireChannel < ApplicationCable::Channel
           streaks:                result[:streaks],
           user_points:            result[:user_points],
           question_points:        result[:question_points],
+          callouts:               result[:callouts],
+          round_helps:            result[:round_helps],
           nicknames:              nicknames,
           advance:                manual ? "manual" : "auto",
           next_in:                (REVEAL_DURATION unless manual),
@@ -189,10 +191,50 @@ class Games::MillionaireChannel < ApplicationCable::Channel
     return unless @room.game_state.dig("screen", "action") == "send_question"
 
     removed = GameServices::HowWantBeBillionare.new(@room).use_fifty!(@player.id)
-    transmit({ action: "fifty_fifty", removed: removed }) if removed
+    return unless removed
+
+    transmit({ action: "fifty_fifty", removed: removed })
+    announce_help("fifty")
+  end
+
+  # Spy, step 1: the phone asks who it can spy on (the others, and who has answered yet).
+  def spy_list(_data = {})
+    return unless @player
+
+    @room.reload
+    return unless @room.game_state.dig("screen", "action") == "send_question"
+
+    transmit({ action: "spy_list", players: GameServices::HowWantBeBillionare.new(@room).spy_targets(@player.id) })
+  end
+
+  # Spy, step 2: only this phone sees the target's answer; the TV tells everyone who spied on whom.
+  def use_spy(data)
+    return unless @player
+
+    @room.reload
+    return unless @room.game_state.dig("screen", "action") == "send_question"
+
+    target = @room.players.where(id: data["target_id"].to_s).first
+    return unless target
+
+    choice = GameServices::HowWantBeBillionare.new(@room).use_spy!(@player.id, target.id)
+    if choice == :not_yet
+      transmit({ action: "spy_wait", name: target.nickname })
+    elsif choice
+      transmit({ action: "spy_result", target_id: target.id.to_s, name: target.nickname, choice: choice })
+      announce_help("spy", target)
+    end
   end
 
   private
+
+  # The TV shows who used which help ("Ana used 50:50", "Ana is spying on Carlos").
+  def announce_help(kind, target = nil)
+    ActionCable.server.broadcast("millionaire_room_#{@room.code}", {
+      action: "help_used", kind: kind, player_id: @player.id.to_s, name: @player.nickname,
+      target_id: target&.id&.to_s, target_name: target&.nickname
+    })
+  end
 
   # Every question and reveal is also saved as the room's current screen, so a phone that connects
   # late (the TV starts the game while phones are still loading the page) or reconnects still gets it.
@@ -217,6 +259,11 @@ class Games::MillionaireChannel < ApplicationCable::Channel
       screen["my_choice"] = @room.game_state.dig("answers_history", @room.game_state["question_id"].to_s, @player.id.to_s)
       screen["fifty_used"]    = @room.game_state.dig("fifty", @player.id.to_s).present?
       screen["fifty_removed"] = GameServices::HowWantBeBillionare.new(@room).fifty_removed(@player.id)
+      screen["spy_used"]      = @room.game_state.dig("spies", @player.id.to_s).present?
+      spied = GameServices::HowWantBeBillionare.new(@room).spy_result(@player.id)
+      if spied
+        screen["spy_result"] = { "choice" => spied["choice"], "name" => @room.players.where(id: spied["target"]).first&.nickname }
+      end
     when "place_bets"
       return unless left && left.positive?
 
