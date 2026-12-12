@@ -1,12 +1,28 @@
 class Games::DrawMyWordsChannel < ApplicationCable::Channel
-    def subscribed
-      stream_from "draw_my_words_room_#{params[:room_id]}"
-      broadcast_to_room(:connected, timestamp: Time.now.to_f)
-    end
+  def subscribed
+    @room = Room.find(params[:room_id])
+    @player = Player.find(params[:player_id]) rescue nil
+    @service = GameServices::DrawMyWords.new(@room)
 
-    def unsubscribed
-      broadcast_to_room(:disconnected, timestamp: Time.now.to_f)
-    end
+    stream_from "draw_my_words_room_#{@room.id}"
+    sync
+  end
+
+  def unsubscribed
+    broadcast_to_room(:disconnected, timestamp: Time.now.to_f)
+  end
+
+  def sync
+    broadcast_to_room(:state_update, @service.state_for_player(@player&.id))
+  end
+
+  def tick
+    @service.tick!
+    broadcast_to_room(:tick, {
+      seconds_left: @service.seconds_left,
+      phase: @room.reload.game_state["phase"]
+    })
+  end
 
     def update_drawing(data)
       room = Room.find(params[:room_id])

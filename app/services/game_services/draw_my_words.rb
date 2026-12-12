@@ -367,11 +367,66 @@ module GameServices
     end
 
     def player_state(player_id)
-      @room.game_state
+      state_for_player(player_id)
     end
 
     def fresh_state
       Room.where(_id: @room.id).only(:game_state).first&.game_state || {}
+    end
+
+    def start_describe_phase!(duration)
+      state = @room.game_state
+      turn = state["turn"].to_i
+      describer_index = turn % state["turn_order"].length
+      describer_id = state["turn_order"][describer_index]
+
+      figure = Figures.generate
+
+      state.merge!(
+        "phase" => "describe",
+        "current_describer_id" => describer_id,
+        "current_svg" => figure["svg_code"],
+        "current_traits" => figure["traits"],
+        "current_category" => figure["category"],
+        "phase_ends_at" => Time.now.to_f + duration,
+        "skip" => nil
+      )
+
+      @room.update!(game_state: state)
+    end
+
+    def state_for_player(player_id)
+      state = public_state.dup
+      player_id_str = player_id.to_s if player_id
+      describer_id = @room.game_state["current_describer_id"]
+
+      if @room.game_state["phase"] == "describe" && player_id_str != describer_id
+        state.delete("current_svg")
+      end
+
+      state
+    end
+
+    def tick!
+      state = fresh_state
+      return unless state["phase_ends_at"]
+
+      case state["phase"]
+      when "describe"
+        check_describe_timeout!
+      when "draw"
+        check_draw_timeout!
+      when "vote"
+        check_vote_timeout!
+      when "reveal"
+        check_reveal_timeout!
+      end
+    end
+
+    def seconds_left
+      ends_at = @room.game_state["phase_ends_at"]
+      return 0 unless ends_at
+      [(ends_at.to_f - Time.now.to_f).ceil, 0].max
     end
 
     private
@@ -382,6 +437,58 @@ module GameServices
 
     def broadcast_start
       # Placeholder for ActionCable broadcast
+    end
+
+    def check_describe_timeout!
+      ends_at = @room.game_state["phase_ends_at"].to_f
+      return if Time.now.to_f < ends_at
+
+      state = @room.game_state
+      state["phase"] = "draw"
+      state["phase_ends_at"] = Time.now.to_f + state["time_per_turn"].to_i
+      @room.update!(game_state: state)
+    end
+
+    def check_draw_timeout!
+      ends_at = @room.game_state["phase_ends_at"].to_f
+      return if Time.now.to_f < ends_at
+
+      state = @room.game_state
+      state["phase"] = "vote"
+      state["phase_ends_at"] = Time.now.to_f + 30
+      @room.update!(game_state: state)
+    end
+
+    def check_vote_timeout!
+      ends_at = @room.game_state["phase_ends_at"].to_f
+      return if Time.now.to_f < ends_at
+
+      state = @room.game_state
+      state["phase"] = "reveal"
+      state["phase_ends_at"] = Time.now.to_f + 3
+      @room.update!(game_state: state)
+    end
+
+    def check_reveal_timeout!
+      ends_at = @room.game_state["phase_ends_at"].to_f
+      return if Time.now.to_f < ends_at
+
+      state = @room.game_state
+      turn = state["turn"].to_i + 1
+      round = state["round"].to_i
+      total_rounds = state["total_rounds"].to_i
+      players_count = state["turn_order"].length
+
+      if turn >= total_rounds * players_count
+        state["phase"] = "game_over"
+      else
+        state["turn"] = turn
+        state["round"] = (turn / players_count).floor
+        state["phase"] = "describe"
+        state["phase_ends_at"] = Time.now.to_f + state["time_per_turn"].to_i
+      end
+
+      @room.update!(game_state: state)
     end
   end
 end
