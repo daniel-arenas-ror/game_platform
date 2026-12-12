@@ -83,7 +83,10 @@ get_ready (first turn) → per turn: drawing (draw_time, early when all done or 
 - **Seeds:** `db/seeds/games/draw_my_words.yml`
 - **Tests:** `test/services/draw_my_words_test.rb`, `test/services/draw_my_words/figures_test.rb`, `test/channels/games/draw_my_words_channel_test.rb`
 
+## Image
+
+`public/games/draw_my_words/instructions.png`: text-free (in `GamePagesHelper::TEXT_FREE_IMAGES`), ElevenLabs gpt-image-2 low, 640×960, about 18 credits with the MCP launch discount (36 at full price), 2026-12-12. Blob characters around a table: the sky-blue describer with a phone and the secret red house in a thought bubble, four artists drawing funny versions of it, a paint bucket on the table. WebP copies and `og.png` made with `games:webp` / `games:og_images ONLY=draw_my_words`.
+
 ## Not done yet
 
-- Instruction image + `og.png` (then add to `GamePagesHelper::TEXT_FREE_IMAGES`)
 - Not tried with real players

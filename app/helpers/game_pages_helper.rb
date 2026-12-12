@@ -184,6 +184,7 @@ module GamePagesHelper
     battle_city character_hunt count_birds doodle_dash fisherman guess_the_color haunted_house
     how_want_be_billionare matching_pairs mind_match monster_mash sequence_memory soup_of_numbers
     submarine_combat tug_of_war color_chain letter_wheel crowd_says count_up draw_impostor
+    draw_my_words
   ].freeze
 
   def game_image_text_free?(game)
