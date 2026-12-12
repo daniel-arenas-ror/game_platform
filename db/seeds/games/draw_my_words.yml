@@ -1,6 +1,8 @@
 code: draw_my_words
+slug: draw-my-words
 name: Draw My Words
 description: Describe a secret figure. Others draw what they hear. Vote for the best match.
+long_description: "In Draw My Words, one player receives a secret SVG figure on their phone and describes it to the group while everyone else races to draw what they hear. After the timer, all drawings are shown and players vote anonymously on which drawing is closest to the original. The drawer with the most votes wins that round. Describers rotate each turn, and after all players have described once, the round ends. Play multiple rounds to rack up points."
 tagline: Describe. Draw. Vote.
 min_players: 2
 max_players: 100
@@ -18,3 +20,10 @@ perfect_for:
   - party
   - family
 listed: false
+translations:
+  es:
+    name: Dibuja Mis Palabras
+    description: Describe una figura secreta. Otros dibujan lo que escuchan. Vota por la mejor coincidencia.
+    long_description: "En Dibuja Mis Palabras, un jugador recibe una figura SVG secreta en su teléfono y la describe al grupo mientras todos los demás se apresuran a dibujar lo que escuchan. Después del temporizador, se muestran todos los dibujos y los jugadores votan de forma anónima sobre cuál es el dibujo más cercano al original. El dibujante con más votos gana esa ronda. Los describers rotan cada turno, y después de que todos los jugadores hayan descrito una vez, la ronda termina. Juega múltiples rondas para acumular puntos."
+    tagline: Describe. Dibuja. Vota.
+    players_note: Funciona con grupos de cualquier tamaño; más rápido con 3 a 8 jugadores.
