@@ -5,13 +5,17 @@
   </div>
 
   <!-- Describe Phase: Show SVG with "DON'T SHOW!" banner -->
-  <% if @state['phase'] == 'describe' %>
+  <% if @state['phase'] == 'describe' && @state['current_describer_id'].to_s == @player_id.to_s %>
     <div class="describe-player-screen">
       <div class="dont-show-banner"><%= t('games.draw_my_words.ui.dont_show') %></div>
       <div class="svg-figure" data-svg-display>
-        <svg data-game-svg></svg>
+        <%= raw @state['current_svg'] %>
       </div>
-      <p><%= t('ui.tell_others_what_you_see') %></p>
+      <p><%= t('games.draw_my_words.ui.player_describing', player: 'You') %></p>
+    </div>
+  <% elsif @state['phase'] == 'describe' %>
+    <div class="describe-player-screen">
+      <p><%= t('games.draw_my_words.ui.waiting_for_description') %></p>
     </div>
   <% end %>
 
