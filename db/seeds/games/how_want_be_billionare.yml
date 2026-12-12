@@ -22,9 +22,9 @@ long_description: >-
 how_to_play:
   - The host picks the questions (all topics, or one like Christmas, History or Food), how many, and how many seconds everyone gets for each one.
   - A question and four answers appear on the big screen.
-  - Tap your answer on your phone before time runs out. You only get one tap, so choose well. Once per game you can use 50:50 to take away two wrong answers.
+  - Tap your answer on your phone before time runs out. You only get one tap, so choose well. You get two helps, once per game each. 50:50 takes away two wrong answers, and Spy shows you what another player answered (only someone who already answered). The big screen shows everyone who used a help.
   - The correct answer is revealed and everyone who got it right wins points. The faster you answer, the more you get. Once everyone has answered, the reveal comes right away.
-  - Questions get harder and worth more as the game goes on, and the final question counts double. 3 right in a row gives ×1.5, 5 in a row ×2. Before the final question everyone can bet part of their points. The highest total after the last question wins, and awards go to the fastest finger, the longest streak and the biggest comeback.
+  - Questions get harder and worth more as the game goes on, and the final question counts double. 3 right in a row gives ×1.5, 5 in a row ×2. Before the final question everyone can bet part of their points. The highest total after the last question wins, and awards go to the fastest finger, the longest streak and the biggest comeback, plus funny ones like Confidently wrong and Slowest finger.
 tips:
   - Read all four answers before you tap. The first one that looks right isn't always right.
   - If you're not sure, rule out the answers that are clearly wrong and guess between the rest.
@@ -32,6 +32,7 @@ tips:
   - "Nobody is out of it: the final question counts double and can change everything."
   - "Hosts: shorter timers (5 or 10 seconds) make it loud and frantic. 20 or 30 seconds is great for kids."
   - Playing again in the same room skips questions you already saw.
+  - "Spy on someone who usually knows the answer, but remember: they can be wrong too, and the whole room will see you spying."
 perfect_for: [classroom, family, party, work, video_call]
 faq:
   - q: What topics are the trivia questions about?
@@ -40,6 +41,8 @@ faq:
     a: Any number from 1 up. Everyone answers on their own phone at the same time, so it works for a family, a team or a full classroom.
   - q: Do we see the same questions every time?
     a: Questions are picked at random, and when you play again in the same room the game skips the ones you've already answered.
+  - q: How does the Spy help work?
+    a: Once per game, before you answer, tap Spy and pick a player who has already answered. Their pick shows on your phone only, while the big screen tells everyone who you spied on. If the player hasn't answered yet, your Spy isn't used up.
 
 # Spanish. Same fields as above; anything missing falls back to English.
 translations:
@@ -60,9 +63,9 @@ translations:
     how_to_play:
       - El anfitrión elige las preguntas (todos los temas, o uno como Navidad, Historia o Comida), cuántas y cuántos segundos tiene cada uno para responder.
       - Una pregunta y cuatro respuestas aparecen en la pantalla grande.
-      - Toca tu respuesta en el celular antes de que se acabe el tiempo. Solo tienes un toque, así que elige bien. Una vez por partida puedes usar el 50:50 para quitar dos respuestas incorrectas.
+      - Toca tu respuesta en el celular antes de que se acabe el tiempo. Solo tienes un toque, así que elige bien. Tienes dos ayudas, una vez por partida cada una. El 50:50 quita dos respuestas incorrectas y Espiar te muestra qué respondió otro jugador (solo alguien que ya respondió). La pantalla grande muestra a todos quién usó una ayuda.
       - Se revela la respuesta correcta y todos los que acertaron ganan puntos. Cuanto más rápido respondas, más ganas. Cuando todos han respondido, la respuesta se revela de inmediato.
-      - Las preguntas son más difíciles y valen más a medida que avanza el juego, y la última vale el doble. 3 aciertos seguidos dan ×1,5 y 5 seguidos ×2. Antes de la última pregunta cada uno puede apostar parte de sus puntos. Gana el total más alto después de la última pregunta, y hay premios para el más rápido, la mejor racha y la mejor remontada.
+      - Las preguntas son más difíciles y valen más a medida que avanza el juego, y la última vale el doble. 3 aciertos seguidos dan ×1,5 y 5 seguidos ×2. Antes de la última pregunta cada uno puede apostar parte de sus puntos. Gana el total más alto después de la última pregunta, y hay premios para el más rápido, la mejor racha y la mejor remontada, y otros divertidos como Seguro, pero equivocado o El más lento.
     tips:
       - Lee las cuatro respuestas antes de tocar. La primera que parece correcta no siempre lo es.
       - Si no estás seguro, descarta las respuestas claramente falsas y adivina entre las demás.
@@ -70,6 +73,7 @@ translations:
       - "Nadie está fuera: la última pregunta vale el doble y puede cambiarlo todo."
       - "Anfitriones: con tiempos cortos (5 o 10 segundos) el juego se vuelve ruidoso y frenético. 20 o 30 segundos es ideal para niños."
       - Si vuelven a jugar en la misma sala, no se repiten las preguntas que ya vieron.
+      - "Espía a alguien que suele saber la respuesta, pero recuerda: también puede fallar, y toda la sala verá que espiaste."
     faq:
       - q: ¿De qué temas son las preguntas de trivia?
         a: Historia, ciencia, biología, geografía, deportes, comida, literatura, matemáticas y tecnología, mitología y lenguaje, Navidad y cultura general.
@@ -77,3 +81,5 @@ translations:
         a: Desde 1 en adelante. Todos responden en su propio celular al mismo tiempo, así que funciona para una familia, un equipo o un salón completo.
       - q: ¿Salen las mismas preguntas cada vez?
         a: Las preguntas se eligen al azar, y cuando vuelven a jugar en la misma sala el juego omite las que ya respondieron.
+      - q: ¿Cómo funciona la ayuda Espiar?
+        a: Una vez por partida, antes de responder, toca Espiar y elige a un jugador que ya respondió. Su respuesta aparece solo en tu celular, y la pantalla grande les dice a todos a quién espiaste. Si el jugador aún no ha respondido, no gastas tu ayuda.

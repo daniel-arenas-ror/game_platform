@@ -54,7 +54,7 @@ A real-time multiplayer game platform. A host creates a **Room**, shares a QR co
 | Code | Name | Notes |
 |------|------|-------|
 | `fisherman` | The Fisherman | Social deduction with roles (fisherman/impostor/knower) |
-| `how_want_be_billionare` | How Want Be Billionaire | Timed trivia: points climb each round, speed bonus, streaks, 50:50, a bet before the double-points final, awards. Rounds end once every connected player answered. Topic picker = question `pack` (the import file's name) |
+| `how_want_be_billionare` | How Want Be Billionaire | Timed trivia: points climb each round, speed bonus, streaks, two helps once per game (50:50; Spy: see the answer of a player who already answered, `spies`), each shown on the TV as it's used (`help_used`), a bet before the double-points final, TV callouts at the reveal (`callouts`: nobody / everyone / quick wrong / last one in) and awards (fastest, streak, comeback + funny ones: confidently wrong, slowest, lucky guesser, no help). Rounds end once every connected player answered. Topic picker = question `pack` (the import file's name) |
 | `battle_city` | Battle City | Full |
 | `guess_the_color` | Guess The Color | Colour, light and vivid sliders; scored by eye (OKLab, `% match`). Modes: memory / blink / match / real_world (`config/guess_the_color/real_world.yml`). Staged reveal with colour names, streak bonus, end-of-game awards |
 | `count_birds` | Count Birds | Full |
@@ -62,7 +62,7 @@ A real-time multiplayer game platform. A host creates a **Room**, shares a QR co
 | `submarine_combat` | Submarine Combat | Ship placement + battle loop |
 | `mind_match` | Mind Match | Word-matching telepathy game |
 | `soup_of_numbers` | Soup of Numbers | Digit word-search race; first to tap the host's number scores |
-| `doodle_dash` | Doodle Dash | Drawing + guessing: artist draws on their phone, the drawing shows on the TV only. Words: mix (default), classic lists or a pack (`config/doodle_dash/packs.yml`), plus the host's own words on top (one of the 3 choices while unused). Reactions, game-over gallery vote (TV-side snapshots), fill bucket (a one-point stroke with `fill: true`, replayed in order). `subject` setting: words / players / mix (default); a player turn (`kind: "player"`) uses a connected player's nickname as the word |
+| `doodle_dash` | Doodle Dash | Pictionary-style: artist draws on phone, TV sees it only. See `CLAUDE.GAME-DOODLE-DASH.md` |
 | `haunted_house` | Haunted House | Halloween Werewolf-style: secret roles (ghosts, Medium, trick-or-treaters), night moves + day vote; loop id + heartbeat in `game_state`, TV sounds made with Web Audio |
 | `monster_mash` | Monster Mash | Halloween drawing relay: head → body → legs passed around, guide strip from the part above, reveal + vote; drawings in `MonsterMash::Drawing` |
 | `tug_of_war` | Tug of War | Team math race: right answers pull the rope, wrong ones freeze the phone |
