@@ -6,6 +6,12 @@ es:
         edit:
           rounds: "RONDAS"
           rounds_hint: "En cada ronda, cada jugador describe un dibujo."
+          difficulty: "DIFICULTAD"
+          difficulty_option:
+            easy: "Fácil"
+            medium: "Media"
+            hard: "Difícil"
+          difficulty_hint: "Fácil: un objeto sencillo. Media: más detalles. Difícil: una escena entera con dos o tres objetos."
           draw_time: "TIEMPO PARA DIBUJAR"
           draw_time_option: "%{count} s"
         index:

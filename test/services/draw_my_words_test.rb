@@ -5,7 +5,7 @@ class DrawMyWordsTest < ActiveSupport::TestCase
 
   setup do
     @game = Game.create!(name: "Draw My Words #{SecureRandom.hex(3)}", code: "draw_my_words", description: "x")
-    @room = Room.create!(game: @game, game_state: { "rounds" => "3", "draw_time" => "60" })
+    @room = Room.create!(game: @game, game_state: { "rounds" => "3", "draw_time" => "60", "difficulty" => "hard" })
     @players = %w[Ana Bob Cleo].map { |name| @room.players.create!(nickname: name) }
     svc.setup_game!
   end
@@ -35,14 +35,14 @@ class DrawMyWordsTest < ActiveSupport::TestCase
   end
 
   test "setup reads the settings, falls back to the defaults and lines up every describer's turns" do
-    assert_equal [ 3, 60 ], state.values_at("rounds", "draw_time")
+    assert_equal [ 3, 60, "hard" ], state.values_at("rounds", "draw_time", "difficulty")
     assert_equal state["order"] * 3, state["turns"]
     assert_equal @players.map { _1.id.to_s }.sort, state["order"].sort
     assert_equal [ 0 ], state["scores"].values.uniq
 
-    room = Room.create!(game: @game, game_state: { "rounds" => "20", "draw_time" => "5" })
+    room = Room.create!(game: @game, game_state: { "rounds" => "20", "draw_time" => "5", "difficulty" => "impossible" })
     DrawMyWords.new(room).setup_game!
-    assert_equal [ 2, 90 ], room.reload.game_state.values_at("rounds", "draw_time")
+    assert_equal [ 2, 90, "medium" ], room.reload.game_state.values_at("rounds", "draw_time", "difficulty")
   ensure
     room&.delete
   end
@@ -56,6 +56,12 @@ class DrawMyWordsTest < ActiveSupport::TestCase
       assert_nil svc.player_state(a.id)["my_figure"]
     end
     refute_includes svc.host_state.to_json, "<svg"
+  end
+
+  test "the pictures follow the host's difficulty" do
+    svc.start_turn!
+    assert_equal "hard", state.dig("figure", "traits", "difficulty")
+    assert_operator state.dig("figure", "traits", "objects").size, :>=, 2
   end
 
   test "artists draw on their own page; the describer can't draw" do

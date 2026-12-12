@@ -11,6 +11,8 @@ module GameServices
     DEFAULT_ROUNDS    = 2
     DRAW_TIMES        = [ 60, 90, 120 ].freeze
     DEFAULT_DRAW_TIME = 90
+    DIFFICULTIES       = Figures::DIFFICULTIES
+    DEFAULT_DIFFICULTY = "medium"
     MIN_PLAYERS       = 2 # with fewer left the game ends
 
     MAX_STROKES       = 400  # per drawing
@@ -25,7 +27,7 @@ module GameServices
       @players = room.players.to_a
     end
 
-    # Settings from the host's form: rounds, draw_time.
+    # Settings from the host's form: rounds, draw_time, difficulty.
     def setup_game!
       state  = @room.game_state
       ids    = @players.map { |p| p.id.to_s }.shuffle
@@ -39,6 +41,7 @@ module GameServices
           "phase"         => "waiting",
           "rounds"        => rounds,
           "draw_time"     => self.class.pick(state["draw_time"], DRAW_TIMES, DEFAULT_DRAW_TIME),
+          "difficulty"    => self.class.difficulty(state["difficulty"]),
           "order"         => ids,
           "turns"         => ids * rounds, # who describes, turn by turn
           "turn"          => 0,            # turns started so far
@@ -69,6 +72,8 @@ module GameServices
       choices.include?(value.to_i) ? value.to_i : default
     end
 
+    def self.difficulty(value) = DIFFICULTIES.include?(value) ? value : DEFAULT_DIFFICULTY
+
     def start_get_ready!(seconds)
       @room.atomic_set("game_state.phase" => "get_ready", "game_state.ready_ends_at" => Time.now.to_f + seconds)
     end
@@ -89,7 +94,7 @@ module GameServices
       describer = turns[index]
       order     = state["order"].to_a | present
       drawers   = (order & present) - [ describer ]
-      figure    = next_figure(state["used_figures"].to_a)
+      figure    = next_figure(state["used_figures"].to_a, state["difficulty"])
       scores    = order.to_h { [ _1, 0 ] }.merge(state["scores"].to_h)
 
       drawers.each do |pid|
@@ -289,10 +294,10 @@ module GameServices
 
     private
 
-    def next_figure(used)
+    def next_figure(used, difficulty)
       figure = nil
       10.times do
-        figure = Figures.generate
+        figure = Figures.generate(difficulty)
         break unless used.include?(figure["svg_code"])
       end
       figure

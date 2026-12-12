@@ -6,6 +6,12 @@ en:
         edit:
           rounds: "ROUNDS"
           rounds_hint: "Each round, every player describes one picture."
+          difficulty: "DIFFICULTY"
+          difficulty_option:
+            easy: "Easy"
+            medium: "Medium"
+            hard: "Hard"
+          difficulty_hint: "Easy: one simple object. Medium: more details. Hard: a whole scene with two or three objects."
           draw_time: "DRAWING TIME"
           draw_time_option: "%{count} s"
         index:

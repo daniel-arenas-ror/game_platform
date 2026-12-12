@@ -17,6 +17,21 @@
   <p class="text-xs text-slate-400 text-balance"><%= t(".rounds_hint") %></p>
 </div>
 
+<%# Difficulty: how much there is in each picture %>
+<div class="space-y-4 bg-slate-900/50 p-6 rounded-2xl border border-slate-700 mt-2">
+  <label class="block text-xs font-bold text-slate-400 mb-3 tracking-widest"><%= t(".difficulty") %></label>
+  <div class="grid grid-cols-3 gap-3">
+    <% difficulty = game.difficulty(state["difficulty"]) %>
+    <% game::DIFFICULTIES.each do |level| %>
+      <label class="relative cursor-pointer">
+        <input type="radio" name="room[game_state][difficulty]" value="<%= level %>" class="peer hidden" <%= "checked" if difficulty == level %>>
+        <div class="<%= option %>"><%= t(".difficulty_option.#{level}") %></div>
+      </label>
+    <% end %>
+  </div>
+  <p class="text-xs text-slate-400 text-balance"><%= t(".difficulty_hint") %></p>
+</div>
+
 <%# Drawing time per turn %>
 <div class="space-y-4 bg-slate-900/50 p-6 rounded-2xl border border-slate-700 mt-2">
   <label class="block text-xs font-bold text-slate-400 mb-3 tracking-widest"><%= t(".draw_time") %></label>

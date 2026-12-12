@@ -5,7 +5,7 @@ Draw My Words (Dibuja Mis Palabras in Spanish) is a describe-and-draw game. See 
 ## Game Rules
 
 **Core flow (one turn):**
-1. One player (the describer) gets a secret picture on their phone: an animal, house, tree, mountain, car or motorcycle (simple SVG, random colour)
+1. One player (the describer) gets a secret picture on their phone, built from random parts (see *Pictures* below)
 2. They describe it out loud; everyone else draws what they hear on their phone (pen, colours, eraser, paint bucket, undo, clear)
 3. The drawing ends when the time runs out or every artist taps Done
 4. The TV shows the picture next to the drawings, numbered and without names; everyone votes on their phone for the closest one (never their own; the describer votes too)
@@ -18,6 +18,15 @@ Draw My Words (Dibuja Mis Palabras in Spanish) is a describe-and-draw game. See 
 **Settings:**
 - **Rounds:** 2–8 (default 2)
 - **Drawing time:** 60 / 90 / 120 seconds (default 90)
+- **Difficulty:** easy / medium / hard (default medium)
+
+## Pictures
+
+`GameServices::DrawMyWords::Figures` builds each picture from parts, 400×300 (4:3 like the canvas), only in colours on the players' palette (plus window glass and grey hubs/smoke).
+
+- **Objects:** house (roof shape, door side, 1–4 windows, small/big, square/round), tree (round/pine/cloud crown, leaf colour), vehicle (car/bus/truck, wheel size), sailboat (1–2 sails), animal (cat/dog/rabbit/bear/mouse/fox), snowman (2–3 balls, buttons), flower (4–8 petals). Each has optional extras (chimney, flag, fence, flowers; fruit, bird, swing, hole; stripe, roof rack, headlights; spots/stripes, hat/bow, scarf/collar…).
+- **easy:** one big object, 0–1 extras, no scenery · **medium:** one object, 2 extras, sun/cloud/grass · **hard:** 2–3 different objects side by side, 2–3 extras each, two of sun/clouds/grass/mountains.
+- `Figures.generate(difficulty, random:)` returns `{ category, svg_code, traits }`; traits list every choice (tests and debugging). A seeded `Random` gives the same picture.
 
 **Players:** 2–12 (best 3–8). **Accent:** sky (shared with Count Birds; every Tailwind hue is taken). **Status:** `listed: false` (hidden until tried).
 
@@ -73,7 +82,7 @@ get_ready (first turn) → per turn: drawing (draw_time, early when all done or 
 ## Files
 
 - **Service:** `app/services/game_services/draw_my_words.rb`
-- **Figures:** `app/services/game_services/draw_my_words/figures.rb` + `config/draw_my_words/figures.yml`
+- **Figures:** `app/services/game_services/draw_my_words/figures.rb`
 - **Model:** `app/models/draw_my_words/drawing.rb`
 - **Channel:** `app/channels/games/draw_my_words_channel.rb`
 - **Views:** `app/views/rooms/games/draw_my_words/_index.html.erb`, `_edit.html.erb`
